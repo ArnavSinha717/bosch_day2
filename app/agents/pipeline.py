@@ -86,3 +86,11 @@ def run_agent(name: str, ctx: Ctx) -> dict:
 
 def catalog() -> list[dict]:
     return [{"id": k, "name": m.NAME, "role": m.ROLE, "tools": m.TOOLS} for k, m in AGENTS.items()]
+
+
+# Build 1: the correlation node runs the agentic investigation (app/agents/investigation). Its output keeps the
+# original incidents[] / root_cause shape for the Prediction and Recommendation agents and adds output.report; if
+# the investigation raises, the original Correlation Agent answers and the trace records the fallback.
+from app.agents import investigation as _investigation  # noqa: E402
+
+AGENTS["correlation"] = _investigation

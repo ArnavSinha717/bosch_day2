@@ -92,7 +92,9 @@ function drawBody() {
 }
 
 // ================================================================== correlation
+import { renderInvestigation } from "./investigation.js";  // Build 1: investigation report above the incident view
 function detailCorrelation(r, el) {
+  renderInvestigation(r, el);
   const o = r.output;
   const kind = sysMeta().entity_kind;
   if (!o.incidents?.length) { el.innerHTML = `<section class="panel"><div class="empty">No error-level incident group in this window.</div></section>`; return; }
