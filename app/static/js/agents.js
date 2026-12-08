@@ -5,6 +5,9 @@ import {
   fmtShort, go, info, lineData, link, ms, niceMax, ratioTxt, region, sysMeta, thrData, timeFmt, tierBadge, tipCommon,
 } from "./core.js";
 import { renderCards } from "./cards.js";
+import { askWhy } from "./advisor.js";
+import { drawCatalog } from "./catalog.js";
+import { drawServiceHealth } from "./health.js";
 
 const IDS = ["correlation", "prediction", "recommendation"];
 const AG = { key: null, data: null, alone: {}, view: "graph", busy: null };
@@ -23,10 +26,12 @@ export function pageAgents(root) {
     </div>
   </div>
   <div class="flow" id="agFlow" role="tablist"></div>
-  <div id="agBody"><div class="loading">Running the agents…</div></div>`;
+  <div id="agBody"><div class="loading">Running the agents…</div></div>
+  <section class="panel" id="agCatalog"></section>`;
   if ($("#agClear")) $("#agClear").onclick = () => go({ rs: null, re: null, g: null });
   $("#agRun").onclick = () => { AG.key = null; AG.alone = {}; updateAgents(); };
   updateAgents();
+  drawCatalog($("#agCatalog"));
 }
 
 export async function updateAgents() {
@@ -244,6 +249,7 @@ function detailPrediction(r, el) {
     </section>
     <section class="panel">
       <div class="tierblock ${o.tier}">${o.tier}<small>p = ${f2(o.probability)}</small></div>
+      ${askWhy(`Why is risk ${o.tier.toLowerCase()}?`, `R${o.horizon}`)}
       <dl class="kv">
         <dt>Scored at</dt><dd>${fmtShort(o.at)}</dd>
         <dt>Confidence</dt><dd><b>${esc(conf.level)}</b> ${info(conf.text || "")}<div class="muted" style="font-size:13px">${conf.hit_rate != null ? `${f2(conf.hit_rate * 100, 0)}% of past ${o.tier} forecasts were right (all: ${f2(conf.base_rate * 100, 0)}%)` : ""}</div></dd>
@@ -255,6 +261,7 @@ function detailPrediction(r, el) {
         <span class="bar"><i style="width:${h.available ? Math.min(100, 100 * h.probability / Math.max(...o.horizons.filter((x) => x.available).map((x) => x.probability), 0.01)) : 0}%;background:${h.tier === "High" ? C.crit : h.tier === "Medium" ? C.warn : C.good}"></i></span>
         <span style="text-align:right">${h.available ? f2(h.probability) : ""}</span></div>`).join("")}
       ${o.time_to_incident ? `<p style="margin:10px 0 0;font-weight:600">${esc(o.time_to_incident.text)}</p>` : ""}
+      <div id="prHealth" class="health"></div>
     </section>
   </div>
   <div class="grid-2">
@@ -271,6 +278,7 @@ function detailPrediction(r, el) {
   }));
   $("#prInfo").innerHTML = info("Calibrated probability that a new incident starts within the horizon, scored every 5 minutes by the fold model that never saw that period. Gaps: no forecast (no logs, or an incident already running).");
   drawShap(o);
+  drawServiceHealth($("#prHealth"), ctxParams());
   const [lo, hi] = o.window;
   api("risk_series", { system: S.sys, horizon: S.h, start: lo, end: hi + 60 * 60, asof: hi }, "ag-risk").then((risk) => drawRisk(risk, o, lo, hi + 30 * 60)).catch(() => {});
 }

@@ -22,7 +22,7 @@
       <nav class="nav" aria-label="Sections">
         <a href="#/overview" data-page="overview"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</a>
         <a href="#/agents" data-page="agents"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="8" r="2.4"/><circle cx="9" cy="18" r="2.4"/><path d="M8 7l8 1M7 8l2 8M16.5 10 10.5 16"/></svg>Agents</a>
-        <span class="nav-off" data-tip="The natural-language Advisor arrives in the next build"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Advisor <em>next</em></span>
+        <button class="nav-btn" id="advisorBtn" type="button" aria-expanded="false" aria-controls="advisor" data-tip="Ask about this moment in plain language"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>Advisor</button>
         <a href="#/evaluation" data-page="evaluation"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evaluation</a>
       </nav>
       <p class="sidebar-note">BGL and Thunderbird logs, replayed: every view shows only what was known at the replay time. Times in UTC.</p>
@@ -32,6 +32,7 @@
       <main id="page" tabindex="-1"><div class="loading">Loading…</div></main>
     </div>
   </div>
+  <aside class="advisor" id="advisor" aria-label="Advisor" hidden></aside>
   <div id="layer"></div>
 </body>
 </html>

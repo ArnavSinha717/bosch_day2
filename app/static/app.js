@@ -4,6 +4,7 @@ import { $, $$, META, S, closeLayer, defaults, disposeCharts, esc, hashOf, isTS,
 import { pageOverview, updateOverview } from "./js/home.js";
 import { pageAgents, updateAgents } from "./js/agents.js";
 import { pageEvaluation } from "./js/evaluation.js";
+import { initAdvisor } from "./js/advisor.js";
 
 const PAGES = { overview: pageOverview, agents: pageAgents, evaluation: pageEvaluation };
 const UPDATES = { overview: updateOverview, agents: updateAgents };
@@ -52,4 +53,5 @@ function onHash() {
   } catch (e) { $("#page").innerHTML = `<div class="err">Could not load the dashboard data: ${esc(e.message)}</div>`; return; }
   window.addEventListener("hashchange", onHash);
   onHash();
+  initAdvisor();
 })();

@@ -4,6 +4,7 @@
 // services, consequences and the first-appearance timeline; evidence for and against with raw lines; limitations;
 // and the step-by-step investigation trace. The incident view below keeps the timeline chart and evidence graph.
 import { $, $$, S, api, esc, f2, fmtHM, fmtN, fmtShort, sysMeta } from "./core.js";
+import { askWhy } from "./advisor.js";
 
 const DECIDER_NAMES = { intake: "intake", rule: "rule controller", groq: "Groq", gemini: "Gemini", llm: "language model",
   limit: "limit", ranking: "ranking", evidence: "evidence", context: "context", fallback: "fallback" };
@@ -42,7 +43,7 @@ function rootCauseCard(report) {
   const precursor = rootCause.precursor_incident ? ' <span class="chip" data-tip="The initiator of an earlier incident that shares nodes or categories with the main one">earlier incident</span>' : "";
   return `<div class="callout why">
     <h3>Root cause: ${esc(rootCause.name)}${precursor} <span class="chip ${CONFIDENCE_CHIP[confidence.level] ?? ""}">${esc(confidence.level)} confidence</span>
-      <span class="muted" style="font-size:13.5px">score ${f2(rootCause.score)}</span></h3>
+      <span class="muted" style="font-size:13.5px">score ${f2(rootCause.score)}</span> ${askWhy("Why did this happen?", "RC")}</h3>
     ${componentBars(rootCause.components, report.weights)}
     <p style="margin:10px 0 4px">First appearance: <b>${esc(rootCause.first_entity)}</b> at ${fmtShort(rootCause.first_seen)}</p>
     ${rawLineSlot(rootCause.first_line)}

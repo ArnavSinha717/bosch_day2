@@ -134,10 +134,25 @@ def service_health(system: str, asof: int):
     return _guard(store.service_health, system, _snap(asof))
 
 
+# The Day 1 agents run before the pipeline on every view; listed so the catalog shows all six agents.
+DAY1_AGENTS = [
+    {"id": "detector", "name": "Detector Agent", "stage": "day1",
+     "role": "Flags unusual 5-minute bins with one of seven detectors: error-ratio and new-message rules, isolation "
+             "forests and kNN on log statistics and message meaning",
+     "tools": ["anomaly_models", "anomalies"]},
+    {"id": "skeptic", "name": "Skeptic Agent", "stage": "day1",
+     "role": "Checks every flagged anomaly for persistence, agreement with a second detector, the daily rhythm and "
+             "noise, then confirms, downgrades or rejects it",
+     "tools": ["review", "rhythm_thresholds"]},
+]
+
+
 @app.get("/api/agents")
 def agents_catalog():
+    from app.advisor import catalog_entry
     from app.agents.pipeline import catalog
-    return {"agents": catalog(), "pipeline": ["correlation", "prediction", "recommendation", "coordinator"],
+    return {"agents": DAY1_AGENTS + catalog() + [catalog_entry()],
+            "pipeline": ["correlation", "prediction", "recommendation", "coordinator"],
             "framework": "LangGraph StateGraph"}
 
 
@@ -210,3 +225,38 @@ def node_watchlist(system: str, asof: int, top: int = Query(10, ge=1, le=20)):
 def pattern_warnings(system: str, asof: int):
     """Error-then-alert pattern warnings active at asof: nodes where a kept error category appeared in the last 30 min (BGL)."""
     return _guard(store.pattern_warnings, system, int(asof))
+
+
+# ------------------------------------------------------------------ Advisor (app/advisor): questions at the replay time
+ADVISOR_SYSTEMS = ("bgl",)   # the Advisor's reference passages are built for BGL only
+
+
+def _advisor_context(system: str, horizon: int) -> None:
+    if system not in ADVISOR_SYSTEMS:
+        raise HTTPException(404, f"the Advisor covers {', '.join(ADVISOR_SYSTEMS)} only")
+    if horizon not in store.available_horizons(system):
+        raise HTTPException(404, f"no forecast for horizon {horizon}")
+
+
+@app.get("/api/advisor/ask")
+def advisor_ask(system: str, asof: int, question: str = Query(..., min_length=1, max_length=300),
+                horizon: int = 120, start: int | None = None, focus: str | None = Query(None, max_length=40),
+                live: bool = False):
+    """Answer one question at the replay time from the agents' results; every sentence cites checked evidence.
+    A precomputed demo answer (app/advisor/precompute.py) is served for the same question unless `live` is set."""
+    from app.advisor import precompute
+    from app.advisor.graph import ask
+    _advisor_context(system, horizon)
+    if not live and start is None and not focus:
+        stored = precompute.lookup(system, _snap(asof), horizon, question)
+        if stored is not None:
+            return stored
+    return _guard(ask, system, _snap(asof), question, horizon, _snap(start), focus)
+
+
+@app.get("/api/advisor/suggest")
+def advisor_suggest(system: str, asof: int, horizon: int = 120, start: int | None = None):
+    """Three to five questions worth asking at the replay time, computed from the case file."""
+    from app.advisor.graph import suggest
+    _advisor_context(system, horizon)
+    return _guard(suggest, system, _snap(asof), horizon, _snap(start))

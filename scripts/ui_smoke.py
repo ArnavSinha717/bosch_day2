@@ -6,7 +6,8 @@ error, failed API call or missing element.
 Needs a running server (uvicorn app.server:app --port 8802) and Google Chrome (driven by Playwright).
 Route: Overview plot -> switch anomaly model -> click an anomaly (agent menu) -> mark a region by dragging ->
 open each agent tab (correlation graph and timeline, prediction, recommendation) -> run one agent alone ->
-replay forward -> BGL -> every Evaluation tab.
+replay forward -> BGL -> every Evaluation tab -> Advisor (a suggested question, an out-of-scope question, a
+citation that opens its tab).
 """
 from __future__ import annotations
 
@@ -129,6 +130,31 @@ def main() -> int:
             pg.locator(f".tabs [data-t={t}]").click()
             settle(1000)
             shot(f"13_eval_{t}")
+
+        # Advisor: open the panel at the bookmarked BGL moment, ask a suggested question and a typed one, and
+        # follow one citation to its tab.
+        pg.goto(a.url + "/#/agents?sys=bgl&t=1132912500&tab=correlation")
+        settle(3500)
+        pg.locator("#advisorBtn").click()
+        settle(1500)
+        need("#advChips .adv-chip", "Advisor suggestion chips")
+        pg.locator("#advChips .adv-chip").first.click()
+        settle(2500)
+        need("#advLog .cite", "Advisor citations")
+        if "claims backed" not in pg.locator("#advLog").inner_text():
+            errors.append("Advisor answer has no 'checked' line")
+        shot("14_advisor_summary")
+        pg.locator("#advQ").fill("Why is CPU high?")
+        pg.locator("#advQ").press("Enter")
+        settle(2000)
+        if "never" not in pg.locator("#advLog").inner_text():
+            errors.append("Advisor out-of-scope answer missing")
+        shot("15_advisor_out_of_scope")
+        pg.locator("#advLog .cite[data-cite=R120]").first.click()
+        settle(2000)
+        if "tab=prediction" not in pg.url:
+            errors.append("Advisor citation R120 did not open the Prediction tab")
+        shot("16_advisor_citation_opened")
         b.close()
 
     print(f"{len(steps)} screens -> {out}")

@@ -2,6 +2,7 @@
 // fixed-format card per issue. Every card shows the same blocks in the same order; a missing value renders as "–",
 // never as an error. Reads only the card objects; returns an HTML string for the Recommendation tab.
 import { esc, f2, fmtDur, fmtN, info, link, tierBadge } from "./core.js";
+import { askWhy } from "./advisor.js";
 
 const LOCK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const KNOWN_TIERS = new Set(["immediate", "investigate", "scheduled"]);
@@ -23,6 +24,7 @@ function head(card, index) {
       <span class="rc-rank">#${esc(priority.rank ?? index + 1)}</span>${tierBadge(esc(card.risk?.issue_priority || ""))}<b class="rc-title">${esc(card.title || "Untitled issue")}</b>
       ${card.component ? `<span class="chip">${esc(card.component)}</span>` : ""}
       <span class="rc-prio">Priority <b>${number(priority.score)}</b>${info(tip)}</span>
+      ${askWhy("Why is this card recommended?", `C${index + 1}`)}
     </div>`;
 }
 

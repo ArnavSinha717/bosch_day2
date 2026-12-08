@@ -5,6 +5,7 @@ import {
   esc, f2, fmtDur, fmtHM, fmtN, fmtShort, go, info, link, modelId, ms, sysMeta, timeFmt, tipCommon, ui,
 } from "./core.js";
 import { SKP, countsText, legendHtml, notesHtml, shown, skArea, skItem, skLabel } from "./skeptic.js";
+import { askWhy } from "./advisor.js";
 
 const HM = { chart: null, log: true, labels: false, data: null, mouse: [0, 0], brushedAt: 0 };
 
@@ -68,7 +69,15 @@ function anomalyMenu(x, y, r) {
     ? `${esc(cat(r.category))} · ${fmtN(r.entities)} ${r.entities === 1 ? sysMeta().entity_kind : sysMeta().entity_kind + "s"} · ${fmtN(r.peak_score)} lines${r.ongoing ? " · still active" : ""}`
     : m.kind === "forecast" ? `alarm, peak probability ${f2(r.peak_score)}` : `peak score ${f2(r.strength)}× the model's threshold · ${r.bins} bin${r.bins === 1 ? "" : "s"}`;
   agentMenu(x, y, { start: Math.max(S.from, r.start - 30 * 60), end: Math.min(r.end + BIN, S.t), g: r.key || null,
-    title: `${m.kind === "groups" ? "Error group" : m.kind === "forecast" ? "Forecast alarm" : "Anomaly"} ${fmtShort(r.start)} → ${fmtHM(r.end)}`, sub, extra: notesHtml(r) });
+    title: `${m.kind === "groups" ? "Error group" : m.kind === "forecast" ? "Forecast alarm" : "Anomaly"} ${fmtShort(r.start)} → ${fmtHM(r.end)}`, sub, extra: notesHtml(r) + anomalyAskWhy(m, r) });
+}
+
+// Advisor (Build 4): ask about this anomaly, named by its start time. Only for the default detector, the one the
+// Advisor's case file reads.
+function anomalyAskWhy(m, r) {
+  if (m.kind !== "detector" || modelId() !== AM[S.sys]?.default) return "";
+  const question = r.verdict === "rejected" ? "Why was this rejected?" : "Is this a normal spike?";
+  return `<div style="margin-top:8px">${askWhy(question, `t:${r.start}`)}</div>`;
 }
 
 function agentMenu(x, y, reg) {

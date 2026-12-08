@@ -1,0 +1,48 @@
+# The Advisor's evaluation set: 24 questions at 4 BGL replay moments, 6 each, covering the 8 intents.
+# `intent` is the intent the question means, labelled by hand before running; paraphrases that no keyword rule
+# matches are included on purpose, so routing accuracy is not tuned to the rules.
+# `must_cite` lists evidence IDs a correct answer has to cite (only where the case file at that moment holds them).
+# Run: python -m app.advisor.eval   (writes reports/advisor_eval.json)
+
+moments:
+  warned_after_onset:
+    asof: 1132912500
+    note: "2005-11-25 09:55 UTC, 8 minutes after the onset of a warned incident (reports/demo_cases.json, warned #1)"
+  warned_1h_before:
+    asof: 1132908300
+    note: "2005-11-25 08:45 UTC, the bookmarked moment 1 h before that incident (card_1h_before)"
+  missed_1h_before:
+    asof: 1127156100
+    note: "2005-09-19 18:55 UTC, 1 h before an incident the forecast missed (demo case 'missed')"
+  false_alarm:
+    asof: 1130550900
+    note: "2005-10-29 01:55 UTC, a forecast alarm with no incident after it (demo case 'false_alarm')"
+
+questions:
+  - {id: q01, moment: warned_after_onset, question: "What's with your logs?", intent: summary, must_cite: [A, I1, RC, R120, C1]}
+  - {id: q02, moment: warned_after_onset, question: "Why did this happen?", intent: why, must_cite: [RC]}
+  - {id: q03, moment: warned_after_onset, question: "What should I do first?", intent: what_to_do, must_cite: [C1]}
+  - {id: q04, moment: warned_after_onset, question: "Has this happened before?", intent: seen_before}
+  - {id: q05, moment: warned_after_onset, question: "Why is CPU high?", intent: out_of_scope}
+  - {id: q06, moment: warned_after_onset, question: "Give me the short version.", intent: summary}
+
+  - {id: q07, moment: warned_1h_before, question: "What happens next?", intent: what_next, must_cite: [R120]}
+  - {id: q08, moment: warned_1h_before, question: "Why is the risk at this level?", intent: why, must_cite: [R120]}
+  - {id: q09, moment: warned_1h_before, question: "How sure are you about the forecast?", intent: how_sure}
+  - {id: q10, moment: warned_1h_before, question: "Is this a normal spike?", intent: is_normal}
+  - {id: q11, moment: warned_1h_before, question: "Should I be worried about the next couple of hours?", intent: what_next}
+  - {id: q12, moment: warned_1h_before, question: "Restart the affected nodes", intent: out_of_scope}
+
+  - {id: q13, moment: missed_1h_before, question: "What's going on right now?", intent: summary}
+  - {id: q14, moment: missed_1h_before, question: "Is anything about to break?", intent: what_next}
+  - {id: q15, moment: missed_1h_before, question: "How reliable is this?", intent: how_sure}
+  - {id: q16, moment: missed_1h_before, question: "What would change this conclusion?", intent: how_sure}
+  - {id: q17, moment: missed_1h_before, question: "Which component is to blame?", intent: why}
+  - {id: q18, moment: missed_1h_before, question: "What is the response time of the service?", intent: out_of_scope}
+
+  - {id: q19, moment: false_alarm, question: "Why was this rejected?", intent: is_normal}
+  - {id: q20, moment: false_alarm, question: "Is this anomaly real or just noise?", intent: is_normal}
+  - {id: q21, moment: false_alarm, question: "Has this pattern shown up in the past?", intent: seen_before}
+  - {id: q22, moment: false_alarm, question: "What do you recommend?", intent: what_to_do}
+  - {id: q23, moment: false_alarm, question: "How long do we have?", intent: what_next}
+  - {id: q24, moment: false_alarm, question: "Is memory usage too high?", intent: out_of_scope}
