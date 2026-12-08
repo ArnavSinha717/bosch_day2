@@ -1,10 +1,14 @@
-"""Recommended actions per universal category and plain-language names for model features.
+"""Vocabulary of the recommendations and explanations: actions per message category, plain-language names of
+model features, risk patterns, and the service behind each program that writes log messages.
 
-Used by `serve.py` (risk explanations) and later by the Advisor. Every action is a suggestion for an operator,
-tied to the category of the evidence that raised the risk; confidence comes from measured model precision,
-never from this table.
+Reads nothing; holds tables and pure functions. Used by lp2/serve.py and app/store.py (risk explanations and the
+Recommendation Agent's candidate actions) and by the playbook generator (scripts/make_playbook.py). Every action
+is a suggestion for an operator, tied to the category of the evidence that raised the risk; confidence comes
+from measured model precision, never from this table.
 """
 from __future__ import annotations
+
+import math
 
 ACTIONS = {
     "memory_error": ("Check memory health on the nodes reporting corrected errors (ECC/DDR/parity counters). If the "
@@ -45,30 +49,22 @@ ACTIONS = {
     "info_other": ("No specific action: watch the trend.", []),
 }
 
-CAT_NAMES = {k: k.replace("_", " ") for k in ACTIONS}
+CAT_NAMES = {category: category.replace("_", " ") for category in ACTIONS}
+
+_LONG_SERIES = {"total": "all log lines", "sev1": "warning-like lines", "sev2": "error-like lines",
+                "sev3": "fatal-like lines"}
 
 
-def describe_feature(name: str, value: float) -> str:
-    """Plain-language description of a model feature and its value."""
-    import math
-    def series(s):
-        if s.startswith("cat_"):
-            return f"{CAT_NAMES.get(s[4:], s[4:])} messages"
-        return {"total": "all log lines", "sev1": "warning-like lines", "sev2": "error-like lines",
-                "sev3": "fatal-like lines"}.get(s, s)
-    if name.startswith("nlr_"):
-        return f"nodes reporting {CAT_NAMES.get(name[4:], name[4:])} messages: {math.exp(value):.1f}x the usual number"
-    if name.startswith("ngr_"):
-        return f"nodes reporting {CAT_NAMES.get(name[4:], name[4:])} messages: last 15 min at {math.exp(value):.1f}x the 45 min before"
-    if name.startswith("lr6_"):
-        return f"{series(name[4:])}: last 6 h at {math.exp(value):.1f}x their usual rate"
-    if name.startswith("lr_") and name not in ("lr_nodes", "lr_err_nodes"):
-        return f"{series(name[3:])}: last hour at {math.exp(value):.1f}x their usual rate"
-    if name.startswith("gr_"):
-        return f"{series(name[3:])}: last 15 min at {math.exp(value):.1f}x the 45 min before"
-    if name.startswith("sh_"):
-        return f"{series(name[3:])}: {value:.0%} of the last hour's lines"
-    fixed = {
+def _long_series(series: str) -> str:
+    """Long name of a count series: the messages of one category, or one of the line-count series."""
+    if series.startswith("cat_"):
+        return f"{CAT_NAMES.get(series[4:], series[4:])} messages"
+    return _LONG_SERIES.get(series, series)
+
+
+def _fixed_descriptions(value: float) -> dict[str, str]:
+    """Long descriptions of the features whose wording names no series."""
+    return {
         "lr_nodes": f"nodes logging: {math.exp(value):.1f}x usual",
         "lr_err_nodes": f"nodes reporting errors: {math.exp(value):.1f}x usual",
         "err_node_frac": f"{value:.0%} of active nodes report errors",
@@ -83,6 +79,24 @@ def describe_feature(name: str, value: float) -> str:
         "sem_drift_15m": f"meaning of the last 15 min differs from the 45 min before (drift {value:.3f})",
         "sem_err_drift": f"meaning of error messages differs from the day before (drift {value:.3f})",
     }
+
+
+def describe_feature(name: str, value: float) -> str:
+    """Plain-language description of a model feature and its value."""
+    if name.startswith("nlr_"):
+        return f"nodes reporting {CAT_NAMES.get(name[4:], name[4:])} messages: {math.exp(value):.1f}x the usual number"
+    if name.startswith("ngr_"):
+        return (f"nodes reporting {CAT_NAMES.get(name[4:], name[4:])} messages: last 15 min at "
+                f"{math.exp(value):.1f}x the 45 min before")
+    if name.startswith("lr6_"):
+        return f"{_long_series(name[4:])}: last 6 h at {math.exp(value):.1f}x their usual rate"
+    if name.startswith("lr_") and name not in ("lr_nodes", "lr_err_nodes"):
+        return f"{_long_series(name[3:])}: last hour at {math.exp(value):.1f}x their usual rate"
+    if name.startswith("gr_"):
+        return f"{_long_series(name[3:])}: last 15 min at {math.exp(value):.1f}x the 45 min before"
+    if name.startswith("sh_"):
+        return f"{_long_series(name[3:])}: {value:.0%} of the last hour's lines"
+    fixed = _fixed_descriptions(value)
     if name in fixed:
         return fixed[name]
     if name.startswith(("sem_pc", "err_pc")):
@@ -92,12 +106,14 @@ def describe_feature(name: str, value: float) -> str:
     return f"{name} = {value:.3f}"
 
 
+_CATEGORY_PREFIXES = ("lr6_cat_", "lr_cat_", "gr_cat_", "sh_cat_", "nlr_", "ngr_")
+
+
 def category_of_feature(name: str) -> str | None:
-    for pre in ("lr6_cat_", "lr_cat_", "gr_cat_", "sh_cat_", "nlr_", "ngr_"):
-        if name.startswith(pre):
-            return name[len(pre):]
-    if name.startswith(("lr_sev", "gr_sev", "lr6_sev", "sem_err")):
-        return None
+    """The message category a feature counts, or None for a feature not tied to one category."""
+    for prefix in _CATEGORY_PREFIXES:
+        if name.startswith(prefix):
+            return name[len(prefix):]
     return None
 
 
@@ -116,26 +132,16 @@ def _ratio(x: float) -> str:
     return f"{x:.1f}×" if x < 10 else f"{x:,.0f}×"
 
 
-def short_feature(name: str, value: float) -> tuple[str, str]:
-    """Short label and value text for a model feature (the long form is describe_feature)."""
-    import math
-    def series(s):
-        return SHORT_CAT.get(s[4:], s[4:]) if s.startswith("cat_") else _SHORT_SERIES.get(s, s)
-    if name == "semantic_content":
-        return "Message meaning", "embedding summary"
-    if name.startswith("nlr_"):
-        return f"Nodes with {SHORT_CAT.get(name[4:], name[4:]).lower()}", f"{_ratio(math.exp(value))} usual"
-    if name.startswith("ngr_"):
-        return f"Nodes with {SHORT_CAT.get(name[4:], name[4:]).lower()}, rising", f"{_ratio(math.exp(value))} in 15 min"
-    if name.startswith("lr6_"):
-        return f"{series(name[4:])} (6 h)", f"{_ratio(math.exp(value))} usual"
-    if name.startswith("lr_") and name not in ("lr_nodes", "lr_err_nodes"):
-        return f"{series(name[3:])} (1 h)", f"{_ratio(math.exp(value))} usual"
-    if name.startswith("gr_"):
-        return f"{series(name[3:])}, rising", f"{_ratio(math.exp(value))} in 15 min"
-    if name.startswith("sh_"):
-        return f"{series(name[3:])} share", f"{value:.0%} of lines"
-    fixed = {
+def _short_series(series: str) -> str:
+    """Short name of a count series: a category's short name, or one of the line-count series."""
+    if series.startswith("cat_"):
+        return SHORT_CAT.get(series[4:], series[4:])
+    return _SHORT_SERIES.get(series, series)
+
+
+def _fixed_short_labels(value: float) -> dict[str, tuple[str, str]]:
+    """Short label and value text of the features whose label names no series."""
+    return {
         "lr_nodes": ("Nodes logging", f"{_ratio(math.exp(value))} usual"),
         "lr_err_nodes": ("Nodes with errors", f"{_ratio(math.exp(value))} usual"),
         "err_node_frac": ("Nodes with errors", f"{value:.0%} of active"),
@@ -150,6 +156,25 @@ def short_feature(name: str, value: float) -> tuple[str, str]:
         "sem_drift_15m": ("Meaning drift (15 min)", f"{value:.3f}"),
         "sem_err_drift": ("Error-meaning drift", f"{value:.3f}"),
     }
+
+
+def short_feature(name: str, value: float) -> tuple[str, str]:
+    """Short label and value text for a model feature (the long form is describe_feature)."""
+    if name == "semantic_content":
+        return "Message meaning", "embedding summary"
+    if name.startswith("nlr_"):
+        return f"Nodes with {SHORT_CAT.get(name[4:], name[4:]).lower()}", f"{_ratio(math.exp(value))} usual"
+    if name.startswith("ngr_"):
+        return f"Nodes with {SHORT_CAT.get(name[4:], name[4:]).lower()}, rising", f"{_ratio(math.exp(value))} in 15 min"
+    if name.startswith("lr6_"):
+        return f"{_short_series(name[4:])} (6 h)", f"{_ratio(math.exp(value))} usual"
+    if name.startswith("lr_") and name not in ("lr_nodes", "lr_err_nodes"):
+        return f"{_short_series(name[3:])} (1 h)", f"{_ratio(math.exp(value))} usual"
+    if name.startswith("gr_"):
+        return f"{_short_series(name[3:])}, rising", f"{_ratio(math.exp(value))} in 15 min"
+    if name.startswith("sh_"):
+        return f"{_short_series(name[3:])} share", f"{value:.0%} of lines"
+    fixed = _fixed_short_labels(value)
     if name in fixed:
         return fixed[name]
     return name, f"{value:.3f}"
@@ -182,15 +207,24 @@ _CAT_PATTERN = {
 }
 
 
+_RATE_PREFIXES = ("lr6_", "lr_", "gr_", "sh_")
+
+
+def _is_rate_of(name: str, series: tuple[str, ...]) -> bool:
+    """True when the feature is a rate, growth or share of one of the given series."""
+    return any(name.startswith(prefix + one) for prefix in _RATE_PREFIXES for one in series)
+
+
 def pattern_of(name: str) -> str | None:
+    """The risk pattern (a key of PATTERNS) a model feature speaks for, or None."""
     if name.startswith(("nlr_", "ngr_")) or name in ("lr_nodes", "lr_err_nodes", "err_node_frac"):
         return "spread"
-    for pre in ("lr6_cat_", "lr_cat_", "gr_cat_", "sh_cat_"):
-        if name.startswith(pre):
-            return _CAT_PATTERN.get(name[len(pre):])
-    if any(name.startswith(p + s) for p in ("lr6_", "lr_", "gr_", "sh_") for s in ("sev2", "sev3")):
+    for prefix in ("lr6_cat_", "lr_cat_", "gr_cat_", "sh_cat_"):
+        if name.startswith(prefix):
+            return _CAT_PATTERN.get(name[len(prefix):])
+    if _is_rate_of(name, ("sev2", "sev3")):
         return "error_spike"
-    if any(name.startswith(p + s) for p in ("lr6_", "lr_", "gr_", "sh_") for s in ("total", "sev1")):
+    if _is_rate_of(name, ("total", "sev1")):
         return "volume"
     if name in ("novel_h1", "novel_24h", "tpl_distinct"):
         return "novelty"
@@ -251,6 +285,7 @@ CAT_DEPENDENCY = {"network_comm": "interconnect", "storage_io": "storage", "job_
 
 
 def service_of(component: str | None) -> tuple[str, str | None]:
+    """Service name and dependency class of the program that wrote a message ("unnamed" when none is named)."""
     if not component:
         return "unnamed", None
     if component in SERVICES:

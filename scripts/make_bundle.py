@@ -21,6 +21,7 @@ from lp2 import common as C  # noqa: E402
 PATTERNS = [
     "ui/*",
     "templates/*.parquet",
+    "templates/*_emb.npy",
     "bins/*_tpl.parquet",
     "bins/*_stats.parquet",
     "features/bgl_samples.parquet", "features/bgl_semvec.npz", "features/bgl_onsets.npy",

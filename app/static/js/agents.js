@@ -4,6 +4,7 @@ import {
   $, $$, AGENT, BIN, C, ICONS, S, api, aborted, axisCommon, card, cat, chart, cursorLine, esc, f2, fmtDur, fmtHM, fmtN,
   fmtShort, go, info, lineData, link, ms, niceMax, ratioTxt, region, sysMeta, thrData, timeFmt, tierBadge, tipCommon,
 } from "./core.js";
+import { renderCards } from "./cards.js";
 
 const IDS = ["correlation", "prediction", "recommendation"];
 const AG = { key: null, data: null, alone: {}, view: "graph", busy: null };
@@ -344,6 +345,7 @@ function detailRecommendation(r, el) {
       <details class="more"><summary>Playbook detail</summary><p style="margin:8px 0 0;color:var(--ink-2)">${esc(a.action)}</p></details>
     </div>`;
   }).join("")}</section>`;
+  if (o.cards?.length) el.insertAdjacentHTML("afterbegin", renderCards(o.cards, { kind }));
   $$("input[data-a]", el).forEach((cb) => (cb.onchange = () => {
     const a = o.actions[Number(cb.dataset.a)];
     const s = new Set(JSON.parse(localStorage.getItem(ackKey(a)) || "[]"));

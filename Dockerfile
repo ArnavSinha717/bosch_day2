@@ -20,6 +20,7 @@ COPY app ./app
 COPY lp2 ./lp2
 COPY reports ./reports
 COPY models ./models
+COPY playbook ./playbook
 
 RUN useradd --create-home --uid 10001 logpulse && mkdir -p /tmp/lp2 && chown logpulse /tmp/lp2
 USER logpulse

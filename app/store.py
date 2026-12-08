@@ -977,20 +977,26 @@ def _run_stats(system: str) -> dict:
     return out
 
 
+# Fewer past runs than this give no stable median, so the card says "not measured" instead.
+MIN_RUNS_FOR_DURATION = 20
+
+
 def typical_duration(system: str, category: str, asof: int | None) -> dict | None:
     """Median and 75th-percentile duration of past runs of this category that ended before asof."""
-    rs = _run_stats(system).get(category)
-    if rs is None:
+    runs = _run_stats(system).get(category)
+    if runs is None:
         return None
-    end, dur = rs
-    n = int(np.searchsorted(end, asof, "left")) if asof is not None else end.size
-    if n < 20:
+    ends, durations = runs
+    count = int(np.searchsorted(ends, asof, "left")) if asof is not None else ends.size
+    if count < MIN_RUNS_FOR_DURATION:
         return None
-    d = dur[:n] / 60
-    return {"median_min": round(float(np.median(d)), 1), "p75_min": round(float(np.percentile(d, 75)), 1), "runs": n,
-            "text": (f"half of {n:,} past {SHORT_CAT.get(category, category).lower()} runs on one "
-                     f"{ENTITY_KIND[system]} stopped within {_dur(float(np.median(d)))}, three quarters within "
-                     f"{_dur(float(np.percentile(d, 75)))}")}
+    minutes = durations[:count] / 60
+    median, p75 = float(np.median(minutes)), float(np.percentile(minutes, 75))
+    kind = ENTITY_KIND[system]
+    name = SHORT_CAT.get(category, category).lower()
+    return {"median_min": round(median, 1), "p75_min": round(p75, 1), "runs": count,
+            "text": (f"half of {count:,} past {name} runs on one {kind} stopped within {_dur(median)}, "
+                     f"three quarters within {_dur(p75)}")}
 
 
 def _dur(m: float) -> str:
@@ -1009,81 +1015,128 @@ IMPACT_RULE = ("High: fatal-like messages on 10+ {kind}s, or 100+ {kind}s; Mediu
                "message; Low: otherwise")
 
 
+# Thresholds of IMPACT_RULE, set by hand in the Day 2 rule (not fitted to data) and shown to the operator with
+# every impact level. Severity 3 is a fatal-like line (lexical severity).
+FATAL_SEVERITY = 3
+HIGH_IMPACT_NODES, HIGH_IMPACT_FATAL_NODES, MEDIUM_IMPACT_NODES = 100, 10, 5
+
+
 def impact_of(system: str, nodes: int, severity: int) -> str:
-    if (severity >= 3 and nodes >= 10) or nodes >= 100:
+    """High, Medium or Low impact from the number of affected nodes and the worst severity (IMPACT_RULE)."""
+    fatal = severity >= FATAL_SEVERITY
+    if (fatal and nodes >= HIGH_IMPACT_FATAL_NODES) or nodes >= HIGH_IMPACT_NODES:
         return "High"
-    if nodes >= 5 or severity >= 3:
+    if nodes >= MEDIUM_IMPACT_NODES or fatal:
         return "Medium"
     return "Low"
+
+
+# Window of the candidate actions when no region is marked, and the part of it counted as "now".
+ACTIONS_WINDOW_S = 6 * 3600
+ACTIONS_RECENT_S = 2 * 3600
+# Groups listed per action row, reasons per row and entities named per row: enough to act on, short to read.
+ACTIONS_MAX_GROUPS, ACTIONS_MAX_REASONS, ACTIONS_MAX_ENTITIES = 5, 4, 12
+ERROR_SEVERITY = 2  # lexical severity of an error-like line; lower is warning or info
+
+
+def _forecast_action_row(risk: dict, H: int, recommendation: dict, top_evidence: dict | None) -> dict:
+    """Action row of a category the forecast's evidence or drivers point to."""
+    category = recommendation["category"]
+    reason = [f"Forecast {risk['tier']} ({risk['probability']:.2f}) for a new incident within {H} min"]
+    if top_evidence:
+        reason.append(f"'{top_evidence['template'][:70]}' at {top_evidence['ratio']}x its usual rate")
+    drivers = [driver for driver in risk["shap"]["drivers"]
+               if driver["category"] == category and driver["contribution"] > 0]
+    if drivers:
+        reason.append(f"model driver: {drivers[0]['short']} {drivers[0]['value_text']}")
+    return {"category": category, "title": SHORT_CAT.get(category, category), "priority": risk["tier"],
+            "sources": ["forecast"], "action": recommendation["action"], "next_action": NEXT_ACTION.get(category),
+            "checks": recommendation["checks"], "reason": reason, "groups": [], "entities": [], "entity_count": 0,
+            "max_severity": 0, "evidence": [top_evidence] if top_evidence else [], "forecast_at": risk["at"],
+            "patterns": [pattern["name"] for pattern in risk["patterns"]], "confidence": risk["confidence"]}
+
+
+def _observed_action_row(category: str) -> dict:
+    """Empty action row of a category seen in error-like groups but not named by the forecast."""
+    return {"category": category, "title": SHORT_CAT.get(category, category), "priority": "Observed", "sources": [],
+            "action": ACTIONS[category][0], "next_action": NEXT_ACTION.get(category), "checks": ACTIONS[category][1],
+            "reason": [], "groups": [], "entities": [], "entity_count": 0, "max_severity": 0, "evidence": [],
+            "patterns": [], "confidence": None}
+
+
+def _add_observed_group(row: dict, group: dict, kind: str) -> None:
+    if "observed" not in row["sources"]:
+        row["sources"].append("observed")
+    row["max_severity"] = max(row["max_severity"], group["max_severity"])
+    if len(row["groups"]) < ACTIONS_MAX_GROUPS:
+        row["groups"].append({key: group[key] for key in
+                              ("key", "start", "end", "lines", "entities", "top_template", "ongoing")})
+    if len(row["reason"]) < ACTIONS_MAX_REASONS:
+        row["reason"].append(f"{group['lines']:,} error-like lines on {group['entities']} {kind}(s) "
+                             f"since {_fmt(group['start'])}")
+
+
+def _add_observed_groups(rows: dict, system: str, window_start: int, asof: int, region: bool) -> None:
+    """Add the error-like groups of the window (only recent ones unless a region is marked), worst first."""
+    listed = group_list(system, window_start, asof, asof, limit=200)
+    recent = [group for group in listed["shown"] if group["max_severity"] >= ERROR_SEVERITY
+              and (region or group["end"] >= asof - ACTIONS_RECENT_S)]
+    kind = ENTITY_KIND[system]
+    for group in sorted(recent, key=lambda item: (-item["max_severity"], -item["lines"])):
+        category = group["dominant_category"]
+        if category not in ACTIONS or category == "info_other":
+            continue
+        row = rows.setdefault(category, _observed_action_row(category))
+        _add_observed_group(row, group, kind)
+
+
+def _row_entities(row: dict, window_groups: dict, all_streams: Streams) -> tuple[list[str], int]:
+    """Entities of the row's groups, busiest first (at most ACTIONS_MAX_ENTITIES), and how many there are."""
+    keys = {group["key"] for group in row["groups"]}
+    components = {group["comp"] for group in window_groups["groups"] if group["key"] in keys}
+    selected = np.isin(window_groups["comp"], list(components))
+    entities = all_streams.entity[window_groups["ids"][selected]]
+    names, counts = np.unique(entities.astype(str), return_counts=True)
+    by_count = sorted(zip(names.tolist(), counts.tolist()), key=lambda pair: -pair[1])
+    return [name for name, _ in by_count][:ACTIONS_MAX_ENTITIES], int(names.size)
+
+
+def _finish_action_row(row: dict, system: str, asof: int, window_groups: dict, all_streams: Streams) -> dict:
+    """Fill in entities, confidence, impact and the suspected issue of one action row."""
+    kind = ENTITY_KIND[system]
+    if row["groups"]:
+        row["entities"], row["entity_count"] = _row_entities(row, window_groups, all_streams)
+    lines = sum(group["lines"] for group in row["groups"])
+    if row["confidence"] is None:
+        row["confidence"] = {"kind": "observed", "level": "Observed",
+                             "text": f"happening now: {lines:,} error-like lines on {row['entity_count']} {kind}(s) "
+                                     f"in the last 2 hours"}
+    level = impact_of(system, row["entity_count"], row["max_severity"]) if row["groups"] else "Not yet observed"
+    row["impact"] = {"level": level, "scope": row["entity_count"], "severity": row["max_severity"],
+                     "rule": IMPACT_RULE.format(kind=kind),
+                     "expected_recovery": typical_duration(system, row["category"], asof)}
+    row["suspected_issue"] = CAT_NAMES.get(row["category"], row["category"])
+    return row
 
 
 def actions(system: str, H: int, asof: int, lo: int | None = None) -> dict:
     """Recommended checks at asof: forecast-linked categories plus error groups observed recently (last 2 h,
     or inside [lo, asof] when a region is given)."""
-    r = risk_at(system, H, asof)
-    kind = ENTITY_KIND[system]
+    risk = risk_at(system, H, asof)
     rows: dict[str, dict] = {}
-    if r["available"]:
-        top_ev = {e["category"]: e for e in r["evidence"]}
-        for rec in r["recommendations"]:
-            c = rec["category"]
-            ev = top_ev.get(c)
-            drv = [d for d in r["shap"]["drivers"] if d["category"] == c and d["contribution"] > 0]
-            reason = [f"Forecast {r['tier']} ({r['probability']:.2f}) for a new incident within {H} min"]
-            if ev:
-                reason.append(f"'{ev['template'][:70]}' at {ev['ratio']}x its usual rate")
-            if drv:
-                reason.append(f"model driver: {drv[0]['short']} {drv[0]['value_text']}")
-            rows[c] = {"category": c, "title": SHORT_CAT.get(c, c), "priority": r["tier"], "sources": ["forecast"],
-                       "action": rec["action"], "next_action": NEXT_ACTION.get(c), "checks": rec["checks"],
-                       "reason": reason, "groups": [], "entities": [], "entity_count": 0, "max_severity": 0,
-                       "evidence": [ev] if ev else [], "forecast_at": r["at"],
-                       "patterns": [p["name"] for p in r["patterns"]],
-                       "confidence": r["confidence"]}
-    wlo = lo if lo is not None and lo < asof else asof - 6 * 3600
-    W = group_list(system, wlo, asof, asof, limit=200)
-    recent = [g for g in W["shown"] if g["max_severity"] >= 2 and (lo is not None or g["end"] >= asof - 2 * 3600)]
-    for g in sorted(recent, key=lambda g: (-g["max_severity"], -g["lines"])):
-        c = g["dominant_category"]
-        if c not in ACTIONS or c == "info_other":
-            continue
-        row = rows.setdefault(c, {"category": c, "title": SHORT_CAT.get(c, c), "priority": "Observed", "sources": [],
-                                  "action": ACTIONS[c][0], "next_action": NEXT_ACTION.get(c), "checks": ACTIONS[c][1],
-                                  "reason": [], "groups": [], "entities": [], "entity_count": 0, "max_severity": 0,
-                                  "evidence": [], "patterns": [], "confidence": None})
-        if "observed" not in row["sources"]:
-            row["sources"].append("observed")
-        row["max_severity"] = max(row["max_severity"], g["max_severity"])
-        if len(row["groups"]) < 5:
-            row["groups"].append({"key": g["key"], "start": g["start"], "end": g["end"], "lines": g["lines"],
-                                  "entities": g["entities"], "top_template": g["top_template"], "ongoing": g["ongoing"]})
-        if len(row["reason"]) < 4:
-            row["reason"].append(f"{g['lines']:,} error-like lines on {g['entities']} {kind}(s) since {_fmt(g['start'])}")
-    det = []
-    W2 = window(system, wlo, asof, asof)
-    S = streams(system)
-    for row in rows.values():
-        if row["groups"]:
-            comps = {g["comp"] for g in W2["groups"] if g["key"] in {x["key"] for x in row["groups"]}}
-            sel = np.isin(W2["comp"], list(comps))
-            ent = S.entity[W2["ids"][sel]]
-            u, cnt = np.unique(ent.astype(str), return_counts=True)
-            row["entities"] = [x for x, _ in sorted(zip(u.tolist(), cnt.tolist()), key=lambda t: -t[1])][:12]
-            row["entity_count"] = int(u.size)
-        lines = sum(g["lines"] for g in row["groups"])
-        if row["confidence"] is None:
-            row["confidence"] = {"kind": "observed", "level": "Observed",
-                                 "text": f"happening now: {lines:,} error-like lines on {row['entity_count']} {kind}(s) "
-                                         f"in the last 2 hours"}
-        row["impact"] = {"level": impact_of(system, row["entity_count"], row["max_severity"]) if row["groups"] else "Not yet observed",
-                         "scope": row["entity_count"], "severity": row["max_severity"],
-                         "rule": IMPACT_RULE.format(kind=kind),
-                         "expected_recovery": typical_duration(system, row["category"], asof)}
-        row["suspected_issue"] = CAT_NAMES.get(row["category"], row["category"])
-        det.append(row)
-    det.sort(key=lambda x: (TIER_RANK.get(x["priority"], 9), -sum(g["lines"] for g in x["groups"])))
+    if risk["available"]:
+        top_evidence = {item["category"]: item for item in risk["evidence"]}
+        for recommendation in risk["recommendations"]:
+            category = recommendation["category"]
+            rows[category] = _forecast_action_row(risk, H, recommendation, top_evidence.get(category))
+    window_start = lo if lo is not None and lo < asof else asof - ACTIONS_WINDOW_S
+    _add_observed_groups(rows, system, window_start, asof, region=lo is not None)
+    window_groups = window(system, window_start, asof, asof)
+    all_streams = streams(system)
+    finished = [_finish_action_row(row, system, asof, window_groups, all_streams) for row in rows.values()]
+    finished.sort(key=lambda row: (TIER_RANK.get(row["priority"], 9), -sum(group["lines"] for group in row["groups"])))
     return {"system": system, "asof": asof, "horizon_min": H,
-            "forecast": {k: r.get(k) for k in ("available", "tier", "probability", "at")}, "rows": det,
+            "forecast": {key: risk.get(key) for key in ("available", "tier", "probability", "at")}, "rows": finished,
             "note": "priority = forecast tier when the forecast's evidence or drivers point to the category; "
                     "'Observed' = error-like groups active in the last 2 hours with no forecast link. Suggestions "
                     "for an operator; nothing is changed automatically."}
