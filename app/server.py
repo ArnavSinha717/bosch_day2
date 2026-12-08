@@ -161,7 +161,8 @@ def anomaly_models(system: str):
 
 @app.get("/api/anomalies")
 def anomalies(system: str, model: str, start: int, end: int, asof: int | None = None, horizon: int = 120):
-    return _guard(store.anomalies, system, model, start, end, _snap(asof), horizon)
+    from app import skeptic   # Day 1 Skeptic: a verdict and its reasons on every detector region
+    return _guard(skeptic.review, system, _guard(store.anomalies, system, model, start, end, _snap(asof), horizon), _snap(asof))
 
 
 @app.get("/api/hadoop")

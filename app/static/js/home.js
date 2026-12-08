@@ -4,6 +4,7 @@ import {
   $, AGENT, AM, BIN, C, ICONS, S, api, aborted, axisCommon, card, cat, chart, closeLayer, compact, cursorLine, debounce,
   esc, f2, fmtDur, fmtHM, fmtN, fmtShort, go, info, link, modelId, ms, sysMeta, timeFmt, tipCommon, ui,
 } from "./core.js";
+import { SKP, countsText, legendHtml, notesHtml, shown, skArea, skItem, skLabel } from "./skeptic.js";
 
 const HM = { chart: null, log: true, labels: false, data: null, mouse: [0, 0], brushedAt: 0 };
 
@@ -22,6 +23,7 @@ export function pageOverview(root) {
       <span class="li"><span class="sw" style="background:${C.gray}"></span>All lines</span>
       <span class="li"><span class="sw box" style="background:rgba(211,58,58,.16);border:1px solid rgba(211,58,58,.5)"></span><span id="hmLegModel">Anomaly</span></span>
       <span class="li"><span class="sw dot" style="background:${C.crit}"></span>Strongest point</span>
+      ${legendHtml()}
       <span style="flex:1"></span>
       <label><input type="checkbox" id="hmLog" ${HM.log ? "checked" : ""}> Log scale</label>
       <label data-tip="Benchmark alert labels: the incidents the admins tagged. Shown only once the replay passes them."><input type="checkbox" id="hmLab" ${HM.labels ? "checked" : ""}> Labelled incidents</label>
@@ -29,6 +31,7 @@ export function pageOverview(root) {
   </section>`;
   $("#hmLog").onchange = (e) => { HM.log = e.target.checked; updateOverview(); };
   $("#hmLab").onchange = (e) => { HM.labels = e.target.checked; updateOverview(); };
+  $("#hmRej").onchange = (e) => { SKP.hideRejected = e.target.checked; if (HM.data) draw(HM.data.act, HM.data.an, HM.data.risk); };
   $("#hmFit").onclick = () => go({ from: S.t - 9 * 3600, to: S.t + 3 * 3600 });
   const c = chart($("#hmChart"));
   HM.chart = c;
@@ -49,7 +52,7 @@ export function pageOverview(root) {
     if (!c.containPixel({ gridIndex: 0 }, px)) return;
     const t = c.convertFromPixel({ xAxisIndex: 0 }, ev.offsetX) / 1000;
     const tol = ((S.to - S.from) / c.getWidth()) * 8;
-    const hit = HM.data.an.regions.filter((r) => t >= r.start - tol && t <= r.end + tol).sort((a, b) => Math.abs(t - a.peak_t) - Math.abs(t - b.peak_t))[0];
+    const hit = shown(HM.data.an).filter((r) => t >= r.start - tol && t <= r.end + tol).sort((a, b) => Math.abs(t - a.peak_t) - Math.abs(t - b.peak_t))[0];
     if (hit) anomalyMenu(ev.event.clientX, ev.event.clientY, hit);
   });
   c.on("datazoom", debounce(() => {
@@ -65,12 +68,12 @@ function anomalyMenu(x, y, r) {
     ? `${esc(cat(r.category))} · ${fmtN(r.entities)} ${r.entities === 1 ? sysMeta().entity_kind : sysMeta().entity_kind + "s"} · ${fmtN(r.peak_score)} lines${r.ongoing ? " · still active" : ""}`
     : m.kind === "forecast" ? `alarm, peak probability ${f2(r.peak_score)}` : `peak score ${f2(r.strength)}× the model's threshold · ${r.bins} bin${r.bins === 1 ? "" : "s"}`;
   agentMenu(x, y, { start: Math.max(S.from, r.start - 30 * 60), end: Math.min(r.end + BIN, S.t), g: r.key || null,
-    title: `${m.kind === "groups" ? "Error group" : m.kind === "forecast" ? "Forecast alarm" : "Anomaly"} ${fmtShort(r.start)} → ${fmtHM(r.end)}`, sub });
+    title: `${m.kind === "groups" ? "Error group" : m.kind === "forecast" ? "Forecast alarm" : "Anomaly"} ${fmtShort(r.start)} → ${fmtHM(r.end)}`, sub, extra: notesHtml(r) });
 }
 
 function agentMenu(x, y, reg) {
   const base = { page: "agents", rs: reg.start, re: reg.end, g: reg.g || null, sel: null };
-  card(x, y, `<div class="pt"><b>${esc(reg.title)}</b><span class="muted">${reg.sub}</span></div>
+  card(x, y, `<div class="pt"><b>${esc(reg.title)}</b><span class="muted">${reg.sub}</span></div>${reg.extra || ""}
     <div class="lbl">Ask an agent about it</div>
     ${["correlation", "prediction", "recommendation"].map((a) => `<a class="agent-opt" href="${link({ ...base, tab: a })}">
       <span class="ai" style="background:${AGENT[a].color}">${ICONS[a]}</span><span><b>${AGENT[a].name}</b><span class="d">${AGENT[a].ask}</span></span></a>`).join("")}
@@ -93,7 +96,8 @@ export async function updateOverview() {
     HM.data = { act, an, risk };
     $("#hmLegModel").textContent = `Anomaly (${mm ? mm.name.split(" · ")[0].split(" (")[0] : model})`;
     const tp = AM[S.sys]?.test_period;
-    $("#hmNote").textContent = `${an.total} ${an.kind === "groups" ? "error group" : an.kind === "forecast" ? "alarm" : "anomal"}${an.kind === "detector" ? (an.total === 1 ? "y" : "ies") : an.total === 1 ? "" : "s"} in view · ${mm?.name || model}${mm?.ap != null ? ` · average precision ${f2(mm.ap)} on the test period` : ""}`;
+    $("#hmNote").textContent = `${an.total} ${an.kind === "groups" ? "error group" : an.kind === "forecast" ? "alarm" : "anomal"}${an.kind === "detector" ? (an.total === 1 ? "y" : "ies") : an.total === 1 ? "" : "s"} in view · ${mm?.name || model}${mm?.ap != null ? ` · average precision ${f2(mm.ap)} on the test period` : ""}${countsText(an)}`;
+    $("#hmSkLeg").style.display = an.kind === "detector" ? "" : "none";
     $("#hmInfo").innerHTML = info(`${an.rule}.${an.kind === "detector" && tp ? ` Detectors were fitted on the training period; scores from ${fmtShort(tp[0])} on are out-of-sample.` : ""} Changing the model in the top bar changes the shaded regions.`);
     draw(act, an, risk);
   } catch (e) { if (!aborted(e)) $("#hmNote").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
@@ -113,7 +117,7 @@ function draw(act, an, risk) {
     for (let k = Math.max(0, i - 1); k <= Math.min(err.length - 1, i + 1); k++) v = Math.max(v, err[k] || 0);
     return Math.max(v, HM.log ? 1 : 0);
   };
-  const regs = an.regions;
+  const regs = shown(an);
   const pts = regs.map((r) => ({ r, y: yAt(r.peak_t) }));
   const top = new Set([...pts].sort((a, b) => b.y - a.y).slice(0, 3).map((p) => p.r));
   const label = (r, y) => (an.kind === "groups" ? `${cat(r.category)} · ${fmtN(r.entities)} ${sysMeta().entity_kind}${r.entities === 1 ? "" : "s"}`
@@ -143,12 +147,12 @@ function draw(act, an, risk) {
       { name: "Error-like lines", type: "line", showSymbol: false, silent: true, lineStyle: { width: 1.8, color: C.teal }, itemStyle: { color: C.teal },
         areaStyle: { color: "rgba(15,157,143,0.10)", origin: "start" }, data: act.t.map((t, j) => [ms(t), val(err[j])]),
         markArea: { silent: true, itemStyle: { color: "rgba(211,58,58,0.10)", borderColor: "rgba(211,58,58,0.35)", borderWidth: 0.6 },
-          data: regs.map((r) => [{ xAxis: ms(r.start) }, { xAxis: ms(Math.max(r.end, r.start + BIN)) }]) },
+          data: regs.map((r) => [{ xAxis: ms(r.start), ...skArea(r) }, { xAxis: ms(Math.max(r.end, r.start + BIN)) }]) },
         markLine: { silent: true, symbol: "none", data: [...onsets, ...cursorLine()] } },
-      { name: "anomaly", type: "scatter", symbolSize: 9, cursor: "pointer", z: 5,
+      { name: "anomaly", type: "scatter", symbolSize: 9, cursor: "pointer", z: 5, labelLayout: { hideOverlap: true },
         itemStyle: { color: C.crit, borderColor: "#fff", borderWidth: 1.5 },
-        data: pts.map((p) => ({ value: [ms(p.r.peak_t), p.y], r: p.r,
-          label: { show: top.has(p.r), formatter: label(p.r, p.y), position: "top", distance: 8, color: C.ink, fontWeight: 600, fontSize: 12.5 } })),
+        data: pts.map((p) => ({ value: [ms(p.r.peak_t), p.y], r: p.r, ...skItem(p.r),
+          label: skLabel(p.r, top.has(p.r), { show: top.has(p.r), formatter: label(p.r, p.y), position: "top", distance: 8, color: C.ink, fontWeight: 600, fontSize: 12.5 }) })),
         tooltip: { show: false } },
     ],
   }, true);

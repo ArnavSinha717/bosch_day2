@@ -1,0 +1,160 @@
+{
+  "system": "bgl",
+  "detector": "D6_knn_stat_sem_normal_only",
+  "detector_name": "D6 kNN \u00b7 stats + semantics, normal-only",
+  "default_rule": "highest average precision on the test period",
+  "test_period": [
+    1132772400,
+    1136390700
+  ],
+  "threshold": 9.744397929702314,
+  "test_bins": 2121,
+  "test_alert_bin_share": 0.069307,
+  "config": {
+    "persistence_min_bins": 2,
+    "agreement_detector": "D0_error_ratio",
+    "agreement_fallback": "D2_iforest_stat",
+    "rhythm_percentile": 95,
+    "rhythm_min_history": 12,
+    "noise_top_share": 0.5,
+    "noise_error_share": 0.05,
+    "error_lexsev": 2
+  },
+  "rule": "noise fails -> rejected; otherwise persistence + agreement + daily rhythm: 3 passes -> confirmed, 2 -> downgraded, fewer -> rejected",
+  "verdicts": {
+    "confirmed": 14,
+    "downgraded": 30,
+    "rejected": 64
+  },
+  "checks_passed": {
+    "persistence": 33,
+    "agreement": 60,
+    "daily_rhythm": 40,
+    "noise": 100
+  },
+  "before": {
+    "regions": 108,
+    "flagged_bins": 156,
+    "alert_bins": 116,
+    "alert_bin_share": 0.74359,
+    "incidents_caught": 64,
+    "incidents": 69,
+    "incident_share": 0.927536
+  },
+  "after": {
+    "regions": 44,
+    "flagged_bins": 76,
+    "alert_bins": 69,
+    "alert_bin_share": 0.907895,
+    "incidents_caught": 37,
+    "incidents": 69,
+    "incident_share": 0.536232
+  },
+  "confirmed_only": {
+    "regions": 14,
+    "flagged_bins": 30,
+    "alert_bins": 25,
+    "alert_bin_share": 0.833333,
+    "incidents_caught": 12,
+    "incidents": 69,
+    "incident_share": 0.173913
+  },
+  "by_verdict": {
+    "confirmed": {
+      "regions": 14,
+      "flagged_bins": 30,
+      "alert_bins": 25,
+      "alert_bin_share": 0.833333,
+      "incidents_caught": 12,
+      "incidents": 69,
+      "incident_share": 0.173913
+    },
+    "downgraded": {
+      "regions": 30,
+      "flagged_bins": 46,
+      "alert_bins": 44,
+      "alert_bin_share": 0.956522,
+      "incidents_caught": 25,
+      "incidents": 69,
+      "incident_share": 0.362319
+    },
+    "rejected": {
+      "regions": 64,
+      "flagged_bins": 80,
+      "alert_bins": 47,
+      "alert_bin_share": 0.5875,
+      "incidents_caught": 28,
+      "incidents": 69,
+      "incident_share": 0.405797
+    }
+  },
+  "incident_source": "ui/bgl_replay_H120_meta.json onsets (lp2.features incident table, significant bursts) with onset in the test period; caught = a region overlaps [onset, end]",
+  "examples": [
+    {
+      "start": 1133203800,
+      "end": 1133204400,
+      "peak_t": 1133203800,
+      "bins": 2,
+      "strength": 1.71,
+      "verdict": "confirmed",
+      "skeptic_checks": {
+        "persistence": true,
+        "agreement": true,
+        "daily_rhythm": true,
+        "noise": true
+      },
+      "skeptic_notes": [
+        "Persistence. Passed: the anomaly covers 2 five-minute bins (10 min); at least 2 are needed.",
+        "Agreement. Passed: D0 Error ratio (rule) also flags 1 of the region's 2 bins.",
+        "Daily rhythm. Passed: the peak bin (18:50 UTC) had 595 lines and 473 error-like lines; the 95th percentiles for 18:00-18:59 in the training period are 5,635 and 216.",
+        "Noise. Passed: the most common message type makes up 59% of the region's 856 lines (error-like), and 62.7% of the lines are error-like."
+      ],
+      "alert_bins": 2,
+      "flagged_bins": 2
+    },
+    {
+      "start": 1133200500,
+      "end": 1133201100,
+      "peak_t": 1133200800,
+      "bins": 2,
+      "strength": 1.94,
+      "verdict": "downgraded",
+      "skeptic_checks": {
+        "persistence": true,
+        "agreement": true,
+        "daily_rhythm": false,
+        "noise": true
+      },
+      "skeptic_notes": [
+        "Persistence. Passed: the anomaly covers 2 five-minute bins (10 min); at least 2 are needed.",
+        "Agreement. Passed: D0 Error ratio (rule) also flags 1 of the region's 2 bins.",
+        "Daily rhythm. Failed: the peak bin (18:00 UTC) had 990 lines and 172 error-like lines; the 95th percentiles for 18:00-18:59 in the training period are 5,635 and 216.",
+        "Noise. Passed: the most common message type makes up 28% of the region's 1,142 lines (not error-like), and 17.0% of the lines are error-like."
+      ],
+      "alert_bins": 2,
+      "flagged_bins": 2
+    },
+    {
+      "start": 1133494200,
+      "end": 1133494500,
+      "peak_t": 1133494200,
+      "bins": 1,
+      "strength": 2.08,
+      "verdict": "rejected",
+      "skeptic_checks": {
+        "persistence": false,
+        "agreement": false,
+        "daily_rhythm": true,
+        "noise": true
+      },
+      "skeptic_notes": [
+        "Persistence. Failed: the anomaly covers 1 five-minute bin (5 min); at least 2 are needed.",
+        "Agreement. Failed: D0 Error ratio (rule) flags none of the region's 1 bins.",
+        "Daily rhythm. Passed: the peak bin (03:30 UTC) had 680 lines and 679 error-like lines; the 95th percentiles for 03:00-03:59 in the training period are 2,013 and 263.",
+        "Noise. Passed: the most common message type makes up 100% of the region's 680 lines (error-like), and 99.9% of the lines are error-like."
+      ],
+      "alert_bins": 1,
+      "flagged_bins": 1
+    }
+  ]
+}
