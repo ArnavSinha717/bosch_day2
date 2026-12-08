@@ -6,6 +6,17 @@ Fresh pipeline, separate from the Day 1 code in `src/logpulse`. Read in this ord
 3. `docs/RESULTS.md`: every measured number (generated).
 `STATUS.md` is the overnight build log.
 
+**Dashboard and agents** (`docs/DASHBOARD.md`).
+- **Home:** one plot of the logs with the anomalies of a chosen model (detectors D0–D6, forecast alarms, or correlated groups). Click an anomaly or drag a region to open an agent on it.
+- **Agents:** the **Correlation**, **Prediction** and **Recommendation** agents, standalone or chained as a LangGraph pipeline, each with its evidence and tool trace.
+- **Evaluation:** the saved evaluation results.
+
+Run `../.venv/Scripts/python.exe -m uvicorn app.server:app --port 8802` from `day2/` and open http://127.0.0.1:8802. Docker: `docker compose up --build` (`docs/DEPLOY.md`).
+
+The natural-language Advisor is the next build.
+
+Precompute for the UI: `bash scripts/ui_chain.sh`, then `$PY -m lp2.uidata activity bgl thunderbird` and `$PY -m lp2.uidata detectors bgl thunderbird`.
+
 Serving for tomorrow's agents: `lp2/serve.py` (`risk(system, at, horizon)`), `lp2/tools.py` (read-only tools),
 `reports/replay_*.json` (risk over the test period), `reports/demo_cases.json` (warned / missed / false alarm),
 `reports/incidents_*.json` (correlated incident timelines), `reports/rootcause_hadoop.json`.

@@ -1,0 +1,11 @@
+# Runtime dependencies of the dashboard server and the agents (pinned: the saved fold models are pickled
+# scikit-learn / LightGBM objects and must load with the versions that wrote them).
+fastapi==0.165.2
+uvicorn==0.55.0
+polars==2.2.0
+pyarrow==26.0.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+langgraph==1.2.25

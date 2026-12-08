@@ -1,0 +1,12 @@
+# docker compose up --build   ->   http://localhost:8802
+# LP_DATA points at the Day 2 data: the full ../data/day2 folder, or a slim bundle made with
+# scripts/make_bundle.py (only the files the dashboard reads).
+services:
+  logpulse:
+    build: .
+    image: logpulse-day2:latest
+    ports:
+      - "8802:8802"
+    volumes:
+      - ${LP_DATA:-../data/day2}:/app/data/day2:ro
+    restart: unless-stopped

@@ -99,3 +99,163 @@ def category_of_feature(name: str) -> str | None:
     if name.startswith(("lr_sev", "gr_sev", "lr6_sev", "sem_err")):
         return None
     return None
+
+
+# ------------------------------------------------------------------ dashboard vocabulary (short labels, patterns)
+SHORT_CAT = {
+    "memory_error": "Memory errors", "network_comm": "Network errors", "timeout": "Timeouts", "storage_io": "Storage I/O errors",
+    "resource_exhaustion": "Resource exhaustion", "hardware_fault": "Hardware faults", "process_crash": "Process crashes",
+    "kernel_system": "Kernel errors", "job_scheduler": "Scheduler errors", "auth_security": "Auth failures",
+    "data_corruption": "Data corruption", "retry_recovery": "Retries", "service_lifecycle": "Service restarts",
+    "dependency_service": "Supporting-service errors", "config_state": "Config changes", "info_other": "Other messages",
+}
+_SHORT_SERIES = {"total": "All log lines", "sev1": "Warnings", "sev2": "Error lines", "sev3": "Fatal lines"}
+
+
+def _ratio(x: float) -> str:
+    return f"{x:.1f}×" if x < 10 else f"{x:,.0f}×"
+
+
+def short_feature(name: str, value: float) -> tuple[str, str]:
+    """Short label and value text for a model feature (the long form is describe_feature)."""
+    import math
+    def series(s):
+        return SHORT_CAT.get(s[4:], s[4:]) if s.startswith("cat_") else _SHORT_SERIES.get(s, s)
+    if name == "semantic_content":
+        return "Message meaning", "embedding summary"
+    if name.startswith("nlr_"):
+        return f"Nodes with {SHORT_CAT.get(name[4:], name[4:]).lower()}", f"{_ratio(math.exp(value))} usual"
+    if name.startswith("ngr_"):
+        return f"Nodes with {SHORT_CAT.get(name[4:], name[4:]).lower()}, rising", f"{_ratio(math.exp(value))} in 15 min"
+    if name.startswith("lr6_"):
+        return f"{series(name[4:])} (6 h)", f"{_ratio(math.exp(value))} usual"
+    if name.startswith("lr_") and name not in ("lr_nodes", "lr_err_nodes"):
+        return f"{series(name[3:])} (1 h)", f"{_ratio(math.exp(value))} usual"
+    if name.startswith("gr_"):
+        return f"{series(name[3:])}, rising", f"{_ratio(math.exp(value))} in 15 min"
+    if name.startswith("sh_"):
+        return f"{series(name[3:])} share", f"{value:.0%} of lines"
+    fixed = {
+        "lr_nodes": ("Nodes logging", f"{_ratio(math.exp(value))} usual"),
+        "lr_err_nodes": ("Nodes with errors", f"{_ratio(math.exp(value))} usual"),
+        "err_node_frac": ("Nodes with errors", f"{value:.0%} of active"),
+        "top_node_share": ("Busiest node's share", f"{value:.0%} of lines"),
+        "active_frac": ("Logging activity", f"{value:.0%} of bins"),
+        "novel_h1": ("New message types (1 h)", f"{math.expm1(value):.0f}"),
+        "novel_24h": ("New message types (24 h)", f"{math.expm1(value):.0f}"),
+        "cat_entropy": ("Category mix", f"entropy {value:.2f}"),
+        "tpl_entropy": ("Message mix", f"entropy {value:.2f}"),
+        "tpl_distinct": ("Distinct message types", f"{math.expm1(value):.0f}"),
+        "sem_drift_1h": ("Meaning drift (1 h)", f"{value:.3f}"),
+        "sem_drift_15m": ("Meaning drift (15 min)", f"{value:.3f}"),
+        "sem_err_drift": ("Error-meaning drift", f"{value:.3f}"),
+    }
+    if name in fixed:
+        return fixed[name]
+    return name, f"{value:.3f}"
+
+
+# Risk patterns: what kind of change a model driver is. Named after the brief's examples (error spike, resource
+# saturation, increasing latency); logs carry no latency metric, so rising timeouts stand in for it.
+PATTERNS = {
+    "error_spike": "Error spike",
+    "resource_saturation": "Resource saturation",
+    "latency": "Increasing latency (timeouts)",
+    "spread": "Spreading across nodes",
+    "hardware": "Hardware degradation",
+    "kernel": "Kernel / OS errors",
+    "crash_loop": "Crashes / restarts",
+    "network": "Network trouble",
+    "storage": "Storage trouble",
+    "scheduler": "Scheduler trouble",
+    "novelty": "New message types",
+    "drift": "Behaviour change",
+    "volume": "Log volume surge",
+    "hotspot": "Concentrated on one node",
+}
+_CAT_PATTERN = {
+    "resource_exhaustion": "resource_saturation", "timeout": "latency", "retry_recovery": "latency",
+    "hardware_fault": "hardware", "memory_error": "hardware", "kernel_system": "kernel",
+    "process_crash": "crash_loop", "service_lifecycle": "crash_loop", "network_comm": "network",
+    "storage_io": "storage", "data_corruption": "storage", "job_scheduler": "scheduler",
+    "dependency_service": "network", "auth_security": "error_spike", "config_state": "drift", "info_other": "volume",
+}
+
+
+def pattern_of(name: str) -> str | None:
+    if name.startswith(("nlr_", "ngr_")) or name in ("lr_nodes", "lr_err_nodes", "err_node_frac"):
+        return "spread"
+    for pre in ("lr6_cat_", "lr_cat_", "gr_cat_", "sh_cat_"):
+        if name.startswith(pre):
+            return _CAT_PATTERN.get(name[len(pre):])
+    if any(name.startswith(p + s) for p in ("lr6_", "lr_", "gr_", "sh_") for s in ("sev2", "sev3")):
+        return "error_spike"
+    if any(name.startswith(p + s) for p in ("lr6_", "lr_", "gr_", "sh_") for s in ("total", "sev1")):
+        return "volume"
+    if name in ("novel_h1", "novel_24h", "tpl_distinct"):
+        return "novelty"
+    if name.startswith("sem_") or name in ("semantic_content", "cat_entropy", "tpl_entropy"):
+        return "drift"
+    if name == "top_node_share":
+        return "hotspot"
+    return None
+
+
+# Next best action per category: one imperative an operator can take now, plus the playbook detail in ACTIONS.
+NEXT_ACTION = {
+    "memory_error": "Drain the node and schedule a DIMM swap",
+    "network_comm": "Fail over or reset the affected link; drain nodes behind it",
+    "timeout": "Clear the backed-up queue and check the slow dependency",
+    "storage_io": "Fail over or remount the storage target",
+    "resource_exhaustion": "Free space/memory or scale up the exhausted resource",
+    "hardware_fault": "Drain the node and open a hardware ticket",
+    "process_crash": "Restart the crashed service; roll back if a change preceded it",
+    "kernel_system": "Drain and test the node",
+    "job_scheduler": "Restart the scheduler daemon and requeue failed jobs",
+    "auth_security": "Lock or fix the failing account",
+    "data_corruption": "Stop writes and restore from replica",
+    "retry_recovery": "Throttle retries and fix their target",
+    "service_lifecycle": "Stop the restart loop and check the watchdog",
+    "dependency_service": "Restart the supporting service (DNS/NTP/DHCP/mail)",
+    "config_state": "Roll back to the last known good configuration",
+    "info_other": "Watch the trend",
+}
+
+# Program named in a message -> (service, dependency class). From the programs that appear in BGL and Thunderbird.
+SERVICES = {
+    "kernel": ("Linux kernel", None), "KERNEL": ("Compute-node kernel", None), "APP": ("Application", None),
+    "HARDWARE": ("Hardware monitor", "hardware"), "DISCOVERY": ("Hardware discovery", "hardware"),
+    "MMCS": ("Control system (MMCS)", "control system"), "CMCS": ("Control system (CMCS)", "control system"),
+    "BGLMASTER": ("BGL master", "control system"), "MONITOR": ("Environment monitor", "hardware"),
+    "LINKCARD": ("Link card", "interconnect"), "SERV_NET": ("Service network", "interconnect"),
+    "ib_sm": ("InfiniBand subnet manager", "interconnect"), "ib_sm.x": ("InfiniBand subnet manager", "interconnect"),
+    "ib_sm.test": ("InfiniBand subnet manager", "interconnect"), "ib_sm.working": ("InfiniBand subnet manager", "interconnect"),
+    "moab": ("Moab scheduler", "scheduler"), "pbs_mom": ("PBS node daemon", "scheduler"),
+    "pbs_server": ("PBS server", "scheduler"), "PBS_Server": ("PBS server", "scheduler"),
+    "MDT": ("Lustre metadata", "storage"), "LustreError": ("Lustre filesystem", "storage"),
+    "mount.panfs": ("Panasas filesystem", "storage"), "rpc.mountd": ("NFS mount daemon", "storage"),
+    "mount": ("mount", "storage"), "fsck": ("fsck", "storage"), "smartd": ("Disk health (smartd)", "storage"),
+    "sshd": ("SSH", "authentication"), "sshd(pam_unix)": ("SSH", "authentication"), "login": ("login", "authentication"),
+    "login(pam_unix)": ("login", "authentication"), "su": ("su", "authentication"), "sudo": ("sudo", "authentication"),
+    "crond": ("cron", None), "CROND": ("cron", None), "xinetd": ("xinetd", None),
+    "sendmail": ("Mail", "supporting service"), "postfix/smtp": ("Mail", "supporting service"),
+    "postfix/qmgr": ("Mail", "supporting service"), "ntpd": ("NTP time sync", "supporting service"),
+    "dhcpd": ("DHCP", "supporting service"), "dhclient": ("DHCP", "supporting service"),
+    "distccd": ("distcc build service", None), "smokeping": ("Network monitor (smokeping)", "monitoring"),
+    "/usr/sbin/gmetad": ("Ganglia monitor", "monitoring"), "ACPI": ("ACPI power", "hardware"),
+    "chassis_mgr.x": ("Chassis manager", "hardware"),
+}
+CAT_DEPENDENCY = {"network_comm": "interconnect", "storage_io": "storage", "job_scheduler": "scheduler",
+                  "dependency_service": "supporting service", "auth_security": "authentication",
+                  "hardware_fault": "hardware", "memory_error": "hardware"}
+
+
+def service_of(component: str | None) -> tuple[str, str | None]:
+    if not component:
+        return "unnamed", None
+    if component in SERVICES:
+        return SERVICES[component]
+    if component.startswith("postfix/"):
+        return "Mail", "supporting service"
+    base = component.split("(")[0].split("/")[0]
+    return SERVICES.get(base, (component, None))

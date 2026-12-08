@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 RAW = REPO / "data" / "raw"
-OUT = REPO / "data" / "day2"
+OUT = Path(os.environ.get("LP2_DATA", REPO / "data" / "day2"))   # LP2_DATA: run from a data bundle
 EVENTS = OUT / "events"          # per-line parquet parts, one folder per system
 TEMPLATES = OUT / "templates"    # one parquet per system: tpl id, template text, counts, severity, category
 BINS = OUT / "bins"              # 5-minute aggregates
@@ -22,7 +22,10 @@ REPORTS = REPO / "day2" / "reports"   # small JSON results, committed
 TMP = Path(os.environ.get("LP2_TMP", "E:/BOASH/.tmp"))
 
 for _d in (OUT, EVENTS, TEMPLATES, BINS, FEATURES, MODELS, REPORTS, TMP):
-    _d.mkdir(parents=True, exist_ok=True)
+    try:
+        _d.mkdir(parents=True, exist_ok=True)
+    except OSError:   # read-only data mount (the Docker image serves the dashboard from a read-only volume)
+        pass
 
 os.environ.setdefault("TMP", str(TMP))
 os.environ.setdefault("TEMP", str(TMP))
