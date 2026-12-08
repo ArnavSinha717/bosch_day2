@@ -1,0 +1,1029 @@
+{
+  "system": "bgl",
+  "incidents_by_type": {
+    "APPCHILD": 1,
+    "APPOUT": 1,
+    "APPRES": 3,
+    "APPSEV": 37,
+    "APPTO": 3,
+    "KERNDTLB": 1,
+    "KERNMC": 45,
+    "KERNMNTF": 7,
+    "KERNNOETH": 1,
+    "KERNPOW": 2,
+    "KERNRTSP": 1,
+    "KERNSERV": 1,
+    "KERNSOCK": 5,
+    "KERNTERM": 8,
+    "MASABNORM": 1
+  },
+  "horizons": {
+    "60": {
+      "B2_novelty": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 1,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 4,
+          "predictable": 28
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 1,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 7,
+          "predictable": 39
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 1,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 0
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 2,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 5,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "M5s_lgbm_US": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 0,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 5,
+          "predictable": 28
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 0,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 9,
+          "predictable": 39
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 0,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 0
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 0,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "M6_lgbm_USP": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 5,
+          "predictable": 28
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 1,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 6,
+          "predictable": 39
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 1,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 0
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 2,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 1,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "N1_gru_stat": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 1,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 10,
+          "predictable": 28
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 8,
+          "predictable": 39
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 1,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 0
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 2,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "N2_xattn": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 0,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 7,
+          "predictable": 28
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 0,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 4,
+          "predictable": 39
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 0,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 0
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 1,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      }
+    },
+    "120": {
+      "B2_novelty": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 5,
+          "predictable": 30
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 1,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 8,
+          "predictable": 40
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 1,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 2,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 6,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "M5s_lgbm_US": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 8,
+          "predictable": 30
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 3,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 6,
+          "predictable": 40
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 0,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 2,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "M6_lgbm_USP": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 4,
+          "predictable": 30
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 3,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 9,
+          "predictable": 40
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 0,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 1,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        }
+      },
+      "N1_gru_stat": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 14,
+          "predictable": 30
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 9,
+          "predictable": 40
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 3,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 2,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 2,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "N2_xattn": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 0,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 12,
+          "predictable": 30
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 0,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 7,
+          "predictable": 40
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 0,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 4
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 1,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      }
+    },
+    "360": {
+      "B2_novelty": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 3,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 10,
+          "predictable": 35
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 3,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 16,
+          "predictable": 44
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 3,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 2,
+          "predictable": 5
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 7,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "M5s_lgbm_US": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 3,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 10,
+          "predictable": 35
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 8,
+          "predictable": 44
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 5,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 3,
+          "predictable": 5
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 4,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        }
+      },
+      "M6_lgbm_USP": {
+        "APPCHILD": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        },
+        "APPOUT": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "APPRES": {
+          "incidents": 3,
+          "detected": 3,
+          "predictable": 3
+        },
+        "APPSEV": {
+          "incidents": 37,
+          "detected": 10,
+          "predictable": 35
+        },
+        "APPTO": {
+          "incidents": 3,
+          "detected": 2,
+          "predictable": 3
+        },
+        "KERNDTLB": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNMC": {
+          "incidents": 45,
+          "detected": 10,
+          "predictable": 44
+        },
+        "KERNMNTF": {
+          "incidents": 7,
+          "detected": 3,
+          "predictable": 7
+        },
+        "KERNNOETH": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNPOW": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "KERNRTSP": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSERV": {
+          "incidents": 1,
+          "detected": 0,
+          "predictable": 1
+        },
+        "KERNSOCK": {
+          "incidents": 5,
+          "detected": 2,
+          "predictable": 5
+        },
+        "KERNTERM": {
+          "incidents": 8,
+          "detected": 5,
+          "predictable": 8
+        },
+        "MASABNORM": {
+          "incidents": 1,
+          "detected": 1,
+          "predictable": 1
+        }
+      }
+    }
+  }
+}

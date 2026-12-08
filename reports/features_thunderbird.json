@@ -1,0 +1,50 @@
+{
+  "system": "thunderbird",
+  "drop_frac": 0.0,
+  "bins": 70449,
+  "templates": 21935,
+  "samples": 51064,
+  "per_split": {
+    "train": 28171,
+    "val": 11606,
+    "test": 11287
+  },
+  "positives_y30": {
+    "train": 838,
+    "val": 503,
+    "test": 225
+  },
+  "positives_y60": {
+    "train": 1639,
+    "val": 967,
+    "test": 429
+  },
+  "onsets_total": 275,
+  "alert_bursts": 820,
+  "min_lines": 10,
+  "onsets_per_split": {
+    "train": 145,
+    "val": 90,
+    "test": 38
+  },
+  "split_bins": {
+    "train": [
+      3772105,
+      3814114
+    ],
+    "val": [
+      3814402,
+      3828117
+    ],
+    "test": [
+      3828405,
+      3842121
+    ]
+  },
+  "n_features": {
+    "U": 121,
+    "S_drift": 3,
+    "S_vectors": 768,
+    "P": 300
+  }
+}

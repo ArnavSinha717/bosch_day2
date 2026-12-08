@@ -1,0 +1,50 @@
+{
+  "system": "bgl",
+  "drop_frac": 0.0,
+  "bins": 61841,
+  "templates": 856,
+  "samples": 40661,
+  "per_split": {
+    "train": 24304,
+    "val": 9574,
+    "test": 6783
+  },
+  "positives_y30": {
+    "train": 643,
+    "val": 130,
+    "test": 251
+  },
+  "positives_y60": {
+    "train": 1181,
+    "val": 224,
+    "test": 472
+  },
+  "onsets_total": 252,
+  "alert_bursts": 614,
+  "min_lines": 10,
+  "onsets_per_split": {
+    "train": 152,
+    "val": 27,
+    "test": 69
+  },
+  "split_bins": {
+    "train": [
+      3726488,
+      3763332
+    ],
+    "val": [
+      3763620,
+      3775614
+    ],
+    "test": [
+      3775902,
+      3787896
+    ]
+  },
+  "n_features": {
+    "U": 121,
+    "S_drift": 3,
+    "S_vectors": 768,
+    "P": 300
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "experiment": "l3_unseen_templates",
+  "system": "bgl",
+  "horizon": 120,
+  "drop": 0.3,
+  "rows": [
+    {
+      "variant": "all templates seen",
+      "model": "M4_lgbm_P",
+      "ap": 0.12930939946966577,
+      "delta": 0.0
+    },
+    {
+      "variant": "all templates seen",
+      "model": "M5_lgbm_U",
+      "ap": 0.14601242214077143,
+      "delta": 0.0
+    },
+    {
+      "variant": "all templates seen",
+      "model": "M5s_lgbm_US",
+      "ap": 0.15027936401144848,
+      "delta": 0.0
+    },
+    {
+      "variant": "all templates seen",
+      "model": "M6_lgbm_USP",
+      "ap": 0.13335703276380284,
+      "delta": 0.0
+    },
+    {
+      "variant": "30% hidden, seed 0",
+      "model": "M4_lgbm_P",
+      "ap": 0.1357439968553713,
+      "delta": 0.006434597385705537
+    },
+    {
+      "variant": "30% hidden, seed 0",
+      "model": "M5_lgbm_U",
+      "ap": 0.1277323330033027,
+      "delta": -0.01828008913746873
+    },
+    {
+      "variant": "30% hidden, seed 0",
+      "model": "M5s_lgbm_US",
+      "ap": 0.1465440727090933,
+      "delta": -0.0037352913023551704
+    },
+    {
+      "variant": "30% hidden, seed 0",
+      "model": "M6_lgbm_USP",
+      "ap": 0.1551286154667073,
+      "delta": 0.02177158270290447
+    },
+    {
+      "variant": "30% hidden, seed 1",
+      "model": "M4_lgbm_P",
+      "ap": 0.13626144844308552,
+      "delta": 0.00695204897341975
+    },
+    {
+      "variant": "30% hidden, seed 1",
+      "model": "M5_lgbm_U",
+      "ap": 0.15127332971231033,
+      "delta": 0.005260907571538909
+    },
+    {
+      "variant": "30% hidden, seed 1",
+      "model": "M5s_lgbm_US",
+      "ap": 0.12747117924314066,
+      "delta": -0.022808184768307815
+    },
+    {
+      "variant": "30% hidden, seed 1",
+      "model": "M6_lgbm_USP",
+      "ap": 0.14556311950284329,
+      "delta": 0.012206086739040445
+    },
+    {
+      "variant": "30% hidden, seed 2",
+      "model": "M4_lgbm_P",
+      "ap": 0.1301229263671202,
+      "delta": 0.0008135268974544252
+    },
+    {
+      "variant": "30% hidden, seed 2",
+      "model": "M5_lgbm_U",
+      "ap": 0.12241331100010722,
+      "delta": -0.02359911114066421
+    },
+    {
+      "variant": "30% hidden, seed 2",
+      "model": "M5s_lgbm_US",
+      "ap": 0.12979161407041645,
+      "delta": -0.02048774994103203
+    },
+    {
+      "variant": "30% hidden, seed 2",
+      "model": "M6_lgbm_USP",
+      "ap": 0.16013097709556767,
+      "delta": 0.026773944331764832
+    }
+  ],
+  "test_base_rate": 0.13106295149638802
+}

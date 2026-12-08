@@ -1,0 +1,58 @@
+{
+  "system": "thunderbird",
+  "last_days": 48.0,
+  "chronic_templates_excluded": 955,
+  "error_lines": 9888461,
+  "alert_lines_total": 1154375,
+  "alert_coverage_by_severity_filter": 0.8949596101786681,
+  "methods": {
+    "C0_time": {
+      "incidents": 82,
+      "lines_per_incident": 120590.98780487805,
+      "purity": 0.9995557142981593,
+      "fragmentation_mean": 1.0,
+      "fragmentation_median": 1.0,
+      "significant_incidents_scored": 17,
+      "duration_min_median": 18.016666666666666,
+      "duration_min_p95": 1295.6483333333333,
+      "largest_incident_share_of_lines": 0.6517624936782377,
+      "lines_p95": 88487.35
+    },
+    "C1_time_category": {
+      "incidents": 2713,
+      "lines_per_incident": 3644.8437154441576,
+      "purity": 1.0,
+      "fragmentation_mean": 1.3529411764705883,
+      "fragmentation_median": 1.0,
+      "significant_incidents_scored": 17,
+      "duration_min_median": 2.5,
+      "duration_min_p95": 209.98333333333332,
+      "largest_incident_share_of_lines": 0.2264036840515425,
+      "lines_p95": 1639.4000000000033
+    },
+    "C2_time_entity": {
+      "incidents": 32412,
+      "lines_per_incident": 305.0864186103912,
+      "purity": 1.0,
+      "fragmentation_mean": 5.470588235294118,
+      "fragmentation_median": 1.0,
+      "significant_incidents_scored": 17,
+      "duration_min_median": 0.0,
+      "duration_min_p95": 29.233333333333334,
+      "largest_incident_share_of_lines": 0.2263826494335165,
+      "lines_p95": 24.0
+    },
+    "C3_correlated": {
+      "incidents": 3756,
+      "lines_per_incident": 2632.710596379127,
+      "purity": 0.9999699937761284,
+      "fragmentation_mean": 1.4705882352941178,
+      "fragmentation_median": 1.0,
+      "significant_incidents_scored": 17,
+      "duration_min_median": 1.3083333333333333,
+      "duration_min_p95": 93.85,
+      "largest_incident_share_of_lines": 0.2263826494335165,
+      "lines_p95": 1761.5
+    }
+  }
+}

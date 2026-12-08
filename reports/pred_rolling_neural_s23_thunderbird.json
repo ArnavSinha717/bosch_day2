@@ -1,0 +1,1629 @@
+{
+  "experiment": "rolling",
+  "system": "thunderbird",
+  "folds": [
+    {
+      "train_samples": 16439,
+      "val_samples": 4942,
+      "test_samples": 6393,
+      "val_onsets": 31,
+      "test_onsets": 36,
+      "test_start": 1142133900,
+      "test_end": 1144234500
+    },
+    {
+      "train_samples": 21661,
+      "val_samples": 6126,
+      "test_samples": 5636,
+      "val_onsets": 33,
+      "test_onsets": 42,
+      "test_start": 1144234500,
+      "test_end": 1146334800
+    },
+    {
+      "train_samples": 27904,
+      "val_samples": 5348,
+      "test_samples": 5970,
+      "val_onsets": 42,
+      "test_onsets": 49,
+      "test_start": 1146334800,
+      "test_end": 1148435400
+    },
+    {
+      "train_samples": 33519,
+      "val_samples": 5683,
+      "test_samples": 5950,
+      "val_onsets": 49,
+      "test_onsets": 20,
+      "test_start": 1148435400,
+      "test_end": 1150536000
+    },
+    {
+      "train_samples": 39490,
+      "val_samples": 5741,
+      "test_samples": 5337,
+      "val_onsets": 19,
+      "test_onsets": 19,
+      "test_start": 1150536000,
+      "test_end": 1152636600
+    }
+  ],
+  "horizons": {
+    "30": {
+      "B0_persistence": {
+        "ranking": {
+          "ap": 0.035133249465712287,
+          "roc_auc": 0.5330644936038402,
+          "base_rate": 0.0321313938400601
+        },
+        "calibration": {
+          "brier": 0.03127798605993315,
+          "ece": 0.0016927607015629273
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 0,
+            "recall": 0.0,
+            "recall_predictable": 0.0,
+            "episodes": 0,
+            "false_alarms": 0,
+            "false_alarms_per_day": 0.0,
+            "episode_precision": null,
+            "median_lead_min": null,
+            "mean_lead_min": null
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 0,
+            "recall": 0.0,
+            "recall_predictable": 0.0,
+            "episodes": 0,
+            "false_alarms": 0,
+            "false_alarms_per_day": 0.0,
+            "episode_precision": null,
+            "median_lead_min": null,
+            "mean_lead_min": null
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 12,
+            "recall": 0.07228915662650602,
+            "recall_predictable": 0.07407407407407407,
+            "episodes": 65,
+            "false_alarms": 53,
+            "false_alarms_per_day": 0.43600217087034765,
+            "episode_precision": 0.18461538461538463,
+            "median_lead_min": 26.533333333333335,
+            "mean_lead_min": 25.829166666666666
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 86,
+            "recall": 0.5180722891566265,
+            "recall_predictable": 0.5308641975308642,
+            "episodes": 281,
+            "false_alarms": 195,
+            "false_alarms_per_day": 1.6041589305607131,
+            "episode_precision": 0.30604982206405695,
+            "median_lead_min": 27.233333333333334,
+            "mean_lead_min": 25.671124031007754
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fa_per_day": [
+            0.0,
+            0.0
+          ],
+          "ap": [
+            0.028070614679192373,
+            0.04402514889206469
+          ],
+          "d_recall": [
+            0.0,
+            0.0
+          ],
+          "d_ap": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "B1_error_rate": {
+        "ranking": {
+          "ap": 0.035469946847898975,
+          "roc_auc": 0.509261942338302,
+          "base_rate": 0.0321313938400601
+        },
+        "calibration": {
+          "brier": 0.031509412076758364,
+          "ece": 0.0041008207069800524
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 11,
+            "recall": 0.06626506024096386,
+            "recall_predictable": 0.06790123456790123,
+            "episodes": 70,
+            "false_alarms": 59,
+            "false_alarms_per_day": 0.4853609071952927,
+            "episode_precision": 0.15714285714285714,
+            "median_lead_min": 20.916666666666668,
+            "mean_lead_min": 17.83030303030303
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 21,
+            "recall": 0.12650602409638553,
+            "recall_predictable": 0.12962962962962962,
+            "episodes": 144,
+            "false_alarms": 123,
+            "false_alarms_per_day": 1.0118540946613728,
+            "episode_precision": 0.14583333333333334,
+            "median_lead_min": 23.133333333333333,
+            "mean_lead_min": 19.60873015873016
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 55,
+            "recall": 0.3313253012048193,
+            "recall_predictable": 0.3395061728395062,
+            "episodes": 271,
+            "false_alarms": 216,
+            "false_alarms_per_day": 1.7769145076980206,
+            "episode_precision": 0.2029520295202952,
+            "median_lead_min": 27.516666666666666,
+            "mean_lead_min": 24.852121212121215
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 89,
+            "recall": 0.536144578313253,
+            "recall_predictable": 0.5493827160493827,
+            "episodes": 357,
+            "false_alarms": 268,
+            "false_alarms_per_day": 2.204690222514211,
+            "episode_precision": 0.24929971988795518,
+            "median_lead_min": 27.466666666666665,
+            "mean_lead_min": 25.124157303370787
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.08045444870157514,
+            0.17045788770053474
+          ],
+          "fa_per_day": [
+            0.819672131147541,
+            1.2133196721311474
+          ],
+          "ap": [
+            0.028696989102447543,
+            0.04645334277641417
+          ],
+          "d_recall": [
+            0.08045444870157514,
+            0.17045788770053474
+          ],
+          "d_ap": [
+            -0.005576506101911833,
+            0.007144691169880094
+          ]
+        }
+      },
+      "B2_novelty": {
+        "ranking": {
+          "ap": 0.041438708458857415,
+          "roc_auc": 0.5689258226921252,
+          "base_rate": 0.0321313938400601
+        },
+        "calibration": {
+          "brier": 0.03139162083560974,
+          "ece": 0.004090361322421239
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 11,
+            "recall": 0.06626506024096386,
+            "recall_predictable": 0.06790123456790123,
+            "episodes": 59,
+            "false_alarms": 48,
+            "false_alarms_per_day": 0.3948698905995601,
+            "episode_precision": 0.1864406779661017,
+            "median_lead_min": 25.683333333333334,
+            "mean_lead_min": 20.921212121212122
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 18,
+            "recall": 0.10843373493975904,
+            "recall_predictable": 0.1111111111111111,
+            "episodes": 131,
+            "false_alarms": 113,
+            "false_alarms_per_day": 0.9295895341197978,
+            "episode_precision": 0.13740458015267176,
+            "median_lead_min": 27.008333333333333,
+            "mean_lead_min": 21.57037037037037
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 48,
+            "recall": 0.2891566265060241,
+            "recall_predictable": 0.2962962962962963,
+            "episodes": 284,
+            "false_alarms": 236,
+            "false_alarms_per_day": 1.9414436287811707,
+            "episode_precision": 0.16901408450704225,
+            "median_lead_min": 27.133333333333333,
+            "mean_lead_min": 25.04201388888889
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 107,
+            "recall": 0.6445783132530121,
+            "recall_predictable": 0.6604938271604939,
+            "episodes": 362,
+            "false_alarms": 255,
+            "false_alarms_per_day": 2.097746293810163,
+            "episode_precision": 0.2955801104972376,
+            "median_lead_min": 27.25,
+            "mean_lead_min": 25.686137071651093
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.06320935960591134,
+            0.15390624999999997
+          ],
+          "fa_per_day": [
+            0.7295081967213115,
+            1.1149590163934424
+          ],
+          "ap": [
+            0.03387327260839399,
+            0.052952525900276895
+          ],
+          "d_recall": [
+            0.06320935960591134,
+            0.15390624999999997
+          ],
+          "d_ap": [
+            -0.000774079999018528,
+            0.01559362307540799
+          ]
+        }
+      },
+      "N1_gru_stat": {
+        "ranking": {
+          "ap": 0.03806631985445855,
+          "roc_auc": 0.553106262989666,
+          "base_rate": 0.0321313938400601
+        },
+        "calibration": {
+          "brier": 0.03203633027644299,
+          "ece": 0.007232021048633499
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 11,
+            "recall": 0.06626506024096386,
+            "recall_predictable": 0.06790123456790123,
+            "episodes": 91,
+            "false_alarms": 80,
+            "false_alarms_per_day": 0.6581164843326002,
+            "episode_precision": 0.12087912087912088,
+            "median_lead_min": 22.466666666666665,
+            "mean_lead_min": 18.990909090909092
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 22,
+            "recall": 0.13253012048192772,
+            "recall_predictable": 0.13580246913580246,
+            "episodes": 157,
+            "false_alarms": 135,
+            "false_alarms_per_day": 1.1105715673112628,
+            "episode_precision": 0.14012738853503184,
+            "median_lead_min": 25.875,
+            "mean_lead_min": 21.209090909090907
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 63,
+            "recall": 0.3795180722891566,
+            "recall_predictable": 0.3888888888888889,
+            "episodes": 278,
+            "false_alarms": 215,
+            "false_alarms_per_day": 1.768688051643863,
+            "episode_precision": 0.22661870503597123,
+            "median_lead_min": 27.316666666666666,
+            "mean_lead_min": 24.02592592592593
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 114,
+            "recall": 0.6867469879518072,
+            "recall_predictable": 0.7037037037037037,
+            "episodes": 344,
+            "false_alarms": 230,
+            "false_alarms_per_day": 1.8920848924562257,
+            "episode_precision": 0.3313953488372093,
+            "median_lead_min": 27.283333333333335,
+            "mean_lead_min": 24.65233918128655
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.08125,
+            0.1943027852650494
+          ],
+          "fa_per_day": [
+            0.8522540983606557,
+            1.360655737704918
+          ],
+          "ap": [
+            0.03111349126534919,
+            0.04892809582389016
+          ],
+          "d_recall": [
+            0.08125,
+            0.1943027852650494
+          ],
+          "d_ap": [
+            -0.004204191269995608,
+            0.013116145169766471
+          ]
+        }
+      },
+      "N1s_gru_statsem": {
+        "ranking": {
+          "ap": 0.03806870213870357,
+          "roc_auc": 0.5415811217822604,
+          "base_rate": 0.0321313938400601
+        },
+        "calibration": {
+          "brier": 0.032382328248156685,
+          "ece": 0.010897579098852138
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 24,
+            "recall": 0.14457831325301204,
+            "recall_predictable": 0.14814814814814814,
+            "episodes": 133,
+            "false_alarms": 109,
+            "false_alarms_per_day": 0.8966837099031678,
+            "episode_precision": 0.18045112781954886,
+            "median_lead_min": 21.958333333333332,
+            "mean_lead_min": 20.45902777777778
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 34,
+            "recall": 0.20481927710843373,
+            "recall_predictable": 0.20987654320987653,
+            "episodes": 176,
+            "false_alarms": 142,
+            "false_alarms_per_day": 1.1681567596903655,
+            "episode_precision": 0.19318181818181818,
+            "median_lead_min": 26.433333333333334,
+            "mean_lead_min": 23.74313725490196
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 71,
+            "recall": 0.42771084337349397,
+            "recall_predictable": 0.4382716049382716,
+            "episodes": 281,
+            "false_alarms": 210,
+            "false_alarms_per_day": 1.7275557713730756,
+            "episode_precision": 0.2526690391459075,
+            "median_lead_min": 27.216666666666665,
+            "mean_lead_min": 24.671596244131457
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 109,
+            "recall": 0.6566265060240963,
+            "recall_predictable": 0.6728395061728395,
+            "episodes": 333,
+            "false_alarms": 224,
+            "false_alarms_per_day": 1.8427261561312807,
+            "episode_precision": 0.32732732732732733,
+            "median_lead_min": 27.466666666666665,
+            "mean_lead_min": 26.28914373088685
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.13953136011275546,
+            0.28742757040830064
+          ],
+          "fa_per_day": [
+            0.9260245901639345,
+            1.4184426229508191
+          ],
+          "ap": [
+            0.03088136304998352,
+            0.050459519168882465
+          ],
+          "d_recall": [
+            0.13953136011275546,
+            0.28742757040830064
+          ],
+          "d_ap": [
+            -0.00489320448717827,
+            0.01221804805216015
+          ]
+        }
+      },
+      "N2_xattn": {
+        "ranking": {
+          "ap": 0.03650400910276737,
+          "roc_auc": 0.543359348126142,
+          "base_rate": 0.0321313938400601
+        },
+        "calibration": {
+          "brier": 0.03139698452508995,
+          "ece": 0.005260788295541412
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 13,
+            "recall": 0.0783132530120482,
+            "recall_predictable": 0.08024691358024691,
+            "episodes": 71,
+            "false_alarms": 58,
+            "false_alarms_per_day": 0.4771344511411352,
+            "episode_precision": 0.18309859154929578,
+            "median_lead_min": 27.166666666666668,
+            "mean_lead_min": 25.335897435897436
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 33,
+            "recall": 0.19879518072289157,
+            "recall_predictable": 0.2037037037037037,
+            "episodes": 136,
+            "false_alarms": 103,
+            "false_alarms_per_day": 0.8473249735782228,
+            "episode_precision": 0.2426470588235294,
+            "median_lead_min": 26.883333333333333,
+            "mean_lead_min": 23.0020202020202
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 87,
+            "recall": 0.5240963855421686,
+            "recall_predictable": 0.5370370370370371,
+            "episodes": 268,
+            "false_alarms": 181,
+            "false_alarms_per_day": 1.488988545802508,
+            "episode_precision": 0.3246268656716418,
+            "median_lead_min": 27.316666666666666,
+            "mean_lead_min": 25.730651340996168
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 100,
+            "recall": 0.6024096385542169,
+            "recall_predictable": 0.6172839506172839,
+            "episodes": 289,
+            "false_alarms": 189,
+            "false_alarms_per_day": 1.554800194235768,
+            "episode_precision": 0.3460207612456747,
+            "median_lead_min": 27.325,
+            "mean_lead_min": 25.416833333333333
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.13996715328467155,
+            0.27215283499363346
+          ],
+          "fa_per_day": [
+            0.639344262295082,
+            1.0411885245901638
+          ],
+          "ap": [
+            0.029482482325167404,
+            0.04625090912624724
+          ],
+          "d_recall": [
+            0.13996715328467155,
+            0.27215283499363346
+          ],
+          "d_ap": [
+            -0.005683561395300338,
+            0.009212685546464138
+          ]
+        }
+      }
+    },
+    "60": {
+      "B0_persistence": {
+        "ranking": {
+          "ap": 0.06844269604244682,
+          "roc_auc": 0.5367282260027442,
+          "base_rate": 0.062111589155227756
+        },
+        "calibration": {
+          "brier": 0.05888526195716678,
+          "ece": 0.005061513146511341
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 0,
+            "recall": 0.0,
+            "recall_predictable": 0.0,
+            "episodes": 0,
+            "false_alarms": 0,
+            "false_alarms_per_day": 0.0,
+            "episode_precision": null,
+            "median_lead_min": null,
+            "mean_lead_min": null
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 0,
+            "recall": 0.0,
+            "recall_predictable": 0.0,
+            "episodes": 0,
+            "false_alarms": 0,
+            "false_alarms_per_day": 0.0,
+            "episode_precision": null,
+            "median_lead_min": null,
+            "mean_lead_min": null
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 13,
+            "recall": 0.0783132530120482,
+            "recall_predictable": 0.08024691358024691,
+            "episodes": 65,
+            "false_alarms": 52,
+            "false_alarms_per_day": 0.42777571481619014,
+            "episode_precision": 0.2,
+            "median_lead_min": 56.016666666666666,
+            "mean_lead_min": 48.151282051282045
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 94,
+            "recall": 0.5662650602409639,
+            "recall_predictable": 0.5802469135802469,
+            "episodes": 281,
+            "false_alarms": 187,
+            "false_alarms_per_day": 1.538347282127453,
+            "episode_precision": 0.33451957295373663,
+            "median_lead_min": 57.208333333333336,
+            "mean_lead_min": 51.14609929078014
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fa_per_day": [
+            0.0,
+            0.0
+          ],
+          "ap": [
+            0.05544584252779524,
+            0.08376990467671892
+          ],
+          "d_recall": [
+            0.0,
+            0.0
+          ],
+          "d_ap": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "B1_error_rate": {
+        "ranking": {
+          "ap": 0.06149310935855508,
+          "roc_auc": 0.4939794613449178,
+          "base_rate": 0.062111589155227756
+        },
+        "calibration": {
+          "brier": 0.059178914564890085,
+          "ece": 0.007765467956490316
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 13,
+            "recall": 0.0783132530120482,
+            "recall_predictable": 0.08024691358024691,
+            "episodes": 83,
+            "false_alarms": 70,
+            "false_alarms_per_day": 0.5758519237910252,
+            "episode_precision": 0.1566265060240964,
+            "median_lead_min": 10.766666666666667,
+            "mean_lead_min": 23.623076923076926
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 27,
+            "recall": 0.16265060240963855,
+            "recall_predictable": 0.16666666666666666,
+            "episodes": 148,
+            "false_alarms": 121,
+            "false_alarms_per_day": 0.9954011825530579,
+            "episode_precision": 0.18243243243243243,
+            "median_lead_min": 31.783333333333335,
+            "mean_lead_min": 34.76234567901235
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 70,
+            "recall": 0.42168674698795183,
+            "recall_predictable": 0.43209876543209874,
+            "episodes": 307,
+            "false_alarms": 237,
+            "false_alarms_per_day": 1.949670084835328,
+            "episode_precision": 0.2280130293159609,
+            "median_lead_min": 57.1,
+            "mean_lead_min": 47.0804761904762
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 98,
+            "recall": 0.5903614457831325,
+            "recall_predictable": 0.6049382716049383,
+            "episodes": 357,
+            "false_alarms": 260,
+            "false_alarms_per_day": 2.138878574080951,
+            "episode_precision": 0.27170868347338933,
+            "median_lead_min": 56.858333333333334,
+            "mean_lead_min": 48.29778911564626
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.10881232239731335,
+            0.21604938271604937
+          ],
+          "fa_per_day": [
+            0.7948770491803279,
+            1.2133196721311474
+          ],
+          "ap": [
+            0.05147572538176142,
+            0.07685411868797683
+          ],
+          "d_recall": [
+            0.10881232239731335,
+            0.21604938271604937
+          ],
+          "d_ap": [
+            -0.016238432822877596,
+            0.0018327304173202993
+          ]
+        }
+      },
+      "B2_novelty": {
+        "ranking": {
+          "ap": 0.0815966326960974,
+          "roc_auc": 0.5808008542731662,
+          "base_rate": 0.062111589155227756
+        },
+        "calibration": {
+          "brier": 0.05876608789986118,
+          "ece": 0.01344349175181289
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 11,
+            "recall": 0.06626506024096386,
+            "recall_predictable": 0.06790123456790123,
+            "episodes": 59,
+            "false_alarms": 48,
+            "false_alarms_per_day": 0.3948698905995601,
+            "episode_precision": 0.1864406779661017,
+            "median_lead_min": 31.7,
+            "mean_lead_min": 31.375757575757575
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 27,
+            "recall": 0.16265060240963855,
+            "recall_predictable": 0.16666666666666666,
+            "episodes": 141,
+            "false_alarms": 114,
+            "false_alarms_per_day": 0.9378159901739553,
+            "episode_precision": 0.19148936170212766,
+            "median_lead_min": 45.68333333333333,
+            "mean_lead_min": 37.306172839506175
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 58,
+            "recall": 0.3493975903614458,
+            "recall_predictable": 0.35802469135802467,
+            "episodes": 289,
+            "false_alarms": 231,
+            "false_alarms_per_day": 1.900311348510383,
+            "episode_precision": 0.20069204152249134,
+            "median_lead_min": 55.725,
+            "mean_lead_min": 46.44798850574713
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 113,
+            "recall": 0.6807228915662651,
+            "recall_predictable": 0.6975308641975309,
+            "episodes": 362,
+            "false_alarms": 247,
+            "false_alarms_per_day": 2.031934645376903,
+            "episode_precision": 0.31767955801104975,
+            "median_lead_min": 57.166666666666664,
+            "mean_lead_min": 51.52079646017699
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.10758962704952851,
+            0.22090885188431197
+          ],
+          "fa_per_day": [
+            0.7293032786885246,
+            1.1065573770491803
+          ],
+          "ap": [
+            0.06602416849415643,
+            0.10479152113476055
+          ],
+          "d_recall": [
+            0.10758962704952851,
+            0.22090885188431197
+          ],
+          "d_ap": [
+            0.00033742362486484286,
+            0.02806931340680755
+          ]
+        }
+      },
+      "N1_gru_stat": {
+        "ranking": {
+          "ap": 0.07026787086757137,
+          "roc_auc": 0.5414619488510907,
+          "base_rate": 0.062111589155227756
+        },
+        "calibration": {
+          "brier": 0.06056829430426216,
+          "ece": 0.011490869326862347
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 9,
+            "recall": 0.05421686746987952,
+            "recall_predictable": 0.05555555555555555,
+            "episodes": 73,
+            "false_alarms": 64,
+            "false_alarms_per_day": 0.5264931874660802,
+            "episode_precision": 0.1232876712328767,
+            "median_lead_min": 55.46666666666667,
+            "mean_lead_min": 38.7462962962963
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 28,
+            "recall": 0.1686746987951807,
+            "recall_predictable": 0.1728395061728395,
+            "episodes": 161,
+            "false_alarms": 133,
+            "false_alarms_per_day": 1.0941186552029478,
+            "episode_precision": 0.17391304347826086,
+            "median_lead_min": 55.891666666666666,
+            "mean_lead_min": 44.9547619047619
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 81,
+            "recall": 0.4879518072289157,
+            "recall_predictable": 0.5,
+            "episodes": 286,
+            "false_alarms": 200,
+            "false_alarms_per_day": 1.6452912108315005,
+            "episode_precision": 0.3006993006993007,
+            "median_lead_min": 57.1,
+            "mean_lead_min": 49.68950617283951
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 116,
+            "recall": 0.6987951807228916,
+            "recall_predictable": 0.7160493827160493,
+            "episodes": 333,
+            "false_alarms": 215,
+            "false_alarms_per_day": 1.768688051643863,
+            "episode_precision": 0.35435435435435436,
+            "median_lead_min": 57.125,
+            "mean_lead_min": 50.47270114942528
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.10971105875831486,
+            0.24161105593146687
+          ],
+          "fa_per_day": [
+            0.8440573770491804,
+            1.3362704918032786
+          ],
+          "ap": [
+            0.05822403678374193,
+            0.08734328200813024
+          ],
+          "d_recall": [
+            0.10971105875831486,
+            0.24161105593146687
+          ],
+          "d_ap": [
+            -0.010412187865283898,
+            0.013892811733593724
+          ]
+        }
+      },
+      "N1s_gru_statsem": {
+        "ranking": {
+          "ap": 0.07122846605053729,
+          "roc_auc": 0.5380291323850204,
+          "base_rate": 0.062111589155227756
+        },
+        "calibration": {
+          "brier": 0.06182456213201373,
+          "ece": 0.022072954895448665
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 28,
+            "recall": 0.1686746987951807,
+            "recall_predictable": 0.1728395061728395,
+            "episodes": 128,
+            "false_alarms": 97,
+            "false_alarms_per_day": 0.7979662372532778,
+            "episode_precision": 0.2421875,
+            "median_lead_min": 56.90833333333333,
+            "mean_lead_min": 47.2047619047619
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 46,
+            "recall": 0.27710843373493976,
+            "recall_predictable": 0.2839506172839506,
+            "episodes": 175,
+            "false_alarms": 129,
+            "false_alarms_per_day": 1.0612128309863178,
+            "episode_precision": 0.26285714285714284,
+            "median_lead_min": 56.483333333333334,
+            "mean_lead_min": 46.947463768115945
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 95,
+            "recall": 0.572289156626506,
+            "recall_predictable": 0.5864197530864198,
+            "episodes": 304,
+            "false_alarms": 209,
+            "false_alarms_per_day": 1.719329315318918,
+            "episode_precision": 0.3125,
+            "median_lead_min": 57.31666666666667,
+            "mean_lead_min": 51.16614035087719
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 116,
+            "recall": 0.6987951807228916,
+            "recall_predictable": 0.7160493827160493,
+            "episodes": 316,
+            "false_alarms": 200,
+            "false_alarms_per_day": 1.6452912108315005,
+            "episode_precision": 0.3670886075949367,
+            "median_lead_min": 57.325,
+            "mean_lead_min": 52.19367816091954
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.2041521858423267,
+            0.3620050195203569
+          ],
+          "fa_per_day": [
+            0.8276639344262295,
+            1.3198770491803278
+          ],
+          "ap": [
+            0.058683534794339666,
+            0.09163213550771293
+          ],
+          "d_recall": [
+            0.2041521858423267,
+            0.3620050195203569
+          ],
+          "d_ap": [
+            -0.010741921576316002,
+            0.02005233209029445
+          ]
+        }
+      },
+      "N2_xattn": {
+        "ranking": {
+          "ap": 0.06910565658889228,
+          "roc_auc": 0.5399266065152539,
+          "base_rate": 0.062111589155227756
+        },
+        "calibration": {
+          "brier": 0.06084187374787834,
+          "ece": 0.012871722678485926
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 17,
+            "recall": 0.10240963855421686,
+            "recall_predictable": 0.10493827160493827,
+            "episodes": 79,
+            "false_alarms": 62,
+            "false_alarms_per_day": 0.5100402753577652,
+            "episode_precision": 0.21518987341772153,
+            "median_lead_min": 56.266666666666666,
+            "mean_lead_min": 47.56176470588235
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 48,
+            "recall": 0.2891566265060241,
+            "recall_predictable": 0.2962962962962963,
+            "episodes": 146,
+            "false_alarms": 98,
+            "false_alarms_per_day": 0.8061926933074353,
+            "episode_precision": 0.3287671232876712,
+            "median_lead_min": 56.483333333333334,
+            "mean_lead_min": 44.67013888888889
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 97,
+            "recall": 0.5843373493975904,
+            "recall_predictable": 0.5987654320987654,
+            "episodes": 263,
+            "false_alarms": 165,
+            "false_alarms_per_day": 1.357365248935988,
+            "episode_precision": 0.3726235741444867,
+            "median_lead_min": 57.13333333333333,
+            "mean_lead_min": 51.88556701030928
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 162,
+            "detected": 105,
+            "recall": 0.6325301204819277,
+            "recall_predictable": 0.6481481481481481,
+            "episodes": 295,
+            "false_alarms": 189,
+            "false_alarms_per_day": 1.554800194235768,
+            "episode_precision": 0.3593220338983051,
+            "median_lead_min": 57.166666666666664,
+            "mean_lead_min": 51.27460317460317
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.21829328914664456,
+            0.36083141542002295
+          ],
+          "fa_per_day": [
+            0.6147540983606558,
+            1.024795081967213
+          ],
+          "ap": [
+            0.056639577229173586,
+            0.08967229115496049
+          ],
+          "d_recall": [
+            0.21829328914664456,
+            0.36083141542002295
+          ],
+          "d_ap": [
+            -0.011050938152528682,
+            0.016807052282626637
+          ]
+        }
+      }
+    },
+    "120": {
+      "B0_persistence": {
+        "ranking": {
+          "ap": 0.13107088471915504,
+          "roc_auc": 0.5370886678550536,
+          "base_rate": 0.11807689681076282
+        },
+        "calibration": {
+          "brier": 0.10584626726951805,
+          "ece": 0.03576621858976913
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 0,
+            "recall": 0.0,
+            "recall_predictable": 0.0,
+            "episodes": 0,
+            "false_alarms": 0,
+            "false_alarms_per_day": 0.0,
+            "episode_precision": null,
+            "median_lead_min": null,
+            "mean_lead_min": null
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 0,
+            "recall": 0.0,
+            "recall_predictable": 0.0,
+            "episodes": 0,
+            "false_alarms": 0,
+            "false_alarms_per_day": 0.0,
+            "episode_precision": null,
+            "median_lead_min": null,
+            "mean_lead_min": null
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 16,
+            "recall": 0.0963855421686747,
+            "recall_predictable": 0.09815950920245399,
+            "episodes": 65,
+            "false_alarms": 49,
+            "false_alarms_per_day": 0.40309634665371763,
+            "episode_precision": 0.24615384615384617,
+            "median_lead_min": 116.00833333333334,
+            "mean_lead_min": 100.65208333333334
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 103,
+            "recall": 0.6204819277108434,
+            "recall_predictable": 0.6319018404907976,
+            "episodes": 281,
+            "false_alarms": 177,
+            "false_alarms_per_day": 1.456082721585878,
+            "episode_precision": 0.3701067615658363,
+            "median_lead_min": 116.13333333333334,
+            "mean_lead_min": 98.11504854368931
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.0,
+            0.0
+          ],
+          "fa_per_day": [
+            0.0,
+            0.0
+          ],
+          "ap": [
+            0.10687186887994692,
+            0.15673507247832635
+          ],
+          "d_recall": [
+            0.0,
+            0.0
+          ],
+          "d_ap": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "B1_error_rate": {
+        "ranking": {
+          "ap": 0.11801682987912947,
+          "roc_auc": 0.5086623510534117,
+          "base_rate": 0.11807689681076282
+        },
+        "calibration": {
+          "brier": 0.10649588262325131,
+          "ece": 0.01892829980765579
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 17,
+            "recall": 0.10240963855421686,
+            "recall_predictable": 0.10429447852760736,
+            "episodes": 86,
+            "false_alarms": 69,
+            "false_alarms_per_day": 0.5676254677368677,
+            "episode_precision": 0.19767441860465115,
+            "median_lead_min": 27.216666666666665,
+            "mean_lead_min": 53.5578431372549
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 32,
+            "recall": 0.1927710843373494,
+            "recall_predictable": 0.19631901840490798,
+            "episodes": 152,
+            "false_alarms": 118,
+            "false_alarms_per_day": 0.9707218143905854,
+            "episode_precision": 0.2236842105263158,
+            "median_lead_min": 56.28333333333333,
+            "mean_lead_min": 61.729166666666664
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 81,
+            "recall": 0.4879518072289157,
+            "recall_predictable": 0.49693251533742333,
+            "episodes": 313,
+            "false_alarms": 229,
+            "false_alarms_per_day": 1.883858436402068,
+            "episode_precision": 0.268370607028754,
+            "median_lead_min": 114.33333333333333,
+            "mean_lead_min": 87.18847736625516
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 109,
+            "recall": 0.6566265060240963,
+            "recall_predictable": 0.6687116564417178,
+            "episodes": 357,
+            "false_alarms": 245,
+            "false_alarms_per_day": 2.0154817332685884,
+            "episode_precision": 0.3137254901960784,
+            "median_lead_min": 115.88333333333334,
+            "mean_lead_min": 91.59373088685015
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.13112972202423379,
+            0.25007022471910106
+          ],
+          "fa_per_day": [
+            0.7704918032786885,
+            1.1721311475409837
+          ],
+          "ap": [
+            0.09946085043348968,
+            0.1430323089651422
+          ],
+          "d_recall": [
+            0.13112972202423379,
+            0.25007022471910106
+          ],
+          "d_ap": [
+            -0.030133739981473805,
+            0.0037828850840420673
+          ]
+        }
+      },
+      "B2_novelty": {
+        "ranking": {
+          "ap": 0.14350808308623092,
+          "roc_auc": 0.5699205248709865,
+          "base_rate": 0.11807689681076282
+        },
+        "calibration": {
+          "brier": 0.10567381582362524,
+          "ece": 0.030145397661483754
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 16,
+            "recall": 0.0963855421686747,
+            "recall_predictable": 0.09815950920245399,
+            "episodes": 60,
+            "false_alarms": 43,
+            "false_alarms_per_day": 0.3537376103287726,
+            "episode_precision": 0.2833333333333333,
+            "median_lead_min": 83.54166666666667,
+            "mean_lead_min": 72.41770833333334
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 36,
+            "recall": 0.21686746987951808,
+            "recall_predictable": 0.22085889570552147,
+            "episodes": 158,
+            "false_alarms": 118,
+            "false_alarms_per_day": 0.9707218143905854,
+            "episode_precision": 0.25316455696202533,
+            "median_lead_min": 94.08333333333333,
+            "mean_lead_min": 75.2625
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 88,
+            "recall": 0.5301204819277109,
+            "recall_predictable": 0.5398773006134969,
+            "episodes": 344,
+            "false_alarms": 249,
+            "false_alarms_per_day": 2.0483875574852184,
+            "episode_precision": 0.2761627906976744,
+            "median_lead_min": 115.0,
+            "mean_lead_min": 87.63920454545455
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 119,
+            "recall": 0.7168674698795181,
+            "recall_predictable": 0.7300613496932515,
+            "episodes": 362,
+            "false_alarms": 236,
+            "false_alarms_per_day": 1.9414436287811707,
+            "episode_precision": 0.34806629834254144,
+            "median_lead_min": 116.01666666666667,
+            "mean_lead_min": 99.33529411764705
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.15060240963855423,
+            0.27973785473785473
+          ],
+          "fa_per_day": [
+            0.7782786885245901,
+            1.1561475409836062
+          ],
+          "ap": [
+            0.12032679102985908,
+            0.17418289449718014
+          ],
+          "d_recall": [
+            0.15060240963855423,
+            0.27973785473785473
+          ],
+          "d_ap": [
+            -0.006110134069987548,
+            0.03162631171668733
+          ]
+        }
+      },
+      "N1_gru_stat": {
+        "ranking": {
+          "ap": 0.14521416725666425,
+          "roc_auc": 0.5608803854175055,
+          "base_rate": 0.11807689681076282
+        },
+        "calibration": {
+          "brier": 0.1060208277743356,
+          "ece": 0.034751208917701656
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 17,
+            "recall": 0.10240963855421686,
+            "recall_predictable": 0.10429447852760736,
+            "episodes": 77,
+            "false_alarms": 60,
+            "false_alarms_per_day": 0.4935873632494502,
+            "episode_precision": 0.22077922077922077,
+            "median_lead_min": 92.43333333333334,
+            "mean_lead_min": 82.14901960784314
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 42,
+            "recall": 0.25301204819277107,
+            "recall_predictable": 0.25766871165644173,
+            "episodes": 161,
+            "false_alarms": 118,
+            "false_alarms_per_day": 0.9707218143905854,
+            "episode_precision": 0.2670807453416149,
+            "median_lead_min": 111.75833333333334,
+            "mean_lead_min": 88.90158730158731
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 97,
+            "recall": 0.5843373493975904,
+            "recall_predictable": 0.5950920245398773,
+            "episodes": 317,
+            "false_alarms": 213,
+            "false_alarms_per_day": 1.752235139535548,
+            "episode_precision": 0.3280757097791798,
+            "median_lead_min": 116.13333333333334,
+            "mean_lead_min": 94.90721649484537
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 124,
+            "recall": 0.7469879518072289,
+            "recall_predictable": 0.7607361963190185,
+            "episodes": 334,
+            "false_alarms": 203,
+            "false_alarms_per_day": 1.6699705789939732,
+            "episode_precision": 0.39221556886227543,
+            "median_lead_min": 116.825,
+            "mean_lead_min": 99.41881720430108
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.1817758328627894,
+            0.3292812662169175
+          ],
+          "fa_per_day": [
+            0.7456967213114755,
+            1.2049180327868851
+          ],
+          "ap": [
+            0.12039712618940114,
+            0.17442118032400702
+          ],
+          "d_recall": [
+            0.1817758328627894,
+            0.3292812662169175
+          ],
+          "d_ap": [
+            -0.007741152647084529,
+            0.037756956453380806
+          ]
+        }
+      },
+      "N1s_gru_statsem": {
+        "ranking": {
+          "ap": 0.13744268255461356,
+          "roc_auc": 0.5427188699402453,
+          "base_rate": 0.11807689681076282
+        },
+        "calibration": {
+          "brier": 0.1113005684438053,
+          "ece": 0.046370087028132854
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 39,
+            "recall": 0.23493975903614459,
+            "recall_predictable": 0.2392638036809816,
+            "episodes": 145,
+            "false_alarms": 103,
+            "false_alarms_per_day": 0.8473249735782228,
+            "episode_precision": 0.2896551724137931,
+            "median_lead_min": 97.46666666666667,
+            "mean_lead_min": 80.56367521367521
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 60,
+            "recall": 0.3614457831325301,
+            "recall_predictable": 0.36809815950920244,
+            "episodes": 190,
+            "false_alarms": 123,
+            "false_alarms_per_day": 1.0118540946613728,
+            "episode_precision": 0.3526315789473684,
+            "median_lead_min": 110.65,
+            "mean_lead_min": 90.41833333333334
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 111,
+            "recall": 0.6686746987951807,
+            "recall_predictable": 0.6809815950920245,
+            "episodes": 315,
+            "false_alarms": 198,
+            "false_alarms_per_day": 1.6288382987231855,
+            "episode_precision": 0.37142857142857144,
+            "median_lead_min": 116.63333333333334,
+            "mean_lead_min": 101.10435435435436
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 129,
+            "recall": 0.7771084337349398,
+            "recall_predictable": 0.7914110429447853,
+            "episodes": 334,
+            "false_alarms": 199,
+            "false_alarms_per_day": 1.6370647547773431,
+            "episode_precision": 0.4041916167664671,
+            "median_lead_min": 116.7,
+            "mean_lead_min": 101.98695090439277
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.2816371346357716,
+            0.44689484237495813
+          ],
+          "fa_per_day": [
+            0.7782786885245901,
+            1.2459016393442623
+          ],
+          "ap": [
+            0.112823537537428,
+            0.17263598280503623
+          ],
+          "d_recall": [
+            0.2816371346357716,
+            0.44689484237495813
+          ],
+          "d_ap": [
+            -0.016710688092228282,
+            0.034473744242341925
+          ]
+        }
+      },
+      "N2_xattn": {
+        "ranking": {
+          "ap": 0.13309600388127346,
+          "roc_auc": 0.5318039801138519,
+          "base_rate": 0.11807689681076282
+        },
+        "calibration": {
+          "brier": 0.10615954187133271,
+          "ece": 0.039769142572548294
+        },
+        "at_budget": {
+          "0.5": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 33,
+            "recall": 0.19879518072289157,
+            "recall_predictable": 0.20245398773006135,
+            "episodes": 100,
+            "false_alarms": 66,
+            "false_alarms_per_day": 0.5429460995743952,
+            "episode_precision": 0.34,
+            "median_lead_min": 115.91666666666667,
+            "mean_lead_min": 89.68585858585858
+          },
+          "1.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 57,
+            "recall": 0.3433734939759036,
+            "recall_predictable": 0.3496932515337423,
+            "episodes": 149,
+            "false_alarms": 90,
+            "false_alarms_per_day": 0.7403810448741752,
+            "episode_precision": 0.3959731543624161,
+            "median_lead_min": 115.91666666666667,
+            "mean_lead_min": 90.6809941520468
+          },
+          "2.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 106,
+            "recall": 0.6385542168674698,
+            "recall_predictable": 0.6503067484662577,
+            "episodes": 253,
+            "false_alarms": 145,
+            "false_alarms_per_day": 1.1928361278528379,
+            "episode_precision": 0.4268774703557312,
+            "median_lead_min": 116.60833333333333,
+            "mean_lead_min": 101.69591194968554
+          },
+          "5.0": {
+            "onsets": 166,
+            "predictable_onsets": 163,
+            "detected": 114,
+            "recall": 0.6867469879518072,
+            "recall_predictable": 0.6993865030674846,
+            "episodes": 298,
+            "false_alarms": 180,
+            "false_alarms_per_day": 1.4807620897483504,
+            "episode_precision": 0.3959731543624161,
+            "median_lead_min": 116.75,
+            "mean_lead_min": 102.98947368421052
+          }
+        },
+        "bootstrap_vs_B0_at_1": {
+          "recall": [
+            0.2558054659650314,
+            0.4320177204993958
+          ],
+          "fa_per_day": [
+            0.5653688524590164,
+            0.9182377049180326
+          ],
+          "ap": [
+            0.10851881365281796,
+            0.1716526828257446
+          ],
+          "d_recall": [
+            0.2558054659650314,
+            0.4320177204993958
+          ],
+          "d_ap": [
+            -0.021923960460297674,
+            0.030772811747349353
+          ]
+        }
+      }
+    }
+  },
+  "pooled": {
+    "test_onsets": 166,
+    "test_days": 121.55902777777777
+  }
+}

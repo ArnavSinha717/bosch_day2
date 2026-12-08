@@ -1,0 +1,24 @@
+{
+  "system": "thunderbird",
+  "templates": 21935,
+  "rule_coverage": 0.3511739229541828,
+  "embedding_fallback_loo_accuracy": 0.8090354407373751,
+  "lines_per_category": {
+    "kernel_system": 35311742,
+    "auth_security": 29499401,
+    "storage_io": 20660581,
+    "dependency_service": 18746050,
+    "network_comm": 18360465,
+    "service_lifecycle": 17267307,
+    "data_corruption": 15433103,
+    "process_crash": 12819066,
+    "config_state": 11702779,
+    "hardware_fault": 11221573,
+    "timeout": 9153339,
+    "job_scheduler": 8603645,
+    "resource_exhaustion": 1477835,
+    "info_other": 542097,
+    "retry_recovery": 407816,
+    "memory_error": 5393
+  }
+}

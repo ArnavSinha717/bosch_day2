@@ -1,0 +1,501 @@
+{
+  "system": "thunderbird",
+  "incidents_by_type": {
+    "CPU": 15,
+    "EXT_FS": 45,
+    "MPT": 31,
+    "PBS_BFD": 2,
+    "PBS_CON": 4,
+    "SCSI": 5,
+    "VAPI": 64
+  },
+  "horizons": {
+    "60": {
+      "B2_novelty": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 7,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 5,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 4,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 2,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 8,
+          "predictable": 62
+        }
+      },
+      "M5s_lgbm_US": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 2,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 5,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 4,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 1,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 8,
+          "predictable": 62
+        }
+      },
+      "M6_lgbm_USP": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 3,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 4,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 3,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 0,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 5,
+          "predictable": 62
+        }
+      },
+      "N1_gru_stat": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 6,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 7,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 14,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 2,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 11,
+          "predictable": 62
+        }
+      },
+      "N2_xattn": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 5,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 10,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 11,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 1,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 13,
+          "predictable": 62
+        }
+      }
+    },
+    "120": {
+      "B2_novelty": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 7,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 7,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 5,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 2,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 14,
+          "predictable": 63
+        }
+      },
+      "M5s_lgbm_US": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 4,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 5,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 7,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 0,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 13,
+          "predictable": 63
+        }
+      },
+      "M6_lgbm_USP": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 5,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 5,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 5,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 0,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 13,
+          "predictable": 63
+        }
+      },
+      "N1_gru_stat": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 7,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 11,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 16,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 2,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 1,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 21,
+          "predictable": 63
+        }
+      },
+      "N2_xattn": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 8,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 11,
+          "predictable": 44
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 11,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 1,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 2,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 17,
+          "predictable": 63
+        }
+      }
+    },
+    "360": {
+      "B2_novelty": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 13,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 21,
+          "predictable": 45
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 12,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 2,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 3,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 3,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 30,
+          "predictable": 63
+        }
+      },
+      "M5s_lgbm_US": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 13,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 18,
+          "predictable": 45
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 14,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 1,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 2,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 0,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 31,
+          "predictable": 63
+        }
+      },
+      "M6_lgbm_USP": {
+        "CPU": {
+          "incidents": 15,
+          "detected": 13,
+          "predictable": 15
+        },
+        "EXT_FS": {
+          "incidents": 45,
+          "detected": 15,
+          "predictable": 45
+        },
+        "MPT": {
+          "incidents": 31,
+          "detected": 16,
+          "predictable": 31
+        },
+        "PBS_BFD": {
+          "incidents": 2,
+          "detected": 0,
+          "predictable": 2
+        },
+        "PBS_CON": {
+          "incidents": 4,
+          "detected": 3,
+          "predictable": 3
+        },
+        "SCSI": {
+          "incidents": 5,
+          "detected": 3,
+          "predictable": 5
+        },
+        "VAPI": {
+          "incidents": 64,
+          "detected": 23,
+          "predictable": 63
+        }
+      }
+    }
+  }
+}

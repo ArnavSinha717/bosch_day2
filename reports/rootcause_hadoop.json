@@ -1,0 +1,700 @@
+{
+  "applications": 55,
+  "label_counts": {
+    "normal": 11,
+    "machine_down": 28,
+    "network_disconnection": 7,
+    "disk_full": 9
+  },
+  "category_fallback_loo_accuracy": 0.6187845303867403,
+  "methods": {
+    "R0_majority": {
+      "accuracy": 0.509090909090909,
+      "macro_f1": 0.1686746987951807,
+      "accuracy_on_faulty_apps": 0.6363636363636364,
+      "confusion": [
+        [
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ]
+      ]
+    },
+    "R1_keyword_categories": {
+      "accuracy": 0.21818181818181817,
+      "macro_f1": 0.23414918414918415,
+      "accuracy_on_faulty_apps": 0.2727272727272727,
+      "confusion": [
+        [
+          0,
+          1,
+          10,
+          0
+        ],
+        [
+          0,
+          1,
+          27,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          4
+        ]
+      ]
+    },
+    "R2_zero_shot_semantic": {
+      "accuracy": 0.6,
+      "macro_f1": 0.45220588235294124,
+      "accuracy_on_faulty_apps": 0.75,
+      "confusion": [
+        [
+          0,
+          6,
+          3,
+          2
+        ],
+        [
+          0,
+          24,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          4,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          5
+        ]
+      ]
+    },
+    "R3_logreg_loao": {
+      "accuracy": 0.6363636363636364,
+      "macro_f1": 0.6145238095238095,
+      "accuracy_on_faulty_apps": 0.6363636363636364,
+      "confusion": [
+        [
+          7,
+          2,
+          1,
+          1
+        ],
+        [
+          6,
+          18,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          6,
+          0
+        ],
+        [
+          3,
+          2,
+          0,
+          4
+        ]
+      ]
+    },
+    "R4_lgbm_loao": {
+      "accuracy": 0.6363636363636364,
+      "macro_f1": 0.588095238095238,
+      "accuracy_on_faulty_apps": 0.7045454545454546,
+      "confusion": [
+        [
+          4,
+          4,
+          2,
+          1
+        ],
+        [
+          5,
+          22,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          5,
+          0
+        ],
+        [
+          1,
+          4,
+          0,
+          4
+        ]
+      ]
+    }
+  },
+  "confusion_labels": [
+    "normal",
+    "machine_down",
+    "network_disconnection",
+    "disk_full"
+  ],
+  "per_app": [
+    {
+      "app": "application_1445062781478_0011",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0012",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0013",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0014",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0015",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0016",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445062781478_0017",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0018",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0019",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445062781478_0020",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445076437777_0001",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445076437777_0002",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445076437777_0003",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445076437777_0004",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445076437777_0005",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445087491445_0001",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445087491445_0002",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445087491445_0003",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445087491445_0004",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445087491445_0005",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445087491445_0006",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445087491445_0007",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "machine_down",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "disk_full",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445087491445_0008",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445087491445_0009",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445087491445_0010",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445094324383_0001",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445094324383_0002",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "machine_down",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445094324383_0003",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445094324383_0004",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445094324383_0005",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445144423722_0020",
+      "truth": "network_disconnection",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445144423722_0021",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445144423722_0022",
+      "truth": "network_disconnection",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445144423722_0023",
+      "truth": "network_disconnection",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445144423722_0024",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445175094696_0001",
+      "truth": "network_disconnection",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445175094696_0002",
+      "truth": "network_disconnection",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445175094696_0003",
+      "truth": "network_disconnection",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "network_disconnection"
+    },
+    {
+      "app": "application_1445175094696_0004",
+      "truth": "network_disconnection",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445175094696_0005",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "disk_full"
+    },
+    {
+      "app": "application_1445182159119_0001",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "normal",
+      "R2_zero_shot_semantic": "normal",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445182159119_0002",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445182159119_0003",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "disk_full",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "disk_full",
+      "R4_lgbm_loao": "disk_full"
+    },
+    {
+      "app": "application_1445182159119_0004",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "disk_full",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "disk_full",
+      "R4_lgbm_loao": "disk_full"
+    },
+    {
+      "app": "application_1445182159119_0005",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445182159119_0011",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445182159119_0012",
+      "truth": "normal",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445182159119_0013",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445182159119_0014",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "disk_full",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "disk_full",
+      "R4_lgbm_loao": "disk_full"
+    },
+    {
+      "app": "application_1445182159119_0015",
+      "truth": "disk_full",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "disk_full",
+      "R2_zero_shot_semantic": "disk_full",
+      "R3_logreg_loao": "disk_full",
+      "R4_lgbm_loao": "disk_full"
+    },
+    {
+      "app": "application_1445182159119_0016",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445182159119_0017",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "normal",
+      "R4_lgbm_loao": "normal"
+    },
+    {
+      "app": "application_1445182159119_0018",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "machine_down",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445182159119_0019",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "machine_down",
+      "R4_lgbm_loao": "machine_down"
+    },
+    {
+      "app": "application_1445182159119_0020",
+      "truth": "machine_down",
+      "R0_majority": "machine_down",
+      "R1_keyword_categories": "network_disconnection",
+      "R2_zero_shot_semantic": "network_disconnection",
+      "R3_logreg_loao": "network_disconnection",
+      "R4_lgbm_loao": "normal"
+    }
+  ],
+  "playbook": {
+    "machine_down": {
+      "action": "Fence the node: drain it from the scheduler, let the jobs re-run elsewhere, then check power/kernel logs on the host before returning it to service.",
+      "checks": [
+        "node manager heartbeat",
+        "host reachable (ping/ssh)",
+        "kernel panic or power events"
+      ]
+    },
+    "network_disconnection": {
+      "action": "Check the link between the affected hosts (switch port, cable, NIC errors); fail traffic over if a redundant path exists; re-run failed tasks after.",
+      "checks": [
+        "NIC error counters",
+        "switch port state",
+        "socket timeouts per host"
+      ]
+    },
+    "disk_full": {
+      "action": "Free space on the affected volume (clear temp/shuffle and old logs), raise the alert threshold for disk usage, and re-run the failed attempts.",
+      "checks": [
+        "df -h on local dirs",
+        "yarn local-dirs usage",
+        "log rotation"
+      ]
+    },
+    "normal": {
+      "action": "No action needed.",
+      "checks": []
+    }
+  }
+}

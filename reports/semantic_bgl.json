@@ -1,0 +1,23 @@
+{
+  "system": "bgl",
+  "templates": 856,
+  "rule_coverage": 0.7675233644859814,
+  "embedding_fallback_loo_accuracy": 0.7777777777777778,
+  "lines_per_category": {
+    "process_crash": 1890898,
+    "kernel_system": 1810533,
+    "memory_error": 465670,
+    "job_scheduler": 131113,
+    "storage_io": 104250,
+    "hardware_fault": 100402,
+    "network_comm": 100153,
+    "auth_security": 88865,
+    "info_other": 34470,
+    "timeout": 6710,
+    "config_state": 6503,
+    "resource_exhaustion": 4231,
+    "service_lifecycle": 3322,
+    "retry_recovery": 770,
+    "data_corruption": 73
+  }
+}

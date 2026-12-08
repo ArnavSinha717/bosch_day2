@@ -1,0 +1,2144 @@
+{
+  "bgl": {
+    "model": "M5s_lgbm_US",
+    "horizon_min": 120,
+    "warned_incidents": 17,
+    "incidents": 117,
+    "cases": [
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1132912056,
+          "end": 1132912234,
+          "lines": 1022,
+          "label": "APPSEV",
+          "first_line_no": 4282420
+        },
+        "first_alarm_lead_min": 118.0,
+        "card_1h_before": {
+          "system": "bgl",
+          "at": 1132908300,
+          "horizon_min": 120,
+          "model": "bgl_M5s_lgbm_US_H120",
+          "probability": 0.045,
+          "raw_score": 0.0989,
+          "tier": "Low",
+          "drivers": [
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.064,
+              "meaning": "error-like lines: last 6 h at 3.1x their usual rate"
+            },
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.054,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.044,
+              "meaning": "nodes reporting network comm messages: 0.1x the usual number"
+            },
+            {
+              "feature": "lr_sev3",
+              "contribution": 0.034,
+              "meaning": "fatal-like lines: last hour at 0.1x their usual rate"
+            },
+            {
+              "feature": "sem_err_drift",
+              "contribution": 0.022,
+              "meaning": "meaning of error messages differs from the day before (drift 0.843)"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.064,
+              "value": 1.116
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.044,
+              "value": -2.156
+            },
+            {
+              "feature": "nlr_kernel_system",
+              "contribution": 0.034,
+              "value": -0.351
+            },
+            {
+              "feature": "lr_sev3",
+              "contribution": 0.034,
+              "value": -2.519
+            },
+            {
+              "feature": "lr_cat_resource_exhaustion",
+              "contribution": 0.022,
+              "value": -0.256
+            },
+            {
+              "feature": "sem_err_drift",
+              "contribution": 0.022,
+              "value": 0.843
+            },
+            {
+              "feature": "sem_pc12",
+              "contribution": 0.016,
+              "value": 0.067
+            },
+            {
+              "feature": "err_pc7",
+              "contribution": 0.016,
+              "value": -0.44
+            },
+            {
+              "feature": "sem_pc10",
+              "contribution": 0.013,
+              "value": 0.044
+            },
+            {
+              "feature": "nlr_process_crash",
+              "contribution": 0.013,
+              "value": -0.01
+            }
+          ],
+          "evidence": [
+            {
+              "template": "KERNEL INFO ciod: Received signal <*> code=<*>, errno=<*>, address=<*>",
+              "category": "job_scheduler",
+              "last_hour": 837,
+              "usual_per_hour": 205.9,
+              "ratio": 4.1,
+              "severity": 0,
+              "example_line_no": 4215459
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "job_scheduler",
+              "action": "Check the batch scheduler and job launcher: failed launches, lost contact with nodes, queue backlog. Requeue failed jobs on healthy nodes.",
+              "checks": [
+                "scheduler server state",
+                "failed launches"
+              ]
+            },
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1133457431,
+          "end": 1133458369,
+          "lines": 25,
+          "label": "APPSEV",
+          "first_line_no": 4588193
+        },
+        "first_alarm_lead_min": 117.0,
+        "card_1h_before": {
+          "system": "bgl",
+          "at": 1133453700,
+          "horizon_min": 120,
+          "model": "bgl_M5s_lgbm_US_H120",
+          "probability": 0.033,
+          "raw_score": 0.087,
+          "tier": "Low",
+          "drivers": [
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.157,
+              "meaning": "auth security messages: last 6 h at 0.0x their usual rate"
+            },
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.063,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr6_sev3",
+              "contribution": 0.028,
+              "meaning": "fatal-like lines: last 6 h at 352.5x their usual rate"
+            },
+            {
+              "feature": "nlr_auth_security",
+              "contribution": 0.023,
+              "meaning": "nodes reporting auth security messages: 0.1x the usual number"
+            },
+            {
+              "feature": "lr_cat_auth_security",
+              "contribution": 0.019,
+              "meaning": "auth security messages: last hour at 0.0x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.157,
+              "value": -4.862
+            },
+            {
+              "feature": "lr6_sev3",
+              "contribution": 0.028,
+              "value": 5.865
+            },
+            {
+              "feature": "nlr_auth_security",
+              "contribution": 0.023,
+              "value": -2.121
+            },
+            {
+              "feature": "err_pc14",
+              "contribution": 0.02,
+              "value": 0.046
+            },
+            {
+              "feature": "lr_cat_auth_security",
+              "contribution": 0.019,
+              "value": -4.862
+            },
+            {
+              "feature": "lr6_cat_process_crash",
+              "contribution": 0.016,
+              "value": -0.134
+            },
+            {
+              "feature": "sem_pc13",
+              "contribution": 0.016,
+              "value": 0.135
+            },
+            {
+              "feature": "err_pc3",
+              "contribution": 0.013,
+              "value": 0.136
+            },
+            {
+              "feature": "lr_total",
+              "contribution": 0.011,
+              "value": -1.716
+            },
+            {
+              "feature": "lr_err_nodes",
+              "contribution": 0.009,
+              "value": -1.683
+            }
+          ],
+          "evidence": [
+            {
+              "template": "APP FATAL ciod: Error reading message prefix on CioStream socket to <*> Link has been severed",
+              "category": "network_comm",
+              "last_hour": 8,
+              "usual_per_hour": 0.0,
+              "ratio": 9.0,
+              "severity": 2,
+              "example_line_no": 4215995
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            },
+            {
+              "category": "auth_security",
+              "action": "Review authentication failures: misconfigured service accounts or brute force. Lock or fix the account; check whether jobs fail to start because of it.",
+              "checks": [
+                "failing accounts",
+                "source hosts"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1132853786,
+          "end": 1132853926,
+          "lines": 514,
+          "label": "KERNMC",
+          "first_line_no": 4275292
+        },
+        "first_alarm_lead_min": 116.0,
+        "card_1h_before": {
+          "system": "bgl",
+          "at": 1132849500,
+          "horizon_min": 120,
+          "model": "bgl_M5s_lgbm_US_H120",
+          "probability": 0.327,
+          "raw_score": 0.2406,
+          "tier": "High",
+          "drivers": [
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.161,
+              "meaning": "nodes reporting network comm messages: 0.3x the usual number"
+            },
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.153,
+              "meaning": "error-like lines: last 6 h at 5.0x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_memory_error",
+              "contribution": 0.072,
+              "meaning": "memory error messages: last 6 h at 2.6x their usual rate"
+            },
+            {
+              "feature": "sem_err_drift",
+              "contribution": 0.071,
+              "meaning": "meaning of error messages differs from the day before (drift 0.618)"
+            },
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.036,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.306,
+              "value": -0.348
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.161,
+              "value": -1.092
+            },
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.153,
+              "value": 1.608
+            },
+            {
+              "feature": "nlr_kernel_system",
+              "contribution": 0.078,
+              "value": -0.059
+            },
+            {
+              "feature": "lr6_cat_memory_error",
+              "contribution": 0.072,
+              "value": 0.961
+            },
+            {
+              "feature": "sem_err_drift",
+              "contribution": 0.071,
+              "value": 0.618
+            },
+            {
+              "feature": "nlr_retry_recovery",
+              "contribution": 0.063,
+              "value": -0.017
+            },
+            {
+              "feature": "err_pc7",
+              "contribution": 0.044,
+              "value": -0.059
+            },
+            {
+              "feature": "lr_cat_config_state",
+              "contribution": 0.036,
+              "value": -0.08
+            },
+            {
+              "feature": "nlr_memory_error",
+              "contribution": 0.027,
+              "value": -0.143
+            }
+          ],
+          "evidence": [],
+          "evidence_note": "nothing in the last hour is at >= 2x its usual rate",
+          "recommendations": [
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            },
+            {
+              "category": "memory_error",
+              "action": "Check memory health on the nodes reporting corrected errors (ECC/DDR/parity counters). If the rate keeps rising, drain the node and schedule a DIMM swap before errors become uncorrectable.",
+              "checks": [
+                "corrected-error count per node over the last day",
+                "same DIMM/rank repeating"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1132604435,
+          "end": 1132604456,
+          "lines": 89,
+          "label": "APPTO",
+          "first_line_no": 4256124
+        },
+        "first_alarm_lead_min": 116.0,
+        "card_1h_before": {
+          "system": "bgl",
+          "at": 1132599900,
+          "horizon_min": 120,
+          "model": "bgl_M5s_lgbm_US_H120",
+          "probability": 0.134,
+          "raw_score": 0.1588,
+          "tier": "Medium",
+          "drivers": [
+            {
+              "feature": "lr6_cat_network_comm",
+              "contribution": 0.105,
+              "meaning": "network comm messages: last 6 h at 40.6x their usual rate"
+            },
+            {
+              "feature": "lr6_total",
+              "contribution": 0.081,
+              "meaning": "all log lines: last 6 h at 12.2x their usual rate"
+            },
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.069,
+              "meaning": "error-like lines: last 6 h at 6.4x their usual rate"
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.068,
+              "meaning": "nodes reporting network comm messages: 0.2x the usual number"
+            },
+            {
+              "feature": "lr6_sev3",
+              "contribution": 0.048,
+              "meaning": "fatal-like lines: last 6 h at 1001.4x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.295,
+              "value": -0.377
+            },
+            {
+              "feature": "lr6_cat_network_comm",
+              "contribution": 0.105,
+              "value": 3.704
+            },
+            {
+              "feature": "lr6_total",
+              "contribution": 0.081,
+              "value": 2.501
+            },
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.069,
+              "value": 1.861
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.068,
+              "value": -1.679
+            },
+            {
+              "feature": "lr6_sev3",
+              "contribution": 0.048,
+              "value": 6.909
+            },
+            {
+              "feature": "nlr_kernel_system",
+              "contribution": 0.04,
+              "value": -0.286
+            },
+            {
+              "feature": "lr_cat_config_state",
+              "contribution": 0.036,
+              "value": -0.08
+            },
+            {
+              "feature": "nlr_retry_recovery",
+              "contribution": 0.025,
+              "value": -0.024
+            },
+            {
+              "feature": "lr_cat_retry_recovery",
+              "contribution": 0.019,
+              "value": -0.377
+            }
+          ],
+          "evidence": [
+            {
+              "template": "KERNEL INFO total of <*> ddr error(s) detected and corrected over <*> seconds",
+              "category": "memory_error",
+              "last_hour": 4,
+              "usual_per_hour": 0.6,
+              "ratio": 3.2,
+              "severity": 2,
+              "example_line_no": 4199285
+            },
+            {
+              "template": "KERNEL INFO <*> ddr error(s) detected and corrected on rank <*> symbol <*> over <*> seconds",
+              "category": "memory_error",
+              "last_hour": 4,
+              "usual_per_hour": 0.6,
+              "ratio": 3.2,
+              "severity": 2,
+              "example_line_no": 4199283
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "memory_error",
+              "action": "Check memory health on the nodes reporting corrected errors (ECC/DDR/parity counters). If the rate keeps rising, drain the node and schedule a DIMM swap before errors become uncorrectable.",
+              "checks": [
+                "corrected-error count per node over the last day",
+                "same DIMM/rank repeating"
+              ]
+            },
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1127264480,
+          "end": 1127265928,
+          "lines": 514,
+          "label": "KERNTERM",
+          "first_line_no": 3475490
+        },
+        "first_alarm_lead_min": 111.0,
+        "card_1h_before": {
+          "system": "bgl",
+          "at": 1127260800,
+          "horizon_min": 120,
+          "model": "bgl_M5s_lgbm_US_H120",
+          "probability": 0.497,
+          "raw_score": 0.3042,
+          "tier": "High",
+          "drivers": [
+            {
+              "feature": "lr6_cat_timeout",
+              "contribution": 0.492,
+              "meaning": "timeout messages: last 6 h at 507.4x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_process_crash",
+              "contribution": 0.274,
+              "meaning": "process crash messages: last 6 h at 4323.7x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.135,
+              "meaning": "auth security messages: last 6 h at 0.0x their usual rate"
+            },
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.118,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr_sev1",
+              "contribution": 0.068,
+              "meaning": "warning-like lines: last hour at 0.2x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_cat_timeout",
+              "contribution": 0.492,
+              "value": 6.229
+            },
+            {
+              "feature": "lr6_cat_process_crash",
+              "contribution": 0.274,
+              "value": 8.372
+            },
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.135,
+              "value": -4.317
+            },
+            {
+              "feature": "lr_sev1",
+              "contribution": 0.068,
+              "value": -1.859
+            },
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.065,
+              "value": 1.925
+            },
+            {
+              "feature": "nlr_kernel_system",
+              "contribution": 0.058,
+              "value": 0.849
+            },
+            {
+              "feature": "lr_sev3",
+              "contribution": 0.052,
+              "value": 1.064
+            },
+            {
+              "feature": "lr6_cat_memory_error",
+              "contribution": 0.044,
+              "value": 0.474
+            },
+            {
+              "feature": "lr_cat_service_lifecycle",
+              "contribution": 0.044,
+              "value": -0.511
+            },
+            {
+              "feature": "err_pc2",
+              "contribution": 0.041,
+              "value": 0.006
+            }
+          ],
+          "evidence": [
+            {
+              "template": "KERNEL INFO total of <*> ddr error(s) detected and corrected",
+              "category": "memory_error",
+              "last_hour": 26,
+              "usual_per_hour": 3.5,
+              "ratio": 6.0,
+              "severity": 2,
+              "example_line_no": 4885
+            },
+            {
+              "template": "KERNEL INFO <*> ddr errors(s) detected and corrected on rank <*> symbol <*> bit <*>",
+              "category": "memory_error",
+              "last_hour": 26,
+              "usual_per_hour": 3.5,
+              "ratio": 6.0,
+              "severity": 2,
+              "example_line_no": 4882
+            },
+            {
+              "template": "KERNEL INFO <*> L<*> EDRAM error(s) (dcr <*> detected and corrected",
+              "category": "memory_error",
+              "last_hour": 5,
+              "usual_per_hour": 0.5,
+              "ratio": 4.0,
+              "severity": 2,
+              "example_line_no": 4883
+            },
+            {
+              "template": "KERNEL INFO CE sym <*> at <*>, mask <*>",
+              "category": "kernel_system",
+              "last_hour": 56,
+              "usual_per_hour": 6.3,
+              "ratio": 7.8,
+              "severity": 0,
+              "example_line_no": 4884
+            },
+            {
+              "template": "KERNEL FATAL <*>",
+              "category": "memory_error",
+              "last_hour": 9,
+              "usual_per_hour": 0.3,
+              "ratio": 7.7,
+              "severity": 0,
+              "example_line_no": 33895
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "memory_error",
+              "action": "Check memory health on the nodes reporting corrected errors (ECC/DDR/parity counters). If the rate keeps rising, drain the node and schedule a DIMM swap before errors become uncorrectable.",
+              "checks": [
+                "corrected-error count per node over the last day",
+                "same DIMM/rank repeating"
+              ]
+            },
+            {
+              "category": "kernel_system",
+              "action": "Inspect kernel-level errors on the affected nodes (interrupts, exceptions). Repeated kernel faults on the same node point to hardware: drain and test it.",
+              "checks": [
+                "per-node kernel error rate",
+                "same node repeating"
+              ]
+            },
+            {
+              "category": "timeout",
+              "action": "Find what the timed-out requests wait on (storage, scheduler, network). Check the slowest dependency first and its queue depth.",
+              "checks": [
+                "which service times out",
+                "queue depth / latency trend"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "missed",
+        "incident": {
+          "onset": 1127159870,
+          "end": 1127160211,
+          "lines": 17,
+          "label": "KERNNOETH",
+          "first_line_no": 3391659
+        },
+        "card_1h_before": {
+          "system": "bgl",
+          "at": 1127156100,
+          "horizon_min": 120,
+          "model": "bgl_M5s_lgbm_US_H120",
+          "probability": 0.36,
+          "raw_score": 0.2527,
+          "tier": "High",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.252,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.135,
+              "meaning": "error-like lines: last 6 h at 3.1x their usual rate"
+            },
+            {
+              "feature": "lr_cat_auth_security",
+              "contribution": 0.126,
+              "meaning": "auth security messages: last hour at 0.0x their usual rate"
+            },
+            {
+              "feature": "nlr_auth_security",
+              "contribution": 0.125,
+              "meaning": "nodes reporting auth security messages: 0.1x the usual number"
+            },
+            {
+              "feature": "sem_err_drift",
+              "contribution": 0.115,
+              "meaning": "meaning of error messages differs from the day before (drift 0.700)"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.135,
+              "value": 1.133
+            },
+            {
+              "feature": "lr_cat_auth_security",
+              "contribution": 0.126,
+              "value": -4.458
+            },
+            {
+              "feature": "nlr_auth_security",
+              "contribution": 0.125,
+              "value": -1.977
+            },
+            {
+              "feature": "sem_err_drift",
+              "contribution": 0.115,
+              "value": 0.7
+            },
+            {
+              "feature": "err_pc7",
+              "contribution": 0.074,
+              "value": -0.036
+            },
+            {
+              "feature": "lr_sev3",
+              "contribution": 0.068,
+              "value": 0.208
+            },
+            {
+              "feature": "nlr_process_crash",
+              "contribution": 0.064,
+              "value": 0.0
+            },
+            {
+              "feature": "nlr_kernel_system",
+              "contribution": 0.059,
+              "value": 0.279
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.036,
+              "value": 0.105
+            },
+            {
+              "feature": "lr6_cat_process_crash",
+              "contribution": 0.033,
+              "value": 0.0
+            }
+          ],
+          "evidence": [
+            {
+              "template": "KERNEL INFO total of <*> ddr error(s) detected and corrected",
+              "category": "memory_error",
+              "last_hour": 19,
+              "usual_per_hour": 7.7,
+              "ratio": 2.3,
+              "severity": 2,
+              "example_line_no": 4885
+            },
+            {
+              "template": "KERNEL INFO <*> ddr errors(s) detected and corrected on rank <*> symbol <*> bit <*>",
+              "category": "memory_error",
+              "last_hour": 21,
+              "usual_per_hour": 9.5,
+              "ratio": 2.1,
+              "severity": 2,
+              "example_line_no": 4882
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "memory_error",
+              "action": "Check memory health on the nodes reporting corrected errors (ECC/DDR/parity counters). If the rate keeps rising, drain the node and schedule a DIMM swap before errors become uncorrectable.",
+              "checks": [
+                "corrected-error count per node over the last day",
+                "same DIMM/rank repeating"
+              ]
+            },
+            {
+              "category": "auth_security",
+              "action": "Review authentication failures: misconfigured service accounts or brute force. Lock or fix the account; check whether jobs fail to start because of it.",
+              "checks": [
+                "failing accounts",
+                "source hosts"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "false_alarm",
+        "at": 1130550900,
+        "card": {
+          "system": "bgl",
+          "at": 1130550900,
+          "horizon_min": 120,
+          "model": "bgl_M5s_lgbm_US_H120",
+          "probability": 0.082,
+          "raw_score": 0.1279,
+          "tier": "Medium",
+          "drivers": [
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.098,
+              "meaning": "error-like lines: last 6 h at 3.2x their usual rate"
+            },
+            {
+              "feature": "lr_sev3",
+              "contribution": 0.074,
+              "meaning": "fatal-like lines: last hour at 0.2x their usual rate"
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.052,
+              "meaning": "nodes reporting network comm messages: 0.2x the usual number"
+            },
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.045,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr6_cat_memory_error",
+              "contribution": 0.042,
+              "meaning": "memory error messages: last 6 h at 0.6x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_sev2",
+              "contribution": 0.098,
+              "value": 1.176
+            },
+            {
+              "feature": "lr_sev3",
+              "contribution": 0.074,
+              "value": -1.417
+            },
+            {
+              "feature": "nlr_retry_recovery",
+              "contribution": 0.059,
+              "value": -0.021
+            },
+            {
+              "feature": "nlr_network_comm",
+              "contribution": 0.052,
+              "value": -1.416
+            },
+            {
+              "feature": "lr6_cat_memory_error",
+              "contribution": 0.042,
+              "value": -0.517
+            },
+            {
+              "feature": "nlr_kernel_system",
+              "contribution": 0.041,
+              "value": -0.364
+            },
+            {
+              "feature": "nlr_memory_error",
+              "contribution": 0.033,
+              "value": -0.157
+            },
+            {
+              "feature": "err_pc9",
+              "contribution": 0.017,
+              "value": -0.038
+            },
+            {
+              "feature": "sem_pc8",
+              "contribution": 0.016,
+              "value": 0.052
+            },
+            {
+              "feature": "lr6_sev3",
+              "contribution": 0.016,
+              "value": -1.386
+            }
+          ],
+          "evidence": [],
+          "evidence_note": "nothing in the last hour is at >= 2x its usual rate",
+          "recommendations": [
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            },
+            {
+              "category": "memory_error",
+              "action": "Check memory health on the nodes reporting corrected errors (ECC/DDR/parity counters). If the rate keeps rising, drain the node and schedule a DIMM swap before errors become uncorrectable.",
+              "checks": [
+                "corrected-error count per node over the last day",
+                "same DIMM/rank repeating"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      }
+    ]
+  },
+  "thunderbird": {
+    "model": "M5s_lgbm_US",
+    "horizon_min": 120,
+    "warned_incidents": 22,
+    "incidents": 166,
+    "cases": [
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1144106034,
+          "end": 1144106248,
+          "lines": 103,
+          "label": "VAPI",
+          "first_line_no": 108612711
+        },
+        "first_alarm_lead_min": 119.0,
+        "card_1h_before": {
+          "system": "thunderbird",
+          "at": 1144102200,
+          "horizon_min": 120,
+          "model": "thunderbird_M5s_lgbm_US_H120",
+          "probability": 0.388,
+          "raw_score": 0.5574,
+          "tier": "High",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.677,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.231,
+              "meaning": "retry recovery messages: last 6 h at 60.2x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_config_state",
+              "contribution": 0.194,
+              "meaning": "config state messages: last 6 h at 249.7x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_storage_io",
+              "contribution": 0.169,
+              "meaning": "storage io messages: last 6 h at 40.7x their usual rate"
+            },
+            {
+              "feature": "lr6_total",
+              "contribution": 0.131,
+              "meaning": "all log lines: last 6 h at 5.2x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "sem_pc11",
+              "contribution": 0.286,
+              "value": -0.15
+            },
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.231,
+              "value": 4.097
+            },
+            {
+              "feature": "lr6_cat_config_state",
+              "contribution": 0.194,
+              "value": 5.52
+            },
+            {
+              "feature": "lr6_cat_storage_io",
+              "contribution": 0.169,
+              "value": 3.705
+            },
+            {
+              "feature": "err_pc1",
+              "contribution": 0.142,
+              "value": 0.522
+            },
+            {
+              "feature": "lr6_total",
+              "contribution": 0.131,
+              "value": 1.656
+            },
+            {
+              "feature": "sem_pc4",
+              "contribution": 0.115,
+              "value": -0.481
+            },
+            {
+              "feature": "lr_cat_retry_recovery",
+              "contribution": 0.115,
+              "value": -3.423
+            },
+            {
+              "feature": "lr6_cat_data_corruption",
+              "contribution": 0.111,
+              "value": -1.442
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.11,
+              "value": 5.268
+            }
+          ],
+          "evidence": [
+            {
+              "template": "PBS_Server: is_request, Protocol failure in commit from dn<*>(<*>)",
+              "category": "network_comm",
+              "last_hour": 44,
+              "usual_per_hour": 0.0,
+              "ratio": 45.0,
+              "severity": 2,
+              "example_line_no": 87136049
+            },
+            {
+              "template": "PBS_Server: is_request, Protocol failure in commit from <*>",
+              "category": "network_comm",
+              "last_hour": 12,
+              "usual_per_hour": 0.0,
+              "ratio": 12.5,
+              "severity": 2,
+              "example_line_no": 87125153
+            },
+            {
+              "template": "kernel: sam raid obsd error on write: local_status <*> (RPC: No response within the timeout period), obsd_error <*> (Success) virtual object <*> index <*> stor_op <*> component device <*>(OBSD)",
+              "category": "timeout",
+              "last_hour": 20,
+              "usual_per_hour": 1.0,
+              "ratio": 10.7,
+              "severity": 2,
+              "example_line_no": 11919686
+            },
+            {
+              "template": "kernel: obsd_client: obsd_client: command timed out GETATTR options=<*> get_attributes=<*> realmname panfs<*> dev_id=<*> flags=<*> res_buffer=(<*>) callback(_{<*>}_, <*>) allocated_by_sam=YES",
+              "category": "timeout",
+              "last_hour": 218,
+              "usual_per_hour": 27.0,
+              "ratio": 7.8,
+              "severity": 2,
+              "example_line_no": 11932316
+            },
+            {
+              "template": "kernel: pan_ips: error -- IPS command timeout command timed out expire_time=<*> now=<*> lifetime=<*> grace_timeouts=<*> cd=<*> session=<*> (connection info not avail <*> (pan_sock: socket not connected)) id=(<*>)",
+              "category": "timeout",
+              "last_hour": 30210,
+              "usual_per_hour": 4173.5,
+              "ratio": 7.2,
+              "severity": 2,
+              "example_line_no": 11924755
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            },
+            {
+              "category": "timeout",
+              "action": "Find what the timed-out requests wait on (storage, scheduler, network). Check the slowest dependency first and its queue depth.",
+              "checks": [
+                "which service times out",
+                "queue depth / latency trend"
+              ]
+            },
+            {
+              "category": "retry_recovery",
+              "action": "Retries are rising: find the operation being retried and its dependency before retries turn into failures.",
+              "checks": [
+                "retry rate trend",
+                "target of the retries"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1147115587,
+          "end": 1147116282,
+          "lines": 229,
+          "label": "VAPI",
+          "first_line_no": 159239107
+        },
+        "first_alarm_lead_min": 118.0,
+        "card_1h_before": {
+          "system": "thunderbird",
+          "at": 1147111800,
+          "horizon_min": 120,
+          "model": "thunderbird_M5s_lgbm_US_H120",
+          "probability": 0.227,
+          "raw_score": 0.2417,
+          "tier": "Medium",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.139,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr_cat_job_scheduler",
+              "contribution": 0.135,
+              "meaning": "job scheduler messages: last hour at 0.5x their usual rate"
+            },
+            {
+              "feature": "sh_sev2",
+              "contribution": 0.076,
+              "meaning": "error-like lines: 0% of the last hour's lines"
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.061,
+              "meaning": "614 distinct message types in the last hour"
+            },
+            {
+              "feature": "lr_cat_auth_security",
+              "contribution": 0.058,
+              "meaning": "auth security messages: last hour at 1.9x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "nlr_data_corruption",
+              "contribution": 0.217,
+              "value": 0.044
+            },
+            {
+              "feature": "sem_pc4",
+              "contribution": 0.158,
+              "value": 0.039
+            },
+            {
+              "feature": "sem_pc11",
+              "contribution": 0.139,
+              "value": -0.28
+            },
+            {
+              "feature": "lr_cat_job_scheduler",
+              "contribution": 0.135,
+              "value": -0.646
+            },
+            {
+              "feature": "sh_sev2",
+              "contribution": 0.076,
+              "value": 0.002
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.061,
+              "value": 6.422
+            },
+            {
+              "feature": "lr_cat_auth_security",
+              "contribution": 0.058,
+              "value": 0.667
+            },
+            {
+              "feature": "lr6_cat_resource_exhaustion",
+              "contribution": 0.054,
+              "value": -1.89
+            },
+            {
+              "feature": "nlr_timeout",
+              "contribution": 0.053,
+              "value": -1.426
+            },
+            {
+              "feature": "lr_err_nodes",
+              "contribution": 0.05,
+              "value": -1.269
+            }
+          ],
+          "evidence": [
+            {
+              "template": "ib_sm: [ib_sm_bringup.c:<*>]: Failed to bring port to ACTIVE for <*> port= <*> mad status <*>",
+              "category": "data_corruption",
+              "last_hour": 47,
+              "usual_per_hour": 3.0,
+              "ratio": 11.9,
+              "severity": 2,
+              "example_line_no": 73442398
+            },
+            {
+              "template": "kernel: LustreError: <*> Error <*> connecting <*> -> <*>",
+              "category": "network_comm",
+              "last_hour": 322,
+              "usual_per_hour": 35.8,
+              "ratio": 8.8,
+              "severity": 2,
+              "example_line_no": 41927739
+            },
+            {
+              "template": "sshd: pam_krb<*> returned -<*> (Decrypt integrity check failed)",
+              "category": "auth_security",
+              "last_hour": 14,
+              "usual_per_hour": 1.9,
+              "ratio": 5.1,
+              "severity": 2,
+              "example_line_no": 51912240
+            },
+            {
+              "template": "kernel: MOSAL(<*>): <*> MOSAL_virt_to_phys_ex: cannot retrieve pmd_p: prot_ctx=USER, va=<*>",
+              "category": "config_state",
+              "last_hour": 229955,
+              "usual_per_hour": 21742.5,
+              "ratio": 10.6,
+              "severity": 1,
+              "example_line_no": 9146675
+            },
+            {
+              "template": "sshd: Accepted publickey for <*> from <*> port <*> ssh<*>",
+              "category": "auth_security",
+              "last_hour": 129,
+              "usual_per_hour": 1.2,
+              "ratio": 57.8,
+              "severity": 0,
+              "example_line_no": 22507
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "data_corruption",
+              "action": "Stop writes to the affected data, verify checksums, restore from replica or backup.",
+              "checks": [
+                "checksum failures",
+                "affected files/blocks"
+              ]
+            },
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            },
+            {
+              "category": "auth_security",
+              "action": "Review authentication failures: misconfigured service accounts or brute force. Lock or fix the account; check whether jobs fail to start because of it.",
+              "checks": [
+                "failing accounts",
+                "source hosts"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1148280623,
+          "end": 1148280979,
+          "lines": 19,
+          "label": "VAPI",
+          "first_line_no": 172020076
+        },
+        "first_alarm_lead_min": 115.0,
+        "card_1h_before": {
+          "system": "thunderbird",
+          "at": 1148277000,
+          "horizon_min": 120,
+          "model": "thunderbird_M5s_lgbm_US_H120",
+          "probability": 0.212,
+          "raw_score": 0.2145,
+          "tier": "Medium",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.406,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.093,
+              "meaning": "retry recovery messages: last 6 h at 2.7x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.09,
+              "meaning": "auth security messages: last 6 h at 10.8x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_resource_exhaustion",
+              "contribution": 0.072,
+              "meaning": "resource exhaustion messages: last 6 h at 0.1x their usual rate"
+            },
+            {
+              "feature": "sh_cat_info_other",
+              "contribution": 0.071,
+              "meaning": "info other messages: 1% of the last hour's lines"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "sem_pc4",
+              "contribution": 0.208,
+              "value": 0.071
+            },
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.093,
+              "value": 0.997
+            },
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.09,
+              "value": 2.376
+            },
+            {
+              "feature": "nlr_data_corruption",
+              "contribution": 0.077,
+              "value": 0.08
+            },
+            {
+              "feature": "lr6_cat_resource_exhaustion",
+              "contribution": 0.072,
+              "value": -2.585
+            },
+            {
+              "feature": "sh_cat_info_other",
+              "contribution": 0.071,
+              "value": 0.01
+            },
+            {
+              "feature": "err_pc11",
+              "contribution": 0.07,
+              "value": 0.191
+            },
+            {
+              "feature": "lr6_cat_config_state",
+              "contribution": 0.045,
+              "value": 1.796
+            },
+            {
+              "feature": "nlr_auth_security",
+              "contribution": 0.044,
+              "value": 1.716
+            },
+            {
+              "feature": "lr6_cat_info_other",
+              "contribution": 0.044,
+              "value": 0.72
+            }
+          ],
+          "evidence": [
+            {
+              "template": "MDT: %RPM<*>-P:CP %SNMP-<*>-SNMP_AUTH_FAIL: SNMP Authentication failure for SNMP request from host <*>",
+              "category": "auth_security",
+              "last_hour": 18,
+              "usual_per_hour": 0.5,
+              "ratio": 12.7,
+              "severity": 2,
+              "example_line_no": 121566083
+            },
+            {
+              "template": "sshd: pam_krb<*> returned -<*> (Decrypt integrity check failed)",
+              "category": "auth_security",
+              "last_hour": 7,
+              "usual_per_hour": 0.7,
+              "ratio": 4.7,
+              "severity": 2,
+              "example_line_no": 51912240
+            },
+            {
+              "template": "Server Administrator: Instrumentation Service EventID: <*> Temperature sensor returned to a normal value Sensor location: BMC Ambient Temp Chassis location: Main System Chassis Previous state was: Non-Critical (Warning) Temperature sensor v",
+              "category": "hardware_fault",
+              "last_hour": 33,
+              "usual_per_hour": 13.3,
+              "ratio": 2.4,
+              "severity": 3,
+              "example_line_no": 14606
+            },
+            {
+              "template": "sshd: pam_krb<*>: flag: warn",
+              "category": "auth_security",
+              "last_hour": 24,
+              "usual_per_hour": 4.3,
+              "ratio": 4.7,
+              "severity": 1,
+              "example_line_no": 51509648
+            },
+            {
+              "template": "ib_sm: [ib_sm_sweep.c:<*>]: No configuration change required",
+              "category": "config_state",
+              "last_hour": 247,
+              "usual_per_hour": 30.1,
+              "ratio": 8.0,
+              "severity": 0,
+              "example_line_no": 32262438
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "auth_security",
+              "action": "Review authentication failures: misconfigured service accounts or brute force. Lock or fix the account; check whether jobs fail to start because of it.",
+              "checks": [
+                "failing accounts",
+                "source hosts"
+              ]
+            },
+            {
+              "category": "hardware_fault",
+              "action": "Check the hardware the messages point to (node card, power, fan, temperature). Drain affected nodes and open a hardware ticket.",
+              "checks": [
+                "environmental sensors",
+                "service actions in progress"
+              ]
+            },
+            {
+              "category": "config_state",
+              "action": "Configuration or state changes were logged: compare with the last known good configuration.",
+              "checks": [
+                "recent config changes"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1145649368,
+          "end": 1145653971,
+          "lines": 15,
+          "label": "EXT_FS",
+          "first_line_no": 136285618
+        },
+        "first_alarm_lead_min": 96.0,
+        "card_1h_before": {
+          "system": "thunderbird",
+          "at": 1145645700,
+          "horizon_min": 120,
+          "model": "thunderbird_M5s_lgbm_US_H120",
+          "probability": 0.237,
+          "raw_score": 0.2605,
+          "tier": "Medium",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.294,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.191,
+              "meaning": "retry recovery messages: last 6 h at 7.4x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.172,
+              "meaning": "auth security messages: last 6 h at 5.5x their usual rate"
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.11,
+              "meaning": "773 distinct message types in the last hour"
+            },
+            {
+              "feature": "sh_cat_resource_exhaustion",
+              "contribution": 0.086,
+              "meaning": "resource exhaustion messages: 1% of the last hour's lines"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "sem_pc4",
+              "contribution": 0.208,
+              "value": 0.167
+            },
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.191,
+              "value": 1.999
+            },
+            {
+              "feature": "lr6_cat_auth_security",
+              "contribution": 0.172,
+              "value": 1.713
+            },
+            {
+              "feature": "lr_cat_job_scheduler",
+              "contribution": 0.116,
+              "value": -0.328
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.11,
+              "value": 6.652
+            },
+            {
+              "feature": "sh_cat_resource_exhaustion",
+              "contribution": 0.086,
+              "value": 0.006
+            },
+            {
+              "feature": "lr6_sev3",
+              "contribution": 0.081,
+              "value": -4.32
+            },
+            {
+              "feature": "lr6_cat_config_state",
+              "contribution": 0.067,
+              "value": 1.06
+            },
+            {
+              "feature": "lr_cat_auth_security",
+              "contribution": 0.06,
+              "value": 0.615
+            },
+            {
+              "feature": "lr6_cat_resource_exhaustion",
+              "contribution": 0.056,
+              "value": 1.301
+            }
+          ],
+          "evidence": [
+            {
+              "template": "shutdown: shutting down for system halt",
+              "category": "service_lifecycle",
+              "last_hour": 5,
+              "usual_per_hour": 0.2,
+              "ratio": 4.8,
+              "severity": 3,
+              "example_line_no": 32520
+            },
+            {
+              "template": "mount.panfs: bindcache: failed init IPS: <*> (Out of memory)",
+              "category": "resource_exhaustion",
+              "last_hour": 18,
+              "usual_per_hour": 1.5,
+              "ratio": 7.5,
+              "severity": 2,
+              "example_line_no": 1098
+            },
+            {
+              "template": "mount: bindcache: failed init IPS: <*> (Out of memory)",
+              "category": "resource_exhaustion",
+              "last_hour": 18,
+              "usual_per_hour": 1.5,
+              "ratio": 7.5,
+              "severity": 2,
+              "example_line_no": 1101
+            },
+            {
+              "template": "mount.panfs: pan_ips: error -- real init, <*> (Out of memory), err_loc=<*>",
+              "category": "resource_exhaustion",
+              "last_hour": 12,
+              "usual_per_hour": 1.0,
+              "ratio": 6.6,
+              "severity": 2,
+              "example_line_no": 1100
+            },
+            {
+              "template": "mount.panfs: pan_ips: error -- cfg target addresses, <*> (Out of memory), err_loc=<*>",
+              "category": "resource_exhaustion",
+              "last_hour": 12,
+              "usual_per_hour": 1.0,
+              "ratio": 6.6,
+              "severity": 2,
+              "example_line_no": 1099
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "service_lifecycle",
+              "action": "Services are restarting: check why (crash loop, watchdog, deploy) and whether restarts line up with the errors.",
+              "checks": [
+                "restart count",
+                "restart reason"
+              ]
+            },
+            {
+              "category": "resource_exhaustion",
+              "action": "Free the exhausted resource (disk space, memory, file handles) on the named hosts and find the consumer; raise the alert threshold earlier next time.",
+              "checks": [
+                "df -h / free -m on the hosts",
+                "top consumers"
+              ]
+            },
+            {
+              "category": "retry_recovery",
+              "action": "Retries are rising: find the operation being retried and its dependency before retries turn into failures.",
+              "checks": [
+                "retry rate trend",
+                "target of the retries"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "warned",
+        "incident": {
+          "onset": 1143826742,
+          "end": 1143827556,
+          "lines": 329,
+          "label": "CPU",
+          "first_line_no": 102236593
+        },
+        "first_alarm_lead_min": 84.0,
+        "card_1h_before": {
+          "system": "thunderbird",
+          "at": 1143822900,
+          "horizon_min": 120,
+          "model": "thunderbird_M5s_lgbm_US_H120",
+          "probability": 0.375,
+          "raw_score": 0.5332,
+          "tier": "High",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.843,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.179,
+              "meaning": "711 distinct message types in the last hour"
+            },
+            {
+              "feature": "lr_cat_retry_recovery",
+              "contribution": 0.125,
+              "meaning": "retry recovery messages: last hour at 0.1x their usual rate"
+            },
+            {
+              "feature": "nlr_resource_exhaustion",
+              "contribution": 0.107,
+              "meaning": "nodes reporting resource exhaustion messages: 0.1x the usual number"
+            },
+            {
+              "feature": "lr_cat_job_scheduler",
+              "contribution": 0.104,
+              "meaning": "job scheduler messages: last hour at 0.6x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "sem_pc4",
+              "contribution": 0.292,
+              "value": 0.046
+            },
+            {
+              "feature": "nlr_data_corruption",
+              "contribution": 0.246,
+              "value": 0.022
+            },
+            {
+              "feature": "err_pc11",
+              "contribution": 0.204,
+              "value": 0.048
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.179,
+              "value": 6.568
+            },
+            {
+              "feature": "sem_pc6",
+              "contribution": 0.149,
+              "value": 0.254
+            },
+            {
+              "feature": "lr_cat_retry_recovery",
+              "contribution": 0.125,
+              "value": -2.883
+            },
+            {
+              "feature": "nlr_resource_exhaustion",
+              "contribution": 0.107,
+              "value": -2.26
+            },
+            {
+              "feature": "lr_cat_job_scheduler",
+              "contribution": 0.104,
+              "value": -0.529
+            },
+            {
+              "feature": "sh_cat_service_lifecycle",
+              "contribution": 0.095,
+              "value": 0.325
+            },
+            {
+              "feature": "err_pc5",
+              "contribution": 0.091,
+              "value": -0.202
+            }
+          ],
+          "evidence": [
+            {
+              "template": "kernel: pan_sam: <*> error report: failure <*>(OBSD) osd_op=OP_GETATTR offset=<*> length=<*> error=<*> (OBSD: Capability version does not match)",
+              "category": "config_state",
+              "last_hour": 69,
+              "usual_per_hour": 0.0,
+              "ratio": 70.0,
+              "severity": 2,
+              "example_line_no": 68119668
+            },
+            {
+              "template": "kernel: pan_sam: <*> unable to report I/O error(s) to SM <*>(SM): <*> (SM: obsd queue overflowed (transient))",
+              "category": "storage_io",
+              "last_hour": 69,
+              "usual_per_hour": 0.0,
+              "ratio": 70.0,
+              "severity": 2,
+              "example_line_no": 68119669
+            },
+            {
+              "template": "kernel: pan_sam: <*> error report: cap_handle=<*> op=OP_GETATTR op_offset=<*> op_length=<*> action_mask=<*> cap_offset=<*> cap_length=<*>",
+              "category": "timeout",
+              "last_hour": 69,
+              "usual_per_hour": 0.1,
+              "ratio": 62.2,
+              "severity": 2,
+              "example_line_no": 10493284
+            },
+            {
+              "template": "sshd: WARNING: DNS lookup failed for \"#<*>#\".",
+              "category": "auth_security",
+              "last_hour": 4,
+              "usual_per_hour": 0.1,
+              "ratio": 4.4,
+              "severity": 2,
+              "example_line_no": 218683
+            },
+            {
+              "template": "dhcpd:",
+              "category": "dependency_service",
+              "last_hour": 109,
+              "usual_per_hour": 5.1,
+              "ratio": 18.1,
+              "severity": 0,
+              "example_line_no": 13911
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "config_state",
+              "action": "Configuration or state changes were logged: compare with the last known good configuration.",
+              "checks": [
+                "recent config changes"
+              ]
+            },
+            {
+              "category": "storage_io",
+              "action": "Check the filesystem and storage targets the errors name (mount state, server health, disk errors). Fail jobs over or remount read-only before data loss.",
+              "checks": [
+                "mount table",
+                "storage server logs",
+                "disk SMART / SCSI errors"
+              ]
+            },
+            {
+              "category": "timeout",
+              "action": "Find what the timed-out requests wait on (storage, scheduler, network). Check the slowest dependency first and its queue depth.",
+              "checks": [
+                "which service times out",
+                "queue depth / latency trend"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "missed",
+        "incident": {
+          "onset": 1142296807,
+          "end": 1142297093,
+          "lines": 133,
+          "label": "VAPI",
+          "first_line_no": 87393935
+        },
+        "card_1h_before": {
+          "system": "thunderbird",
+          "at": 1142293200,
+          "horizon_min": 120,
+          "model": "thunderbird_M5s_lgbm_US_H120",
+          "probability": 0.368,
+          "raw_score": 0.5199,
+          "tier": "High",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.653,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.333,
+              "meaning": "retry recovery messages: last 6 h at 4.4x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_config_state",
+              "contribution": 0.233,
+              "meaning": "config state messages: last 6 h at 7.2x their usual rate"
+            },
+            {
+              "feature": "sh_cat_resource_exhaustion",
+              "contribution": 0.135,
+              "meaning": "resource exhaustion messages: 1% of the last hour's lines"
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.123,
+              "meaning": "616 distinct message types in the last hour"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "lr6_cat_retry_recovery",
+              "contribution": 0.333,
+              "value": 1.474
+            },
+            {
+              "feature": "sem_pc11",
+              "contribution": 0.261,
+              "value": -0.115
+            },
+            {
+              "feature": "lr6_cat_config_state",
+              "contribution": 0.233,
+              "value": 1.98
+            },
+            {
+              "feature": "err_pc1",
+              "contribution": 0.143,
+              "value": 0.523
+            },
+            {
+              "feature": "sh_cat_resource_exhaustion",
+              "contribution": 0.135,
+              "value": 0.009
+            },
+            {
+              "feature": "tpl_distinct",
+              "contribution": 0.123,
+              "value": 6.425
+            },
+            {
+              "feature": "lr6_cat_network_comm",
+              "contribution": 0.092,
+              "value": 2.593
+            },
+            {
+              "feature": "sem_pc4",
+              "contribution": 0.083,
+              "value": -0.421
+            },
+            {
+              "feature": "lr_cat_config_state",
+              "contribution": 0.078,
+              "value": 0.437
+            },
+            {
+              "feature": "novel_h1",
+              "contribution": 0.071,
+              "value": 1.386
+            }
+          ],
+          "evidence": [
+            {
+              "template": "kernel: obsd_client: obsd_client: command timed out WRITE options=<*> starting_byte=<*> length=<*> get_attributes=<*> set_attributes=<*> data_buffer=<*> realmname panfs<*> dev_id=<*> flags=<*> res_buffer=(<*>) callback(_{<*>}_, <*>) allocat",
+              "category": "timeout",
+              "last_hour": 586,
+              "usual_per_hour": 27.4,
+              "ratio": 20.7,
+              "severity": 2,
+              "example_line_no": 11919948
+            },
+            {
+              "template": "kernel: <*> eth<*>: e<*>_watchdog: NIC Link is Up <*> Mbps Full Duplex",
+              "category": "resource_exhaustion",
+              "last_hour": 247,
+              "usual_per_hour": 5.0,
+              "ratio": 41.3,
+              "severity": 1,
+              "example_line_no": 996
+            },
+            {
+              "template": "kernel: sam raid obsd error on write: local_status <*> (RPC: No response within the timeout period), obsd_error <*> (Success) virtual object <*> index <*> stor_op <*> component device <*>(OBSD)",
+              "category": "timeout",
+              "last_hour": 8,
+              "usual_per_hour": 0.1,
+              "ratio": 8.3,
+              "severity": 2,
+              "example_line_no": 11919686
+            },
+            {
+              "template": "sshd: Failed password for <*> from <*> port <*> ssh<*>",
+              "category": "auth_security",
+              "last_hour": 8,
+              "usual_per_hour": 0.2,
+              "ratio": 7.7,
+              "severity": 2,
+              "example_line_no": 4243078
+            },
+            {
+              "template": "kernel: pan_ips: error -- IPS command timeout command timed out expire_time=<*> now=<*> lifetime=<*> grace_timeouts=<*> cd=<*> session=<*> (connection info not avail <*> (pan_sock: socket not connected)) id=(<*>)",
+              "category": "timeout",
+              "last_hour": 4892,
+              "usual_per_hour": 762.7,
+              "ratio": 6.4,
+              "severity": 2,
+              "example_line_no": 11924755
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "timeout",
+              "action": "Find what the timed-out requests wait on (storage, scheduler, network). Check the slowest dependency first and its queue depth.",
+              "checks": [
+                "which service times out",
+                "queue depth / latency trend"
+              ]
+            },
+            {
+              "category": "resource_exhaustion",
+              "action": "Free the exhausted resource (disk space, memory, file handles) on the named hosts and find the consumer; raise the alert threshold earlier next time.",
+              "checks": [
+                "df -h / free -m on the hosts",
+                "top consumers"
+              ]
+            },
+            {
+              "category": "auth_security",
+              "action": "Review authentication failures: misconfigured service accounts or brute force. Lock or fix the account; check whether jobs fail to start because of it.",
+              "checks": [
+                "failing accounts",
+                "source hosts"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      },
+      {
+        "kind": "false_alarm",
+        "at": 1143627000,
+        "card": {
+          "system": "thunderbird",
+          "at": 1143627000,
+          "horizon_min": 120,
+          "model": "thunderbird_M5s_lgbm_US_H120",
+          "probability": 0.131,
+          "raw_score": 0.0876,
+          "tier": "Low",
+          "drivers": [
+            {
+              "feature": "semantic_stream",
+              "contribution": 0.303,
+              "meaning": "the kind of messages in the last hour (their meaning, from the MiniLM embeddings) resembles the hours before past incidents"
+            },
+            {
+              "feature": "sh_sev2",
+              "contribution": 0.122,
+              "meaning": "error-like lines: 1% of the last hour's lines"
+            },
+            {
+              "feature": "lr6_cat_resource_exhaustion",
+              "contribution": 0.042,
+              "meaning": "resource exhaustion messages: last 6 h at 0.0x their usual rate"
+            },
+            {
+              "feature": "lr6_cat_service_lifecycle",
+              "contribution": 0.033,
+              "meaning": "service lifecycle messages: last 6 h at 0.0x their usual rate"
+            },
+            {
+              "feature": "lr_cat_job_scheduler",
+              "contribution": 0.02,
+              "meaning": "job scheduler messages: last hour at 0.5x their usual rate"
+            }
+          ],
+          "drivers_raw": [
+            {
+              "feature": "sem_pc4",
+              "contribution": 0.194,
+              "value": 0.114
+            },
+            {
+              "feature": "sh_sev2",
+              "contribution": 0.122,
+              "value": 0.005
+            },
+            {
+              "feature": "err_pc0",
+              "contribution": 0.105,
+              "value": 0.609
+            },
+            {
+              "feature": "err_pc2",
+              "contribution": 0.067,
+              "value": 0.122
+            },
+            {
+              "feature": "lr6_cat_info_other",
+              "contribution": 0.057,
+              "value": 0.012
+            },
+            {
+              "feature": "sem_pc0",
+              "contribution": 0.05,
+              "value": -0.29
+            },
+            {
+              "feature": "lr6_cat_resource_exhaustion",
+              "contribution": 0.042,
+              "value": -4.223
+            },
+            {
+              "feature": "lr6_cat_service_lifecycle",
+              "contribution": 0.033,
+              "value": -7.068
+            },
+            {
+              "feature": "top_node_share",
+              "contribution": 0.02,
+              "value": 0.055
+            },
+            {
+              "feature": "lr_cat_job_scheduler",
+              "contribution": 0.02,
+              "value": -0.633
+            }
+          ],
+          "evidence": [
+            {
+              "template": "Server Administrator: Instrumentation Service EventID: <*> Temperature sensor returned to a normal value Sensor location: BMC Ambient Temp Chassis location: Main System Chassis Previous state was: Non-Critical (Warning) Temperature sensor v",
+              "category": "hardware_fault",
+              "last_hour": 2636,
+              "usual_per_hour": 1089.9,
+              "ratio": 2.4,
+              "severity": 3,
+              "example_line_no": 14606
+            },
+            {
+              "template": "snmpd: Got trap from peer on fd <*>",
+              "category": "network_comm",
+              "last_hour": 4652,
+              "usual_per_hour": 2226.1,
+              "ratio": 2.1,
+              "severity": 0,
+              "example_line_no": 2281
+            }
+          ],
+          "evidence_note": "message types at >= 2x their usual rate in the last hour (>= 3 lines)",
+          "recommendations": [
+            {
+              "category": "hardware_fault",
+              "action": "Check the hardware the messages point to (node card, power, fan, temperature). Drain affected nodes and open a hardware ticket.",
+              "checks": [
+                "environmental sensors",
+                "service actions in progress"
+              ]
+            },
+            {
+              "category": "network_comm",
+              "action": "Inspect the interconnect around the affected nodes: link/port error counters, recent link retraining or bit sparing, and the switch or link card they share.",
+              "checks": [
+                "link error counters",
+                "nodes sharing a link card / switch"
+              ]
+            },
+            {
+              "category": "resource_exhaustion",
+              "action": "Free the exhausted resource (disk space, memory, file handles) on the named hosts and find the consumer; raise the alert threshold earlier next time.",
+              "checks": [
+                "df -h / free -m on the hosts",
+                "top consumers"
+              ]
+            }
+          ],
+          "note": "probability calibrated on validation data; tiers from false-alarm budgets (High 0.5/day, Medium 2/day)"
+        }
+      }
+    ]
+  }
+}

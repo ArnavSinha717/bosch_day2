@@ -1,0 +1,51 @@
+{
+  "system": "thunderbird",
+  "train_bins": 40058,
+  "test_bins": 13729,
+  "test_alert_bins": 2299,
+  "base_rate": 0.16745575060091777,
+  "detectors": {
+    "D0_error_ratio": {
+      "roc_auc": 0.9147646072296639,
+      "ap": 0.7008763322628926,
+      "precision_top5pct": 0.8673469387755102,
+      "recall_top5pct": 0.2588081774684646
+    },
+    "D1_novelty": {
+      "roc_auc": 0.48651770312095066,
+      "ap": 0.16572243663405323,
+      "precision_top5pct": 0.10495626822157435,
+      "recall_top5pct": 0.0313179643323184
+    },
+    "D2_iforest_stat": {
+      "roc_auc": 0.5401238394569969,
+      "ap": 0.1834117247338629,
+      "precision_top5pct": 0.20262390670553937,
+      "recall_top5pct": 0.06046107003044802
+    },
+    "D3_iforest_sem": {
+      "roc_auc": 0.19388489879391435,
+      "ap": 0.10140195225847082,
+      "precision_top5pct": 0.0728862973760933,
+      "recall_top5pct": 0.02174858634188778
+    },
+    "D5_iforest_sem_normal_only": {
+      "roc_auc": 0.489206345944469,
+      "ap": 0.15234054617145878,
+      "precision_top5pct": 0.09183673469387756,
+      "recall_top5pct": 0.0274032187907786
+    },
+    "D6_knn_stat_sem_normal_only": {
+      "roc_auc": 0.612399510304796,
+      "ap": 0.2536816246584383,
+      "precision_top5pct": 0.39212827988338195,
+      "recall_top5pct": 0.11700739451935624
+    },
+    "D4_knn_sem": {
+      "roc_auc": 0.21267249977832803,
+      "ap": 0.10216917222600777,
+      "precision_top5pct": 0.008746355685131196,
+      "recall_top5pct": 0.0026098303610265334
+    }
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# personal notes, kept local only
+docs/STUDY_NOTES.md
+docs/FINDINGS.md
+STATUS.md
