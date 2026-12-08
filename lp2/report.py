@@ -8,7 +8,7 @@ import json
 
 from . import common as C
 
-DOC = C.REPO / "day2" / "docs" / "RESULTS.md"
+DOC = C.DAY2 / "docs" / "RESULTS.md"
 
 
 def _load(name):

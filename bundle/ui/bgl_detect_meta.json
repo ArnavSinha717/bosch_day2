@@ -1,0 +1,50 @@
+{
+ "system": "bgl",
+ "bins": 14494,
+ "train": [
+  1117926300,
+  1128987000
+ ],
+ "test": [
+  1132772400,
+  1136390700
+ ],
+ "detectors": {
+  "D0_error_ratio": {
+   "threshold": 3.1918158769607525,
+   "flag_rate_all": 0.0509,
+   "test_matches_published": true
+  },
+  "D1_novelty": {
+   "threshold": 0.0,
+   "flag_rate_all": 1.0,
+   "test_matches_published": true
+  },
+  "D2_iforest_stat": {
+   "threshold": 0.46175318090165546,
+   "flag_rate_all": 0.0424,
+   "test_matches_published": true
+  },
+  "D3_iforest_sem": {
+   "threshold": 0.47065597244318746,
+   "flag_rate_all": 0.0501,
+   "test_matches_published": true
+  },
+  "D4_knn_sem": {
+   "threshold": 0.21385673844969763,
+   "flag_rate_all": 0.1246,
+   "test_matches_published": true
+  },
+  "D5_iforest_sem_normal_only": {
+   "threshold": 0.4962879497952344,
+   "flag_rate_all": 0.0511,
+   "test_matches_published": true
+  },
+  "D6_knn_stat_sem_normal_only": {
+   "threshold": 9.744397929702314,
+   "flag_rate_all": 0.0588,
+   "test_matches_published": true
+  }
+ },
+ "rule": "anomaly = score at or above the 95th percentile of the detector's scores on the training bins"
+}

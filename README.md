@@ -11,7 +11,7 @@ Fresh pipeline, separate from the Day 1 code in `src/logpulse`. Read in this ord
 - **Agents:** the **Correlation**, **Prediction** and **Recommendation** agents, standalone or chained as a LangGraph pipeline, each with its evidence and tool trace.
 - **Evaluation:** the saved evaluation results.
 
-Run `../.venv/Scripts/python.exe -m uvicorn app.server:app --port 8802` from `day2/` and open http://127.0.0.1:8802. Docker: `docker compose up --build` (`docs/DEPLOY.md`).
+Run `../.venv/Scripts/python.exe -m uvicorn app.server:app --port 8802` from `day2/` and open http://127.0.0.1:8802. A fresh clone runs it as is: the trained models are in `models/` and the dashboard data in `bundle/` (246 MB, used automatically when `../data/day2` is absent). Docker: `docker compose up --build` (`docs/DEPLOY.md`).
 
 The natural-language Advisor is the next build.
 

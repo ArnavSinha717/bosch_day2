@@ -13,7 +13,7 @@ import numpy as np
 
 from . import common as C
 
-IMG = C.REPO / "day2" / "docs" / "img"
+IMG = C.DAY2 / "docs" / "img"
 BLUE, ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
 
 

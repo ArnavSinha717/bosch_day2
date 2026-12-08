@@ -1,6 +1,6 @@
 # docker compose up --build   ->   http://localhost:8802
-# LP_DATA points at the Day 2 data: the full ../data/day2 folder, or a slim bundle made with
-# scripts/make_bundle.py (only the files the dashboard reads).
+# LP_DATA points at the Day 2 data. Default: the bundle committed in ./bundle (only the files the dashboard
+# reads). To use the full pipeline output instead: LP_DATA=../data/day2 docker compose up --build
 services:
   logpulse:
     build: .
@@ -8,5 +8,5 @@ services:
     ports:
       - "8802:8802"
     volumes:
-      - ${LP_DATA:-../data/day2}:/app/data/day2:ro
+      - ${LP_DATA:-./bundle}:/app/data/day2:ro
     restart: unless-stopped

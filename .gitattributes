@@ -1,2 +1,4 @@
 # trained models: store byte-for-byte, never convert line endings
 models/** -text
+# dashboard data bundle: binary, byte-for-byte
+bundle/** -text

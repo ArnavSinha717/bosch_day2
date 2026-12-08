@@ -1,0 +1,50 @@
+{
+ "system": "thunderbird",
+ "bins": 68221,
+ "train": [
+  1131609900,
+  1144234200
+ ],
+ "test": [
+  1148521500,
+  1152658200
+ ],
+ "detectors": {
+  "D0_error_ratio": {
+   "threshold": 1.7768582940101625,
+   "flag_rate_all": 0.0547,
+   "test_matches_published": true
+  },
+  "D1_novelty": {
+   "threshold": 1.0986123085021973,
+   "flag_rate_all": 0.0513,
+   "test_matches_published": true
+  },
+  "D2_iforest_stat": {
+   "threshold": 0.49077570529888837,
+   "flag_rate_all": 0.0527,
+   "test_matches_published": true
+  },
+  "D3_iforest_sem": {
+   "threshold": 0.4807213319616255,
+   "flag_rate_all": 0.0564,
+   "test_matches_published": true
+  },
+  "D4_knn_sem": {
+   "threshold": 0.3599571904540062,
+   "flag_rate_all": 0.2789,
+   "test_matches_published": true
+  },
+  "D5_iforest_sem_normal_only": {
+   "threshold": 0.48066487460678003,
+   "flag_rate_all": 0.0555,
+   "test_matches_published": true
+  },
+  "D6_knn_stat_sem_normal_only": {
+   "threshold": 8.30114642620087,
+   "flag_rate_all": 0.2188,
+   "test_matches_published": true
+  }
+ },
+ "rule": "anomaly = score at or above the 95th percentile of the detector's scores on the training bins"
+}

@@ -1,0 +1,2563 @@
+{
+  "system": "bgl",
+  "model": "M5s_lgbm_US",
+  "horizon_min": 360,
+  "folds": [
+    {
+      "fold": 0,
+      "train": [
+        1117946700,
+        1125228900
+      ],
+      "val": [
+        1125315300,
+        1127071200
+      ],
+      "test": [
+        1127157600,
+        1128999900
+      ],
+      "train_samples": 16249,
+      "val_samples": 3869,
+      "test_samples": 3923,
+      "thr_raw": {
+        "0.5": 0.2899314989404377,
+        "1.0": 0.1668699982885175,
+        "2.0": 0.10485831581385226
+      },
+      "thr_prob": {
+        "0.5": 0.395497677415369,
+        "1.0": 0.3689645544749849,
+        "2.0": 0.34948359580583127
+      },
+      "best_iterations": [
+        99,
+        158
+      ]
+    },
+    {
+      "fold": 1,
+      "train": [
+        1117946700,
+        1127071200
+      ],
+      "val": [
+        1127157600,
+        1128913500
+      ],
+      "test": [
+        1128999900,
+        1130842200
+      ],
+      "train_samples": 20247,
+      "val_samples": 3769,
+      "test_samples": 4729,
+      "thr_raw": {
+        "0.5": 0.454869538640942,
+        "1.0": 0.3097174582345961,
+        "2.0": 0.17799124797054808
+      },
+      "thr_prob": {
+        "0.5": 0.3629942181065881,
+        "1.0": 0.25677404415156646,
+        "2.0": 0.16104880089703935
+      },
+      "best_iterations": [
+        172,
+        33
+      ]
+    },
+    {
+      "fold": 2,
+      "train": [
+        1117946700,
+        1128913500
+      ],
+      "val": [
+        1128999900,
+        1130755800
+      ],
+      "test": [
+        1130842200,
+        1132684500
+      ],
+      "train_samples": 24150,
+      "val_samples": 4447,
+      "test_samples": 4845,
+      "thr_raw": {
+        "0.5": 0.26990021817901483,
+        "1.0": 0.2632855449012116,
+        "2.0": 0.23352546880819114
+      },
+      "thr_prob": {
+        "0.5": 0.04382973373232951,
+        "1.0": 0.04536292361962976,
+        "2.0": 0.053306161594706955
+      },
+      "best_iterations": [
+        9,
+        1
+      ]
+    },
+    {
+      "fold": 3,
+      "train": [
+        1117946700,
+        1130755800
+      ],
+      "val": [
+        1130842200,
+        1132598100
+      ],
+      "test": [
+        1132684500,
+        1134526800
+      ],
+      "train_samples": 28751,
+      "val_samples": 4655,
+      "test_samples": 3530,
+      "thr_raw": {
+        "0.5": 0.2575789767223753,
+        "1.0": 0.23028808034303078,
+        "2.0": 0.2048459848831258
+      },
+      "thr_prob": {
+        "0.5": 0.35557569104769376,
+        "1.0": 0.24964279469574543,
+        "2.0": 0.166376135329972
+      },
+      "best_iterations": [
+        2,
+        7
+      ]
+    },
+    {
+      "fold": 4,
+      "train": [
+        1117946700,
+        1132598100
+      ],
+      "val": [
+        1132684500,
+        1134440400
+      ],
+      "test": [
+        1134526800,
+        1136369100
+      ],
+      "train_samples": 33688,
+      "val_samples": 3329,
+      "test_samples": 3253,
+      "thr_raw": {
+        "0.5": 0.28120176498680527,
+        "1.0": 0.2515961090484641,
+        "2.0": 0.17987186347627035
+      },
+      "thr_prob": {
+        "0.5": 0.5256798556950228,
+        "1.0": 0.49818843838085036,
+        "2.0": 0.42133759673351273
+      },
+      "best_iterations": [
+        3,
+        118
+      ]
+    }
+  ],
+  "alarm_budget_per_day": 1.0,
+  "tier_budgets_per_day": {
+    "High": 0.5,
+    "Medium": 2.0
+  },
+  "check": {
+    "this_replay": {
+      "ap": 0.21672881242621905,
+      "recall": 0.29914529914529914,
+      "false_alarms_per_day": 1.0692721055202734,
+      "median_lead_min": 282.26666666666665,
+      "onsets": 117,
+      "detected": 35
+    },
+    "published_rolling": {
+      "ap": 0.22713965017237844,
+      "recall": 0.29914529914529914,
+      "false_alarms_per_day": 1.0692721055202734,
+      "median_lead_min": 282.26666666666665
+    },
+    "note": "published AP uses isotonic calibration per fold; this replay uses Platt (same ranking within a fold, so alarms and recall match when retraining reproduces the scores)"
+  },
+  "onsets": [
+    {
+      "onset": 1127159870,
+      "end": 1127160211,
+      "lines": 17,
+      "label": "KERNNOETH",
+      "first_line_no": 3391659
+    },
+    {
+      "onset": 1127214981,
+      "end": 1127215036,
+      "lines": 16,
+      "label": "APPSEV",
+      "first_line_no": 3393868
+    },
+    {
+      "onset": 1127264480,
+      "end": 1127265928,
+      "lines": 514,
+      "label": "KERNTERM",
+      "first_line_no": 3475490
+    },
+    {
+      "onset": 1127780515,
+      "end": 1127780598,
+      "lines": 410,
+      "label": "KERNMC",
+      "first_line_no": 3508271
+    },
+    {
+      "onset": 1127986916,
+      "end": 1127989980,
+      "lines": 2044,
+      "label": "APPSEV",
+      "first_line_no": 3518539
+    },
+    {
+      "onset": 1128022792,
+      "end": 1128022921,
+      "lines": 894,
+      "label": "KERNMC",
+      "first_line_no": 3521744
+    },
+    {
+      "onset": 1128074827,
+      "end": 1128074859,
+      "lines": 132,
+      "label": "KERNMC",
+      "first_line_no": 3527515
+    },
+    {
+      "onset": 1128105625,
+      "end": 1128105758,
+      "lines": 890,
+      "label": "KERNMC",
+      "first_line_no": 3529464
+    },
+    {
+      "onset": 1128267247,
+      "end": 1128267337,
+      "lines": 498,
+      "label": "KERNMC",
+      "first_line_no": 3534397
+    },
+    {
+      "onset": 1128269405,
+      "end": 1128269449,
+      "lines": 195,
+      "label": "KERNMC",
+      "first_line_no": 3534939
+    },
+    {
+      "onset": 1128348536,
+      "end": 1128348560,
+      "lines": 73,
+      "label": "KERNMC",
+      "first_line_no": 3535935
+    },
+    {
+      "onset": 1128358710,
+      "end": 1128358789,
+      "lines": 483,
+      "label": "KERNMC",
+      "first_line_no": 3536646
+    },
+    {
+      "onset": 1128441134,
+      "end": 1128441189,
+      "lines": 37,
+      "label": "KERNMC",
+      "first_line_no": 3543036
+    },
+    {
+      "onset": 1128597847,
+      "end": 1128597924,
+      "lines": 301,
+      "label": "KERNMC",
+      "first_line_no": 3553909
+    },
+    {
+      "onset": 1128621350,
+      "end": 1128621367,
+      "lines": 128,
+      "label": "KERNMNTF",
+      "first_line_no": 3556272
+    },
+    {
+      "onset": 1128641281,
+      "end": 1128641411,
+      "lines": 1024,
+      "label": "APPSEV",
+      "first_line_no": 3556636
+    },
+    {
+      "onset": 1128930814,
+      "end": 1128930814,
+      "lines": 16,
+      "label": "KERNPOW",
+      "first_line_no": 3566124
+    },
+    {
+      "onset": 1128942724,
+      "end": 1128944032,
+      "lines": 49,
+      "label": "KERNPOW",
+      "first_line_no": 3566497
+    },
+    {
+      "onset": 1128970689,
+      "end": 1128970811,
+      "lines": 1014,
+      "label": "KERNMC",
+      "first_line_no": 3569473
+    },
+    {
+      "onset": 1129289540,
+      "end": 1129289945,
+      "lines": 866,
+      "label": "KERNMNTF",
+      "first_line_no": 3587811
+    },
+    {
+      "onset": 1129500234,
+      "end": 1129501562,
+      "lines": 850,
+      "label": "KERNMC",
+      "first_line_no": 3602803
+    },
+    {
+      "onset": 1129546582,
+      "end": 1129546589,
+      "lines": 53,
+      "label": "APPSEV",
+      "first_line_no": 3605131
+    },
+    {
+      "onset": 1130443754,
+      "end": 1130443874,
+      "lines": 673,
+      "label": "KERNMNTF",
+      "first_line_no": 3658170
+    },
+    {
+      "onset": 1130529570,
+      "end": 1130529627,
+      "lines": 2048,
+      "label": "KERNTERM",
+      "first_line_no": 3661660
+    },
+    {
+      "onset": 1131483538,
+      "end": 1131483566,
+      "lines": 1024,
+      "label": "KERNTERM",
+      "first_line_no": 4101443
+    },
+    {
+      "onset": 1131486120,
+      "end": 1131486155,
+      "lines": 1024,
+      "label": "KERNTERM",
+      "first_line_no": 4106125
+    },
+    {
+      "onset": 1131499502,
+      "end": 1131499531,
+      "lines": 1024,
+      "label": "KERNTERM",
+      "first_line_no": 4117507
+    },
+    {
+      "onset": 1131678522,
+      "end": 1131680354,
+      "lines": 1026,
+      "label": "KERNMC",
+      "first_line_no": 4172983
+    },
+    {
+      "onset": 1132021522,
+      "end": 1132021550,
+      "lines": 1024,
+      "label": "KERNTERM",
+      "first_line_no": 4197865
+    },
+    {
+      "onset": 1132057073,
+      "end": 1132057073,
+      "lines": 12,
+      "label": "KERNSOCK",
+      "first_line_no": 4199238
+    },
+    {
+      "onset": 1132111089,
+      "end": 1132111278,
+      "lines": 4096,
+      "label": "KERNTERM",
+      "first_line_no": 4208382
+    },
+    {
+      "onset": 1132173418,
+      "end": 1132173448,
+      "lines": 1024,
+      "label": "KERNTERM",
+      "first_line_no": 4213046
+    },
+    {
+      "onset": 1132191241,
+      "end": 1132191242,
+      "lines": 32,
+      "label": "APPCHILD",
+      "first_line_no": 4214514
+    },
+    {
+      "onset": 1132229209,
+      "end": 1132230773,
+      "lines": 21,
+      "label": "KERNSOCK",
+      "first_line_no": 4214914
+    },
+    {
+      "onset": 1132233553,
+      "end": 1132237029,
+      "lines": 1074,
+      "label": "KERNMC",
+      "first_line_no": 4215601
+    },
+    {
+      "onset": 1132238841,
+      "end": 1132238843,
+      "lines": 15,
+      "label": "KERNSERV",
+      "first_line_no": 4219523
+    },
+    {
+      "onset": 1132250131,
+      "end": 1132250193,
+      "lines": 69,
+      "label": "KERNMNTF",
+      "first_line_no": 4219751
+    },
+    {
+      "onset": 1132315933,
+      "end": 1132315933,
+      "lines": 16,
+      "label": "KERNSOCK",
+      "first_line_no": 4220408
+    },
+    {
+      "onset": 1132320897,
+      "end": 1132321022,
+      "lines": 519,
+      "label": "APPRES",
+      "first_line_no": 4221898
+    },
+    {
+      "onset": 1132575023,
+      "end": 1132575799,
+      "lines": 159,
+      "label": "KERNSOCK",
+      "first_line_no": 4235522
+    },
+    {
+      "onset": 1132583704,
+      "end": 1132584646,
+      "lines": 1196,
+      "label": "APPSEV",
+      "first_line_no": 4237998
+    },
+    {
+      "onset": 1132600018,
+      "end": 1132600401,
+      "lines": 869,
+      "label": "APPTO",
+      "first_line_no": 4254997
+    },
+    {
+      "onset": 1132604435,
+      "end": 1132604456,
+      "lines": 89,
+      "label": "APPTO",
+      "first_line_no": 4256124
+    },
+    {
+      "onset": 1132609175,
+      "end": 1132609411,
+      "lines": 935,
+      "label": "APPRES",
+      "first_line_no": 4256213
+    },
+    {
+      "onset": 1132613184,
+      "end": 1132614066,
+      "lines": 1856,
+      "label": "APPTO",
+      "first_line_no": 4258146
+    },
+    {
+      "onset": 1132617896,
+      "end": 1132617926,
+      "lines": 192,
+      "label": "APPRES",
+      "first_line_no": 4260009
+    },
+    {
+      "onset": 1132694793,
+      "end": 1132694795,
+      "lines": 16,
+      "label": "APPSEV",
+      "first_line_no": 4266728
+    },
+    {
+      "onset": 1132716690,
+      "end": 1132717788,
+      "lines": 13,
+      "label": "APPSEV",
+      "first_line_no": 4270003
+    },
+    {
+      "onset": 1132789958,
+      "end": 1132791511,
+      "lines": 39,
+      "label": "APPSEV",
+      "first_line_no": 4272960
+    },
+    {
+      "onset": 1132841269,
+      "end": 1132841472,
+      "lines": 514,
+      "label": "KERNMC",
+      "first_line_no": 4273338
+    },
+    {
+      "onset": 1132853786,
+      "end": 1132853926,
+      "lines": 514,
+      "label": "KERNMC",
+      "first_line_no": 4275292
+    },
+    {
+      "onset": 1132898752,
+      "end": 1132898925,
+      "lines": 1023,
+      "label": "APPSEV",
+      "first_line_no": 4279578
+    },
+    {
+      "onset": 1132912056,
+      "end": 1132912234,
+      "lines": 1022,
+      "label": "APPSEV",
+      "first_line_no": 4282420
+    },
+    {
+      "onset": 1132940616,
+      "end": 1132940796,
+      "lines": 1023,
+      "label": "APPSEV",
+      "first_line_no": 4284501
+    },
+    {
+      "onset": 1133009333,
+      "end": 1133009575,
+      "lines": 914,
+      "label": "APPSEV",
+      "first_line_no": 4290165
+    },
+    {
+      "onset": 1133044839,
+      "end": 1133045086,
+      "lines": 506,
+      "label": "KERNMC",
+      "first_line_no": 4292535
+    },
+    {
+      "onset": 1133051990,
+      "end": 1133052213,
+      "lines": 514,
+      "label": "KERNMC",
+      "first_line_no": 4294060
+    },
+    {
+      "onset": 1133059825,
+      "end": 1133060025,
+      "lines": 514,
+      "label": "KERNMC",
+      "first_line_no": 4295413
+    },
+    {
+      "onset": 1133062682,
+      "end": 1133062889,
+      "lines": 514,
+      "label": "KERNMC",
+      "first_line_no": 4296603
+    },
+    {
+      "onset": 1133066060,
+      "end": 1133066265,
+      "lines": 514,
+      "label": "KERNMC",
+      "first_line_no": 4297855
+    },
+    {
+      "onset": 1133135170,
+      "end": 1133135365,
+      "lines": 512,
+      "label": "KERNMC",
+      "first_line_no": 4299368
+    },
+    {
+      "onset": 1133150615,
+      "end": 1133150788,
+      "lines": 514,
+      "label": "KERNMC",
+      "first_line_no": 4300623
+    },
+    {
+      "onset": 1133200780,
+      "end": 1133200923,
+      "lines": 28,
+      "label": "KERNDTLB",
+      "first_line_no": 4302002
+    },
+    {
+      "onset": 1133204061,
+      "end": 1133204114,
+      "lines": 505,
+      "label": "APPSEV",
+      "first_line_no": 4303144
+    },
+    {
+      "onset": 1133300161,
+      "end": 1133300214,
+      "lines": 385,
+      "label": "APPSEV",
+      "first_line_no": 4305584
+    },
+    {
+      "onset": 1133314430,
+      "end": 1133314679,
+      "lines": 944,
+      "label": "KERNMC",
+      "first_line_no": 4310682
+    },
+    {
+      "onset": 1133363216,
+      "end": 1133363231,
+      "lines": 66,
+      "label": "APPSEV",
+      "first_line_no": 4316298
+    },
+    {
+      "onset": 1133457431,
+      "end": 1133458369,
+      "lines": 25,
+      "label": "APPSEV",
+      "first_line_no": 4588193
+    },
+    {
+      "onset": 1133494218,
+      "end": 1133494344,
+      "lines": 678,
+      "label": "APPSEV",
+      "first_line_no": 4593738
+    },
+    {
+      "onset": 1133516998,
+      "end": 1133517123,
+      "lines": 504,
+      "label": "KERNMC",
+      "first_line_no": 4594691
+    },
+    {
+      "onset": 1133555554,
+      "end": 1133557211,
+      "lines": 1023,
+      "label": "APPSEV",
+      "first_line_no": 4595672
+    },
+    {
+      "onset": 1133574290,
+      "end": 1133574330,
+      "lines": 257,
+      "label": "APPSEV",
+      "first_line_no": 4597649
+    },
+    {
+      "onset": 1133614508,
+      "end": 1133615346,
+      "lines": 10,
+      "label": "KERNSOCK",
+      "first_line_no": 4599063
+    },
+    {
+      "onset": 1133622072,
+      "end": 1133622149,
+      "lines": 713,
+      "label": "APPSEV",
+      "first_line_no": 4599160
+    },
+    {
+      "onset": 1133650315,
+      "end": 1133650336,
+      "lines": 236,
+      "label": "APPSEV",
+      "first_line_no": 4606936
+    },
+    {
+      "onset": 1133715827,
+      "end": 1133715953,
+      "lines": 163,
+      "label": "MASABNORM",
+      "first_line_no": 4614559
+    },
+    {
+      "onset": 1133721078,
+      "end": 1133727153,
+      "lines": 1036,
+      "label": "KERNMC",
+      "first_line_no": 4615409
+    },
+    {
+      "onset": 1133817781,
+      "end": 1133817800,
+      "lines": 10,
+      "label": "KERNMC",
+      "first_line_no": 4619010
+    },
+    {
+      "onset": 1133835023,
+      "end": 1133835075,
+      "lines": 133,
+      "label": "KERNMC",
+      "first_line_no": 4622896
+    },
+    {
+      "onset": 1133929445,
+      "end": 1133929484,
+      "lines": 257,
+      "label": "APPSEV",
+      "first_line_no": 4646969
+    },
+    {
+      "onset": 1134022709,
+      "end": 1134022710,
+      "lines": 17,
+      "label": "APPSEV",
+      "first_line_no": 4650708
+    },
+    {
+      "onset": 1134026119,
+      "end": 1134026122,
+      "lines": 16,
+      "label": "APPSEV",
+      "first_line_no": 4650803
+    },
+    {
+      "onset": 1134060589,
+      "end": 1134060661,
+      "lines": 116,
+      "label": "KERNMNTF",
+      "first_line_no": 4651000
+    },
+    {
+      "onset": 1134093484,
+      "end": 1134094250,
+      "lines": 18,
+      "label": "KERNRTSP",
+      "first_line_no": 4651465
+    },
+    {
+      "onset": 1134150604,
+      "end": 1134150702,
+      "lines": 236,
+      "label": "KERNMC",
+      "first_line_no": 4655129
+    },
+    {
+      "onset": 1134196351,
+      "end": 1134196397,
+      "lines": 248,
+      "label": "APPSEV",
+      "first_line_no": 4669616
+    },
+    {
+      "onset": 1134357547,
+      "end": 1134357730,
+      "lines": 1024,
+      "label": "APPOUT",
+      "first_line_no": 4673522
+    },
+    {
+      "onset": 1134403732,
+      "end": 1134403947,
+      "lines": 1022,
+      "label": "APPSEV",
+      "first_line_no": 4675331
+    },
+    {
+      "onset": 1134451096,
+      "end": 1134451298,
+      "lines": 956,
+      "label": "APPSEV",
+      "first_line_no": 4676734
+    },
+    {
+      "onset": 1134496338,
+      "end": 1134496528,
+      "lines": 1024,
+      "label": "APPSEV",
+      "first_line_no": 4678895
+    },
+    {
+      "onset": 1134573342,
+      "end": 1134573545,
+      "lines": 1024,
+      "label": "APPSEV",
+      "first_line_no": 4680803
+    },
+    {
+      "onset": 1134630934,
+      "end": 1134631165,
+      "lines": 999,
+      "label": "KERNMC",
+      "first_line_no": 4685529
+    },
+    {
+      "onset": 1134724822,
+      "end": 1134724999,
+      "lines": 770,
+      "label": "APPSEV",
+      "first_line_no": 4690796
+    },
+    {
+      "onset": 1134773043,
+      "end": 1134773977,
+      "lines": 872,
+      "label": "KERNMNTF",
+      "first_line_no": 4692133
+    },
+    {
+      "onset": 1134840747,
+      "end": 1134840749,
+      "lines": 16,
+      "label": "APPSEV",
+      "first_line_no": 4693384
+    },
+    {
+      "onset": 1134931310,
+      "end": 1134931328,
+      "lines": 18,
+      "label": "KERNMC",
+      "first_line_no": 4694192
+    },
+    {
+      "onset": 1134937859,
+      "end": 1134938055,
+      "lines": 1024,
+      "label": "APPSEV",
+      "first_line_no": 4694413
+    },
+    {
+      "onset": 1135006636,
+      "end": 1135008437,
+      "lines": 269,
+      "label": "APPSEV",
+      "first_line_no": 4697006
+    },
+    {
+      "onset": 1135257926,
+      "end": 1135257980,
+      "lines": 158,
+      "label": "KERNMC",
+      "first_line_no": 4701397
+    },
+    {
+      "onset": 1135434873,
+      "end": 1135434895,
+      "lines": 34,
+      "label": "KERNMC",
+      "first_line_no": 4703121
+    },
+    {
+      "onset": 1135456892,
+      "end": 1135456919,
+      "lines": 66,
+      "label": "KERNMC",
+      "first_line_no": 4703342
+    },
+    {
+      "onset": 1135517266,
+      "end": 1135517293,
+      "lines": 66,
+      "label": "KERNMC",
+      "first_line_no": 4703795
+    },
+    {
+      "onset": 1135551152,
+      "end": 1135551156,
+      "lines": 32,
+      "label": "APPSEV",
+      "first_line_no": 4704120
+    },
+    {
+      "onset": 1135571204,
+      "end": 1135571222,
+      "lines": 18,
+      "label": "KERNMC",
+      "first_line_no": 4704289
+    },
+    {
+      "onset": 1135577215,
+      "end": 1135577373,
+      "lines": 518,
+      "label": "KERNMC",
+      "first_line_no": 4704425
+    },
+    {
+      "onset": 1135579620,
+      "end": 1135579639,
+      "lines": 18,
+      "label": "KERNMC",
+      "first_line_no": 4705401
+    },
+    {
+      "onset": 1135602837,
+      "end": 1135602858,
+      "lines": 28,
+      "label": "KERNMC",
+      "first_line_no": 4705544
+    },
+    {
+      "onset": 1135619775,
+      "end": 1135619890,
+      "lines": 515,
+      "label": "KERNMC",
+      "first_line_no": 4705790
+    },
+    {
+      "onset": 1135624543,
+      "end": 1135624610,
+      "lines": 258,
+      "label": "KERNMC",
+      "first_line_no": 4706536
+    },
+    {
+      "onset": 1135630198,
+      "end": 1135630288,
+      "lines": 511,
+      "label": "APPSEV",
+      "first_line_no": 4707125
+    },
+    {
+      "onset": 1135649834,
+      "end": 1135649869,
+      "lines": 94,
+      "label": "KERNMC",
+      "first_line_no": 4716365
+    },
+    {
+      "onset": 1135780093,
+      "end": 1135780115,
+      "lines": 34,
+      "label": "KERNMC",
+      "first_line_no": 4742659
+    },
+    {
+      "onset": 1135782762,
+      "end": 1135782814,
+      "lines": 141,
+      "label": "KERNMC",
+      "first_line_no": 4742815
+    },
+    {
+      "onset": 1135839338,
+      "end": 1135839340,
+      "lines": 15,
+      "label": "APPSEV",
+      "first_line_no": 4743359
+    },
+    {
+      "onset": 1135957314,
+      "end": 1135957415,
+      "lines": 511,
+      "label": "APPSEV",
+      "first_line_no": 4743870
+    },
+    {
+      "onset": 1136287486,
+      "end": 1136287526,
+      "lines": 130,
+      "label": "KERNMC",
+      "first_line_no": 4746538
+    },
+    {
+      "onset": 1136322566,
+      "end": 1136322676,
+      "lines": 333,
+      "label": "KERNMNTF",
+      "first_line_no": 4747433
+    }
+  ],
+  "cases": {
+    "warned": [
+      {
+        "onset": 1127214981,
+        "end": 1127215036,
+        "lines": 16,
+        "label": "APPSEV",
+        "first_line_no": 3393868,
+        "first_alarm": 1127197500,
+        "lead_min": 291.4
+      },
+      {
+        "onset": 1127264480,
+        "end": 1127265928,
+        "lines": 514,
+        "label": "KERNTERM",
+        "first_line_no": 3475490,
+        "first_alarm": 1127243100,
+        "lead_min": 356.3
+      },
+      {
+        "onset": 1128022792,
+        "end": 1128022921,
+        "lines": 894,
+        "label": "KERNMC",
+        "first_line_no": 3521744,
+        "first_alarm": 1128016200,
+        "lead_min": 109.9
+      },
+      {
+        "onset": 1128074827,
+        "end": 1128074859,
+        "lines": 132,
+        "label": "KERNMC",
+        "first_line_no": 3527515,
+        "first_alarm": 1128055800,
+        "lead_min": 317.1
+      },
+      {
+        "onset": 1128105625,
+        "end": 1128105758,
+        "lines": 890,
+        "label": "KERNMC",
+        "first_line_no": 3529464,
+        "first_alarm": 1128096900,
+        "lead_min": 145.4
+      },
+      {
+        "onset": 1128348536,
+        "end": 1128348560,
+        "lines": 73,
+        "label": "KERNMC",
+        "first_line_no": 3535935,
+        "first_alarm": 1128327000,
+        "lead_min": 358.9
+      },
+      {
+        "onset": 1128358710,
+        "end": 1128358789,
+        "lines": 483,
+        "label": "KERNMC",
+        "first_line_no": 3536646,
+        "first_alarm": 1128337200,
+        "lead_min": 358.5
+      },
+      {
+        "onset": 1128621350,
+        "end": 1128621367,
+        "lines": 128,
+        "label": "KERNMNTF",
+        "first_line_no": 3556272,
+        "first_alarm": 1128600000,
+        "lead_min": 355.8
+      },
+      {
+        "onset": 1129289540,
+        "end": 1129289945,
+        "lines": 866,
+        "label": "KERNMNTF",
+        "first_line_no": 3587811,
+        "first_alarm": 1129269000,
+        "lead_min": 342.3
+      },
+      {
+        "onset": 1129500234,
+        "end": 1129501562,
+        "lines": 850,
+        "label": "KERNMC",
+        "first_line_no": 3602803,
+        "first_alarm": 1129478700,
+        "lead_min": 358.9
+      },
+      {
+        "onset": 1131499502,
+        "end": 1131499531,
+        "lines": 1024,
+        "label": "KERNTERM",
+        "first_line_no": 4117507,
+        "first_alarm": 1131489300,
+        "lead_min": 170.0
+      },
+      {
+        "onset": 1132057073,
+        "end": 1132057073,
+        "lines": 12,
+        "label": "KERNSOCK",
+        "first_line_no": 4199238,
+        "first_alarm": 1132043400,
+        "lead_min": 227.9
+      },
+      {
+        "onset": 1132111089,
+        "end": 1132111278,
+        "lines": 4096,
+        "label": "KERNTERM",
+        "first_line_no": 4208382,
+        "first_alarm": 1132090200,
+        "lead_min": 348.1
+      },
+      {
+        "onset": 1132173418,
+        "end": 1132173448,
+        "lines": 1024,
+        "label": "KERNTERM",
+        "first_line_no": 4213046,
+        "first_alarm": 1132152900,
+        "lead_min": 342.0
+      },
+      {
+        "onset": 1132250131,
+        "end": 1132250193,
+        "lines": 69,
+        "label": "KERNMNTF",
+        "first_line_no": 4219751,
+        "first_alarm": 1132240800,
+        "lead_min": 155.5
+      },
+      {
+        "onset": 1132315933,
+        "end": 1132315933,
+        "lines": 16,
+        "label": "KERNSOCK",
+        "first_line_no": 4220408,
+        "first_alarm": 1132294500,
+        "lead_min": 357.2
+      },
+      {
+        "onset": 1132320897,
+        "end": 1132321022,
+        "lines": 519,
+        "label": "APPRES",
+        "first_line_no": 4221898,
+        "first_alarm": 1132299300,
+        "lead_min": 359.9
+      },
+      {
+        "onset": 1132604435,
+        "end": 1132604456,
+        "lines": 89,
+        "label": "APPTO",
+        "first_line_no": 4256124,
+        "first_alarm": 1132603800,
+        "lead_min": 10.6
+      },
+      {
+        "onset": 1132609175,
+        "end": 1132609411,
+        "lines": 935,
+        "label": "APPRES",
+        "first_line_no": 4256213,
+        "first_alarm": 1132603800,
+        "lead_min": 89.6
+      },
+      {
+        "onset": 1132613184,
+        "end": 1132614066,
+        "lines": 1856,
+        "label": "APPTO",
+        "first_line_no": 4258146,
+        "first_alarm": 1132603800,
+        "lead_min": 156.4
+      },
+      {
+        "onset": 1132617896,
+        "end": 1132617926,
+        "lines": 192,
+        "label": "APPRES",
+        "first_line_no": 4260009,
+        "first_alarm": 1132603800,
+        "lead_min": 234.9
+      },
+      {
+        "onset": 1132694793,
+        "end": 1132694795,
+        "lines": 16,
+        "label": "APPSEV",
+        "first_line_no": 4266728,
+        "first_alarm": 1132673400,
+        "lead_min": 356.6
+      },
+      {
+        "onset": 1133300161,
+        "end": 1133300214,
+        "lines": 385,
+        "label": "APPSEV",
+        "first_line_no": 4305584,
+        "first_alarm": 1133287500,
+        "lead_min": 211.0
+      },
+      {
+        "onset": 1133457431,
+        "end": 1133458369,
+        "lines": 25,
+        "label": "APPSEV",
+        "first_line_no": 4588193,
+        "first_alarm": 1133445900,
+        "lead_min": 192.2
+      },
+      {
+        "onset": 1133574290,
+        "end": 1133574330,
+        "lines": 257,
+        "label": "APPSEV",
+        "first_line_no": 4597649,
+        "first_alarm": 1133559300,
+        "lead_min": 249.8
+      },
+      {
+        "onset": 1133614508,
+        "end": 1133615346,
+        "lines": 10,
+        "label": "KERNSOCK",
+        "first_line_no": 4599063,
+        "first_alarm": 1133598300,
+        "lead_min": 270.1
+      },
+      {
+        "onset": 1133622072,
+        "end": 1133622149,
+        "lines": 713,
+        "label": "APPSEV",
+        "first_line_no": 4599160,
+        "first_alarm": 1133600700,
+        "lead_min": 356.2
+      },
+      {
+        "onset": 1134451096,
+        "end": 1134451298,
+        "lines": 956,
+        "label": "APPSEV",
+        "first_line_no": 4676734,
+        "first_alarm": 1134432000,
+        "lead_min": 318.3
+      },
+      {
+        "onset": 1134724822,
+        "end": 1134724999,
+        "lines": 770,
+        "label": "APPSEV",
+        "first_line_no": 4690796,
+        "first_alarm": 1134703500,
+        "lead_min": 355.4
+      },
+      {
+        "onset": 1134773043,
+        "end": 1134773977,
+        "lines": 872,
+        "label": "KERNMNTF",
+        "first_line_no": 4692133,
+        "first_alarm": 1134771900,
+        "lead_min": 19.1
+      },
+      {
+        "onset": 1135006636,
+        "end": 1135008437,
+        "lines": 269,
+        "label": "APPSEV",
+        "first_line_no": 4697006,
+        "first_alarm": 1134989700,
+        "lead_min": 282.3
+      },
+      {
+        "onset": 1135624543,
+        "end": 1135624610,
+        "lines": 258,
+        "label": "KERNMC",
+        "first_line_no": 4706536,
+        "first_alarm": 1135623600,
+        "lead_min": 15.7
+      },
+      {
+        "onset": 1135630198,
+        "end": 1135630288,
+        "lines": 511,
+        "label": "APPSEV",
+        "first_line_no": 4707125,
+        "first_alarm": 1135623600,
+        "lead_min": 110.0
+      },
+      {
+        "onset": 1135649834,
+        "end": 1135649869,
+        "lines": 94,
+        "label": "KERNMC",
+        "first_line_no": 4716365,
+        "first_alarm": 1135628400,
+        "lead_min": 357.2
+      },
+      {
+        "onset": 1136322566,
+        "end": 1136322676,
+        "lines": 333,
+        "label": "KERNMNTF",
+        "first_line_no": 4747433,
+        "first_alarm": 1136315100,
+        "lead_min": 124.4
+      }
+    ],
+    "missed": [
+      {
+        "onset": 1127159870,
+        "end": 1127160211,
+        "lines": 17,
+        "label": "KERNNOETH",
+        "first_line_no": 3391659,
+        "predictable": true
+      },
+      {
+        "onset": 1127780515,
+        "end": 1127780598,
+        "lines": 410,
+        "label": "KERNMC",
+        "first_line_no": 3508271,
+        "predictable": true
+      },
+      {
+        "onset": 1127986916,
+        "end": 1127989980,
+        "lines": 2044,
+        "label": "APPSEV",
+        "first_line_no": 3518539,
+        "predictable": true
+      },
+      {
+        "onset": 1128267247,
+        "end": 1128267337,
+        "lines": 498,
+        "label": "KERNMC",
+        "first_line_no": 3534397,
+        "predictable": true
+      },
+      {
+        "onset": 1128269405,
+        "end": 1128269449,
+        "lines": 195,
+        "label": "KERNMC",
+        "first_line_no": 3534939,
+        "predictable": true
+      },
+      {
+        "onset": 1128441134,
+        "end": 1128441189,
+        "lines": 37,
+        "label": "KERNMC",
+        "first_line_no": 3543036,
+        "predictable": true
+      },
+      {
+        "onset": 1128597847,
+        "end": 1128597924,
+        "lines": 301,
+        "label": "KERNMC",
+        "first_line_no": 3553909,
+        "predictable": false
+      },
+      {
+        "onset": 1128641281,
+        "end": 1128641411,
+        "lines": 1024,
+        "label": "APPSEV",
+        "first_line_no": 3556636,
+        "predictable": true
+      },
+      {
+        "onset": 1128930814,
+        "end": 1128930814,
+        "lines": 16,
+        "label": "KERNPOW",
+        "first_line_no": 3566124,
+        "predictable": true
+      },
+      {
+        "onset": 1128942724,
+        "end": 1128944032,
+        "lines": 49,
+        "label": "KERNPOW",
+        "first_line_no": 3566497,
+        "predictable": true
+      },
+      {
+        "onset": 1128970689,
+        "end": 1128970811,
+        "lines": 1014,
+        "label": "KERNMC",
+        "first_line_no": 3569473,
+        "predictable": true
+      },
+      {
+        "onset": 1129546582,
+        "end": 1129546589,
+        "lines": 53,
+        "label": "APPSEV",
+        "first_line_no": 3605131,
+        "predictable": true
+      },
+      {
+        "onset": 1130443754,
+        "end": 1130443874,
+        "lines": 673,
+        "label": "KERNMNTF",
+        "first_line_no": 3658170,
+        "predictable": true
+      },
+      {
+        "onset": 1130529570,
+        "end": 1130529627,
+        "lines": 2048,
+        "label": "KERNTERM",
+        "first_line_no": 3661660,
+        "predictable": true
+      },
+      {
+        "onset": 1131483538,
+        "end": 1131483566,
+        "lines": 1024,
+        "label": "KERNTERM",
+        "first_line_no": 4101443,
+        "predictable": true
+      },
+      {
+        "onset": 1131486120,
+        "end": 1131486155,
+        "lines": 1024,
+        "label": "KERNTERM",
+        "first_line_no": 4106125,
+        "predictable": true
+      },
+      {
+        "onset": 1131678522,
+        "end": 1131680354,
+        "lines": 1026,
+        "label": "KERNMC",
+        "first_line_no": 4172983,
+        "predictable": true
+      },
+      {
+        "onset": 1132021522,
+        "end": 1132021550,
+        "lines": 1024,
+        "label": "KERNTERM",
+        "first_line_no": 4197865,
+        "predictable": true
+      },
+      {
+        "onset": 1132191241,
+        "end": 1132191242,
+        "lines": 32,
+        "label": "APPCHILD",
+        "first_line_no": 4214514,
+        "predictable": true
+      },
+      {
+        "onset": 1132229209,
+        "end": 1132230773,
+        "lines": 21,
+        "label": "KERNSOCK",
+        "first_line_no": 4214914,
+        "predictable": true
+      },
+      {
+        "onset": 1132233553,
+        "end": 1132237029,
+        "lines": 1074,
+        "label": "KERNMC",
+        "first_line_no": 4215601,
+        "predictable": true
+      },
+      {
+        "onset": 1132238841,
+        "end": 1132238843,
+        "lines": 15,
+        "label": "KERNSERV",
+        "first_line_no": 4219523,
+        "predictable": true
+      },
+      {
+        "onset": 1132575023,
+        "end": 1132575799,
+        "lines": 159,
+        "label": "KERNSOCK",
+        "first_line_no": 4235522,
+        "predictable": true
+      },
+      {
+        "onset": 1132583704,
+        "end": 1132584646,
+        "lines": 1196,
+        "label": "APPSEV",
+        "first_line_no": 4237998,
+        "predictable": true
+      },
+      {
+        "onset": 1132600018,
+        "end": 1132600401,
+        "lines": 869,
+        "label": "APPTO",
+        "first_line_no": 4254997,
+        "predictable": true
+      },
+      {
+        "onset": 1132716690,
+        "end": 1132717788,
+        "lines": 13,
+        "label": "APPSEV",
+        "first_line_no": 4270003,
+        "predictable": false
+      },
+      {
+        "onset": 1132789958,
+        "end": 1132791511,
+        "lines": 39,
+        "label": "APPSEV",
+        "first_line_no": 4272960,
+        "predictable": true
+      },
+      {
+        "onset": 1132841269,
+        "end": 1132841472,
+        "lines": 514,
+        "label": "KERNMC",
+        "first_line_no": 4273338,
+        "predictable": true
+      },
+      {
+        "onset": 1132853786,
+        "end": 1132853926,
+        "lines": 514,
+        "label": "KERNMC",
+        "first_line_no": 4275292,
+        "predictable": true
+      },
+      {
+        "onset": 1132898752,
+        "end": 1132898925,
+        "lines": 1023,
+        "label": "APPSEV",
+        "first_line_no": 4279578,
+        "predictable": true
+      },
+      {
+        "onset": 1132912056,
+        "end": 1132912234,
+        "lines": 1022,
+        "label": "APPSEV",
+        "first_line_no": 4282420,
+        "predictable": true
+      },
+      {
+        "onset": 1132940616,
+        "end": 1132940796,
+        "lines": 1023,
+        "label": "APPSEV",
+        "first_line_no": 4284501,
+        "predictable": true
+      },
+      {
+        "onset": 1133009333,
+        "end": 1133009575,
+        "lines": 914,
+        "label": "APPSEV",
+        "first_line_no": 4290165,
+        "predictable": true
+      },
+      {
+        "onset": 1133044839,
+        "end": 1133045086,
+        "lines": 506,
+        "label": "KERNMC",
+        "first_line_no": 4292535,
+        "predictable": true
+      },
+      {
+        "onset": 1133051990,
+        "end": 1133052213,
+        "lines": 514,
+        "label": "KERNMC",
+        "first_line_no": 4294060,
+        "predictable": true
+      },
+      {
+        "onset": 1133059825,
+        "end": 1133060025,
+        "lines": 514,
+        "label": "KERNMC",
+        "first_line_no": 4295413,
+        "predictable": true
+      },
+      {
+        "onset": 1133062682,
+        "end": 1133062889,
+        "lines": 514,
+        "label": "KERNMC",
+        "first_line_no": 4296603,
+        "predictable": true
+      },
+      {
+        "onset": 1133066060,
+        "end": 1133066265,
+        "lines": 514,
+        "label": "KERNMC",
+        "first_line_no": 4297855,
+        "predictable": true
+      },
+      {
+        "onset": 1133135170,
+        "end": 1133135365,
+        "lines": 512,
+        "label": "KERNMC",
+        "first_line_no": 4299368,
+        "predictable": true
+      },
+      {
+        "onset": 1133150615,
+        "end": 1133150788,
+        "lines": 514,
+        "label": "KERNMC",
+        "first_line_no": 4300623,
+        "predictable": true
+      },
+      {
+        "onset": 1133200780,
+        "end": 1133200923,
+        "lines": 28,
+        "label": "KERNDTLB",
+        "first_line_no": 4302002,
+        "predictable": true
+      },
+      {
+        "onset": 1133204061,
+        "end": 1133204114,
+        "lines": 505,
+        "label": "APPSEV",
+        "first_line_no": 4303144,
+        "predictable": true
+      },
+      {
+        "onset": 1133314430,
+        "end": 1133314679,
+        "lines": 944,
+        "label": "KERNMC",
+        "first_line_no": 4310682,
+        "predictable": true
+      },
+      {
+        "onset": 1133363216,
+        "end": 1133363231,
+        "lines": 66,
+        "label": "APPSEV",
+        "first_line_no": 4316298,
+        "predictable": true
+      },
+      {
+        "onset": 1133494218,
+        "end": 1133494344,
+        "lines": 678,
+        "label": "APPSEV",
+        "first_line_no": 4593738,
+        "predictable": true
+      },
+      {
+        "onset": 1133516998,
+        "end": 1133517123,
+        "lines": 504,
+        "label": "KERNMC",
+        "first_line_no": 4594691,
+        "predictable": true
+      },
+      {
+        "onset": 1133555554,
+        "end": 1133557211,
+        "lines": 1023,
+        "label": "APPSEV",
+        "first_line_no": 4595672,
+        "predictable": true
+      },
+      {
+        "onset": 1133650315,
+        "end": 1133650336,
+        "lines": 236,
+        "label": "APPSEV",
+        "first_line_no": 4606936,
+        "predictable": true
+      },
+      {
+        "onset": 1133715827,
+        "end": 1133715953,
+        "lines": 163,
+        "label": "MASABNORM",
+        "first_line_no": 4614559,
+        "predictable": true
+      },
+      {
+        "onset": 1133721078,
+        "end": 1133727153,
+        "lines": 1036,
+        "label": "KERNMC",
+        "first_line_no": 4615409,
+        "predictable": true
+      },
+      {
+        "onset": 1133817781,
+        "end": 1133817800,
+        "lines": 10,
+        "label": "KERNMC",
+        "first_line_no": 4619010,
+        "predictable": true
+      },
+      {
+        "onset": 1133835023,
+        "end": 1133835075,
+        "lines": 133,
+        "label": "KERNMC",
+        "first_line_no": 4622896,
+        "predictable": true
+      },
+      {
+        "onset": 1133929445,
+        "end": 1133929484,
+        "lines": 257,
+        "label": "APPSEV",
+        "first_line_no": 4646969,
+        "predictable": true
+      },
+      {
+        "onset": 1134022709,
+        "end": 1134022710,
+        "lines": 17,
+        "label": "APPSEV",
+        "first_line_no": 4650708,
+        "predictable": true
+      },
+      {
+        "onset": 1134026119,
+        "end": 1134026122,
+        "lines": 16,
+        "label": "APPSEV",
+        "first_line_no": 4650803,
+        "predictable": true
+      },
+      {
+        "onset": 1134060589,
+        "end": 1134060661,
+        "lines": 116,
+        "label": "KERNMNTF",
+        "first_line_no": 4651000,
+        "predictable": true
+      },
+      {
+        "onset": 1134093484,
+        "end": 1134094250,
+        "lines": 18,
+        "label": "KERNRTSP",
+        "first_line_no": 4651465,
+        "predictable": true
+      },
+      {
+        "onset": 1134150604,
+        "end": 1134150702,
+        "lines": 236,
+        "label": "KERNMC",
+        "first_line_no": 4655129,
+        "predictable": true
+      },
+      {
+        "onset": 1134196351,
+        "end": 1134196397,
+        "lines": 248,
+        "label": "APPSEV",
+        "first_line_no": 4669616,
+        "predictable": true
+      },
+      {
+        "onset": 1134357547,
+        "end": 1134357730,
+        "lines": 1024,
+        "label": "APPOUT",
+        "first_line_no": 4673522,
+        "predictable": true
+      },
+      {
+        "onset": 1134403732,
+        "end": 1134403947,
+        "lines": 1022,
+        "label": "APPSEV",
+        "first_line_no": 4675331,
+        "predictable": true
+      },
+      {
+        "onset": 1134496338,
+        "end": 1134496528,
+        "lines": 1024,
+        "label": "APPSEV",
+        "first_line_no": 4678895,
+        "predictable": true
+      },
+      {
+        "onset": 1134573342,
+        "end": 1134573545,
+        "lines": 1024,
+        "label": "APPSEV",
+        "first_line_no": 4680803,
+        "predictable": true
+      },
+      {
+        "onset": 1134630934,
+        "end": 1134631165,
+        "lines": 999,
+        "label": "KERNMC",
+        "first_line_no": 4685529,
+        "predictable": true
+      },
+      {
+        "onset": 1134840747,
+        "end": 1134840749,
+        "lines": 16,
+        "label": "APPSEV",
+        "first_line_no": 4693384,
+        "predictable": false
+      },
+      {
+        "onset": 1134931310,
+        "end": 1134931328,
+        "lines": 18,
+        "label": "KERNMC",
+        "first_line_no": 4694192,
+        "predictable": true
+      },
+      {
+        "onset": 1134937859,
+        "end": 1134938055,
+        "lines": 1024,
+        "label": "APPSEV",
+        "first_line_no": 4694413,
+        "predictable": true
+      },
+      {
+        "onset": 1135257926,
+        "end": 1135257980,
+        "lines": 158,
+        "label": "KERNMC",
+        "first_line_no": 4701397,
+        "predictable": true
+      },
+      {
+        "onset": 1135434873,
+        "end": 1135434895,
+        "lines": 34,
+        "label": "KERNMC",
+        "first_line_no": 4703121,
+        "predictable": true
+      },
+      {
+        "onset": 1135456892,
+        "end": 1135456919,
+        "lines": 66,
+        "label": "KERNMC",
+        "first_line_no": 4703342,
+        "predictable": true
+      },
+      {
+        "onset": 1135517266,
+        "end": 1135517293,
+        "lines": 66,
+        "label": "KERNMC",
+        "first_line_no": 4703795,
+        "predictable": true
+      },
+      {
+        "onset": 1135551152,
+        "end": 1135551156,
+        "lines": 32,
+        "label": "APPSEV",
+        "first_line_no": 4704120,
+        "predictable": true
+      },
+      {
+        "onset": 1135571204,
+        "end": 1135571222,
+        "lines": 18,
+        "label": "KERNMC",
+        "first_line_no": 4704289,
+        "predictable": true
+      },
+      {
+        "onset": 1135577215,
+        "end": 1135577373,
+        "lines": 518,
+        "label": "KERNMC",
+        "first_line_no": 4704425,
+        "predictable": true
+      },
+      {
+        "onset": 1135579620,
+        "end": 1135579639,
+        "lines": 18,
+        "label": "KERNMC",
+        "first_line_no": 4705401,
+        "predictable": true
+      },
+      {
+        "onset": 1135602837,
+        "end": 1135602858,
+        "lines": 28,
+        "label": "KERNMC",
+        "first_line_no": 4705544,
+        "predictable": true
+      },
+      {
+        "onset": 1135619775,
+        "end": 1135619890,
+        "lines": 515,
+        "label": "KERNMC",
+        "first_line_no": 4705790,
+        "predictable": true
+      },
+      {
+        "onset": 1135780093,
+        "end": 1135780115,
+        "lines": 34,
+        "label": "KERNMC",
+        "first_line_no": 4742659,
+        "predictable": true
+      },
+      {
+        "onset": 1135782762,
+        "end": 1135782814,
+        "lines": 141,
+        "label": "KERNMC",
+        "first_line_no": 4742815,
+        "predictable": true
+      },
+      {
+        "onset": 1135839338,
+        "end": 1135839340,
+        "lines": 15,
+        "label": "APPSEV",
+        "first_line_no": 4743359,
+        "predictable": true
+      },
+      {
+        "onset": 1135957314,
+        "end": 1135957415,
+        "lines": 511,
+        "label": "APPSEV",
+        "first_line_no": 4743870,
+        "predictable": true
+      },
+      {
+        "onset": 1136287486,
+        "end": 1136287526,
+        "lines": 130,
+        "label": "KERNMC",
+        "first_line_no": 4746538,
+        "predictable": true
+      }
+    ],
+    "false_alarm_episodes": [
+      {
+        "start": 1127162100,
+        "end": 1127169900,
+        "samples": 17
+      },
+      {
+        "start": 1127172300,
+        "end": 1127189700,
+        "samples": 54
+      },
+      {
+        "start": 1127217000,
+        "end": 1127224500,
+        "samples": 24
+      },
+      {
+        "start": 1127268000,
+        "end": 1127288100,
+        "samples": 65
+      },
+      {
+        "start": 1127296500,
+        "end": 1127297100,
+        "samples": 3
+      },
+      {
+        "start": 1127299800,
+        "end": 1127299800,
+        "samples": 1
+      },
+      {
+        "start": 1127321700,
+        "end": 1127323500,
+        "samples": 3
+      },
+      {
+        "start": 1127343000,
+        "end": 1127343900,
+        "samples": 4
+      },
+      {
+        "start": 1127346600,
+        "end": 1127346600,
+        "samples": 1
+      },
+      {
+        "start": 1127353800,
+        "end": 1127355600,
+        "samples": 6
+      },
+      {
+        "start": 1127490300,
+        "end": 1127493600,
+        "samples": 12
+      },
+      {
+        "start": 1127659500,
+        "end": 1127661600,
+        "samples": 8
+      },
+      {
+        "start": 1127668800,
+        "end": 1127670600,
+        "samples": 7
+      },
+      {
+        "start": 1127782500,
+        "end": 1127784000,
+        "samples": 6
+      },
+      {
+        "start": 1127857500,
+        "end": 1127857500,
+        "samples": 1
+      },
+      {
+        "start": 1127860800,
+        "end": 1127860800,
+        "samples": 1
+      },
+      {
+        "start": 1127885400,
+        "end": 1127889900,
+        "samples": 16
+      },
+      {
+        "start": 1128024900,
+        "end": 1128051900,
+        "samples": 88
+      },
+      {
+        "start": 1128107700,
+        "end": 1128118200,
+        "samples": 34
+      },
+      {
+        "start": 1128124800,
+        "end": 1128128100,
+        "samples": 12
+      },
+      {
+        "start": 1128170400,
+        "end": 1128173700,
+        "samples": 12
+      },
+      {
+        "start": 1128189900,
+        "end": 1128193500,
+        "samples": 13
+      },
+      {
+        "start": 1128201000,
+        "end": 1128211200,
+        "samples": 35
+      },
+      {
+        "start": 1128220500,
+        "end": 1128222000,
+        "samples": 6
+      },
+      {
+        "start": 1128278400,
+        "end": 1128279000,
+        "samples": 3
+      },
+      {
+        "start": 1128281400,
+        "end": 1128284700,
+        "samples": 12
+      },
+      {
+        "start": 1128360600,
+        "end": 1128373500,
+        "samples": 40
+      },
+      {
+        "start": 1128509100,
+        "end": 1128519000,
+        "samples": 34
+      },
+      {
+        "start": 1128527700,
+        "end": 1128530400,
+        "samples": 10
+      },
+      {
+        "start": 1128533100,
+        "end": 1128550500,
+        "samples": 55
+      },
+      {
+        "start": 1128554100,
+        "end": 1128554100,
+        "samples": 1
+      },
+      {
+        "start": 1128705900,
+        "end": 1128705900,
+        "samples": 1
+      },
+      {
+        "start": 1128709500,
+        "end": 1128710400,
+        "samples": 4
+      },
+      {
+        "start": 1129158300,
+        "end": 1129161600,
+        "samples": 12
+      },
+      {
+        "start": 1129165200,
+        "end": 1129170300,
+        "samples": 18
+      },
+      {
+        "start": 1129190100,
+        "end": 1129193700,
+        "samples": 13
+      },
+      {
+        "start": 1129211400,
+        "end": 1129211700,
+        "samples": 2
+      },
+      {
+        "start": 1129214700,
+        "end": 1129214700,
+        "samples": 1
+      },
+      {
+        "start": 1129227000,
+        "end": 1129229100,
+        "samples": 8
+      },
+      {
+        "start": 1129231200,
+        "end": 1129236900,
+        "samples": 20
+      },
+      {
+        "start": 1129239900,
+        "end": 1129250100,
+        "samples": 34
+      },
+      {
+        "start": 1129253700,
+        "end": 1129253700,
+        "samples": 1
+      },
+      {
+        "start": 1129320600,
+        "end": 1129321800,
+        "samples": 5
+      },
+      {
+        "start": 1129353000,
+        "end": 1129353000,
+        "samples": 1
+      },
+      {
+        "start": 1129374900,
+        "end": 1129378200,
+        "samples": 12
+      },
+      {
+        "start": 1129548600,
+        "end": 1129549200,
+        "samples": 3
+      },
+      {
+        "start": 1129552200,
+        "end": 1129552800,
+        "samples": 2
+      },
+      {
+        "start": 1129570800,
+        "end": 1129573500,
+        "samples": 10
+      },
+      {
+        "start": 1129750500,
+        "end": 1129753800,
+        "samples": 12
+      },
+      {
+        "start": 1129820700,
+        "end": 1129822800,
+        "samples": 8
+      },
+      {
+        "start": 1129922100,
+        "end": 1129923000,
+        "samples": 4
+      },
+      {
+        "start": 1129947900,
+        "end": 1129948200,
+        "samples": 2
+      },
+      {
+        "start": 1129964100,
+        "end": 1129964700,
+        "samples": 3
+      },
+      {
+        "start": 1129979400,
+        "end": 1129985700,
+        "samples": 22
+      },
+      {
+        "start": 1129989600,
+        "end": 1129989600,
+        "samples": 1
+      },
+      {
+        "start": 1130002200,
+        "end": 1130002500,
+        "samples": 2
+      },
+      {
+        "start": 1130005200,
+        "end": 1130007000,
+        "samples": 7
+      },
+      {
+        "start": 1130052900,
+        "end": 1130054700,
+        "samples": 7
+      },
+      {
+        "start": 1130078400,
+        "end": 1130081700,
+        "samples": 11
+      },
+      {
+        "start": 1130091900,
+        "end": 1130094300,
+        "samples": 7
+      },
+      {
+        "start": 1130101500,
+        "end": 1130126400,
+        "samples": 80
+      },
+      {
+        "start": 1130137200,
+        "end": 1130140500,
+        "samples": 12
+      },
+      {
+        "start": 1130154300,
+        "end": 1130155200,
+        "samples": 4
+      },
+      {
+        "start": 1130157600,
+        "end": 1130160900,
+        "samples": 12
+      },
+      {
+        "start": 1130181000,
+        "end": 1130182800,
+        "samples": 7
+      },
+      {
+        "start": 1130187900,
+        "end": 1130191200,
+        "samples": 12
+      },
+      {
+        "start": 1130196900,
+        "end": 1130200200,
+        "samples": 12
+      },
+      {
+        "start": 1130215500,
+        "end": 1130218200,
+        "samples": 7
+      },
+      {
+        "start": 1130251500,
+        "end": 1130253300,
+        "samples": 7
+      },
+      {
+        "start": 1130257200,
+        "end": 1130257200,
+        "samples": 1
+      },
+      {
+        "start": 1130264100,
+        "end": 1130265900,
+        "samples": 7
+      },
+      {
+        "start": 1130270400,
+        "end": 1130270400,
+        "samples": 1
+      },
+      {
+        "start": 1130570700,
+        "end": 1130574000,
+        "samples": 12
+      },
+      {
+        "start": 1130613900,
+        "end": 1130615700,
+        "samples": 7
+      },
+      {
+        "start": 1130618400,
+        "end": 1130620800,
+        "samples": 9
+      },
+      {
+        "start": 1130628900,
+        "end": 1130631000,
+        "samples": 6
+      },
+      {
+        "start": 1130642700,
+        "end": 1130661300,
+        "samples": 58
+      },
+      {
+        "start": 1130667000,
+        "end": 1130692200,
+        "samples": 80
+      },
+      {
+        "start": 1130715000,
+        "end": 1130721600,
+        "samples": 19
+      },
+      {
+        "start": 1130778300,
+        "end": 1130778300,
+        "samples": 1
+      },
+      {
+        "start": 1131035100,
+        "end": 1131050700,
+        "samples": 48
+      },
+      {
+        "start": 1131063000,
+        "end": 1131075900,
+        "samples": 37
+      },
+      {
+        "start": 1131399300,
+        "end": 1131403200,
+        "samples": 12
+      },
+      {
+        "start": 1132059000,
+        "end": 1132062300,
+        "samples": 11
+      },
+      {
+        "start": 1132071600,
+        "end": 1132081500,
+        "samples": 34
+      },
+      {
+        "start": 1132083900,
+        "end": 1132085100,
+        "samples": 5
+      },
+      {
+        "start": 1132113300,
+        "end": 1132114800,
+        "samples": 6
+      },
+      {
+        "start": 1132122300,
+        "end": 1132131000,
+        "samples": 30
+      },
+      {
+        "start": 1132142400,
+        "end": 1132148400,
+        "samples": 21
+      },
+      {
+        "start": 1132333200,
+        "end": 1132334700,
+        "samples": 6
+      },
+      {
+        "start": 1132341300,
+        "end": 1132347000,
+        "samples": 20
+      },
+      {
+        "start": 1132350900,
+        "end": 1132367100,
+        "samples": 55
+      },
+      {
+        "start": 1132374000,
+        "end": 1132387200,
+        "samples": 45
+      },
+      {
+        "start": 1132395900,
+        "end": 1132406400,
+        "samples": 36
+      },
+      {
+        "start": 1132620000,
+        "end": 1132632900,
+        "samples": 44
+      },
+      {
+        "start": 1132636500,
+        "end": 1132647000,
+        "samples": 36
+      },
+      {
+        "start": 1132793700,
+        "end": 1132794900,
+        "samples": 5
+      },
+      {
+        "start": 1132799700,
+        "end": 1132803000,
+        "samples": 12
+      },
+      {
+        "start": 1133413500,
+        "end": 1133420700,
+        "samples": 23
+      },
+      {
+        "start": 1133577600,
+        "end": 1133577600,
+        "samples": 1
+      },
+      {
+        "start": 1133624100,
+        "end": 1133625600,
+        "samples": 6
+      },
+      {
+        "start": 1133745600,
+        "end": 1133747400,
+        "samples": 7
+      },
+      {
+        "start": 1133875200,
+        "end": 1133877000,
+        "samples": 7
+      },
+      {
+        "start": 1134689700,
+        "end": 1134692100,
+        "samples": 9
+      },
+      {
+        "start": 1134775800,
+        "end": 1134777300,
+        "samples": 6
+      },
+      {
+        "start": 1134780600,
+        "end": 1134792600,
+        "samples": 39
+      },
+      {
+        "start": 1134954900,
+        "end": 1134958500,
+        "samples": 13
+      },
+      {
+        "start": 1134977400,
+        "end": 1134977400,
+        "samples": 1
+      },
+      {
+        "start": 1135728000,
+        "end": 1135737000,
+        "samples": 31
+      },
+      {
+        "start": 1135959300,
+        "end": 1135960800,
+        "samples": 6
+      },
+      {
+        "start": 1135967100,
+        "end": 1135970400,
+        "samples": 12
+      },
+      {
+        "start": 1135977000,
+        "end": 1135980300,
+        "samples": 12
+      },
+      {
+        "start": 1136324700,
+        "end": 1136326200,
+        "samples": 6
+      },
+      {
+        "start": 1136357400,
+        "end": 1136362200,
+        "samples": 17
+      }
+    ]
+  },
+  "window": [
+    1127157600,
+    1136369100
+  ]
+}

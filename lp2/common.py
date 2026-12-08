@@ -11,15 +11,20 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+DAY2 = Path(__file__).resolve().parents[1]   # this repository (whatever the clone folder is called)
 RAW = REPO / "data" / "raw"
-OUT = Path(os.environ.get("LP2_DATA", REPO / "data" / "day2"))   # LP2_DATA: run from a data bundle
+_FULL = REPO / "data" / "day2"          # full Day 2 data (raw-derived tables, built by the pipeline)
+_BUNDLE = DAY2 / "bundle"      # the dashboard's data bundle, committed with the repo
+# LP2_DATA overrides; otherwise the full data if present, else the bundle (a fresh clone runs the dashboard as is)
+OUT = Path(os.environ.get("LP2_DATA") or (_FULL if _FULL.exists() or not _BUNDLE.exists() else _BUNDLE))
 EVENTS = OUT / "events"          # per-line parquet parts, one folder per system
 TEMPLATES = OUT / "templates"    # one parquet per system: tpl id, template text, counts, severity, category
 BINS = OUT / "bins"              # 5-minute aggregates
 FEATURES = OUT / "features"
-MODELS = REPO / "day2" / "models"   # trained models (LightGBM boosters, fold models, saved scores), committed
-REPORTS = REPO / "day2" / "reports"   # small JSON results, committed
-TMP = Path(os.environ.get("LP2_TMP", "E:/BOASH/.tmp"))
+MODELS = DAY2 / "models"   # trained models (LightGBM boosters, fold models, saved scores), committed
+REPORTS = DAY2 / "reports"   # small JSON results, committed
+_TMP_DEFAULT = "E:/BOASH/.tmp" if os.name == "nt" and Path("E:/").exists() else str(Path(__import__("tempfile").gettempdir()) / "lp2")
+TMP = Path(os.environ.get("LP2_TMP", _TMP_DEFAULT))
 
 for _d in (OUT, EVENTS, TEMPLATES, BINS, FEATURES, MODELS, REPORTS, TMP):
     try:

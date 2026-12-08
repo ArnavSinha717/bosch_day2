@@ -1,22 +1,26 @@
 # Running LogPulse Day 2 in Docker
 
-The image holds the code (dashboard, agents, report JSONs) and the trained models (`models/`, 50 MB). The precomputed tables, about 260 MB, are mounted read-only at run time, so the image stays small and the tables can be updated without a rebuild.
+The image holds the code (dashboard, agents, report JSONs) and the trained models (`models/`, 50 MB). The dashboard's data tables are committed in this repo as `bundle/` (about 250 MB) and mounted read-only at run time, so the image stays small and the tables can be updated without a rebuild.
 
 ## Run
 
-From the `day2` folder, with the full Day 2 data next to it (`../data/day2`):
+From a clone of this repo (the data bundle comes with it):
 
 ```bash
 docker compose up --build
 # open http://localhost:8802
 ```
 
-On another machine, make a data bundle first. It contains only the files the server reads:
+Without Docker, from the repo folder:
 
 ```bash
-../.venv/Scripts/python.exe scripts/make_bundle.py /path/to/logpulse_bundle
-LP_DATA=/path/to/logpulse_bundle docker compose up --build
+pip install -r requirements-serve.txt
+python -m uvicorn app.server:app --port 8802
 ```
+
+The code uses `../data/day2` when the full Day 2 data is next to the repo. Otherwise it uses `bundle/`. `LP2_DATA` (or `LP_DATA` for compose) points it at any other copy.
+
+To rebuild the bundle after the data changes, run `python scripts/make_bundle.py bundle`.
 
 The first page needs about 5 s after start-up while the server loads its tables and runs the agent pipeline once. The container reports healthy once `/api/health` answers.
 
@@ -37,7 +41,7 @@ The first page needs about 5 s after start-up while the server loads its tables 
 | `bins/*_tpl.parquet`, `bins/*_stats.parquet` | 26 MB | evidence and service health |
 | `features/<system>_samples/semvec/onsets` | 130 MB | feature rows for explanations |
 
-`scripts/make_bundle.py` copies exactly these files: about 260 MB. The trained models come with the repo (`day2/models/`). On this machine, a server started with `LP2_DATA=<bundle>` answered every route, including the full agent pipeline, from the bundle alone.
+`bundle/` holds exactly these files (246 MB, made by `scripts/make_bundle.py`). The trained models come with the repo in `models/`. On this machine, a server started with `LP2_DATA=<bundle>` answered every route, including the full agent pipeline, from the bundle alone.
 
 ## Status on the build machine
 
