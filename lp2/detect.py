@@ -15,7 +15,7 @@ alert labels (bin contains >= 1 alert line), which are used for scoring only.
     D4_knn_sem         distance to the 10 nearest training bins in semantic space only
     D5 / D6            Isolation Forest / kNN on statistics + semantics, fitted only on training bins with no alert
                        (semi-supervised: labels select the training data, never the inputs)
-Writes day2/reports/detect_<system>.json and per-bin test scores to data/day2/models/detect_<system>.npz.
+Writes day2/reports/detect_<system>.json and per-bin test scores to day2/models/detect_<system>.npz.
 """
 from __future__ import annotations
 

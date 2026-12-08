@@ -308,7 +308,7 @@ def detectors(system: str) -> None:
     """Score every active bin with the label-free detectors of lp2.detect (same features, same training fit and
     seeds), so the dashboard can mark anomalies over the whole replay. Threshold per detector: the 95th percentile
     of its scores on the training bins (label-free; ~5% of normal-period bins flagged). Checks that the test-period
-    scores equal the published ones in data/day2/models/detect_<system>.npz."""
+    scores equal the published ones in day2/models/detect_<system>.npz."""
     from sklearn.decomposition import PCA
     from sklearn.ensemble import IsolationForest
     from sklearn.neighbors import NearestNeighbors

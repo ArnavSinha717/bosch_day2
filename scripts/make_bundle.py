@@ -1,11 +1,11 @@
-"""Copy only the data files the dashboard and agents read into one folder (about 320 MB), so the Docker image can
+"""Copy only the data files the dashboard and agents read into one folder (about 260 MB), so the Docker image can
 run on another machine without the full Day 2 data (raw logs, per-line events, training artefacts).
 
     ../.venv/Scripts/python.exe scripts/make_bundle.py E:/BOASH/logpulse_bundle
     LP_DATA=E:/BOASH/logpulse_bundle docker compose up --build
 
-The bundle keeps the data/day2 layout: ui/, models/folds/, models/scores_rolling*.npz, templates/, bins/*_tpl and
-*_stats, features/<system>_samples|semvec|onsets.
+The bundle keeps the data/day2 layout: ui/, templates/, bins/*_tpl and *_stats, features/<system>_samples|semvec|
+onsets. The trained models are in the repo (day2/models/) and baked into the Docker image.
 """
 from __future__ import annotations
 
@@ -20,8 +20,6 @@ from lp2 import common as C  # noqa: E402
 
 PATTERNS = [
     "ui/*",
-    "models/folds/*",
-    "models/scores_rolling*.npz",
     "templates/*.parquet",
     "bins/*_tpl.parquet",
     "bins/*_stats.parquet",

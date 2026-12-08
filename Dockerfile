@@ -1,5 +1,5 @@
-# LogPulse Day 2: dashboard + agents in one container. Code is baked in; the data (about 320 MB of precomputed
-# tables and fold models) is mounted read-only at /app/data/day2. See docs/DEPLOY.md.
+# LogPulse Day 2: dashboard + agents in one container. Code and trained models are baked in; the precomputed
+# tables (about 260 MB) are mounted read-only at /app/data/day2. See docs/DEPLOY.md.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -19,6 +19,7 @@ RUN pip install -r requirements-serve.txt
 COPY app ./app
 COPY lp2 ./lp2
 COPY reports ./reports
+COPY models ./models
 
 RUN useradd --create-home --uid 10001 logpulse && mkdir -p /tmp/lp2 && chown logpulse /tmp/lp2
 USER logpulse

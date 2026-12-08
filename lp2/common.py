@@ -17,7 +17,7 @@ EVENTS = OUT / "events"          # per-line parquet parts, one folder per system
 TEMPLATES = OUT / "templates"    # one parquet per system: tpl id, template text, counts, severity, category
 BINS = OUT / "bins"              # 5-minute aggregates
 FEATURES = OUT / "features"
-MODELS = OUT / "models"
+MODELS = REPO / "day2" / "models"   # trained models (LightGBM boosters, fold models, saved scores), committed
 REPORTS = REPO / "day2" / "reports"   # small JSON results, committed
 TMP = Path(os.environ.get("LP2_TMP", "E:/BOASH/.tmp"))
 
