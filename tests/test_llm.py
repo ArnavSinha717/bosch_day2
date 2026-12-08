@@ -97,3 +97,17 @@ def test_env_file_is_read_without_overriding_real_variables(monkeypatch, tmp_pat
     monkeypatch.setenv("LLM_MAX_CALLS", "3")
     assert llm.provider() == "groq" and llm.max_calls() == 3
     assert "OTHER" not in os.environ
+
+
+def test_http_error_keeps_only_the_status_never_the_provider_body(monkeypatch):
+    import io
+    import urllib.error
+    body = io.BytesIO(b'{"error": {"message": "Rate limit reached in organization org_not_real on tokens per minute"}}')
+
+    def refuse(*args, **kwargs):
+        raise urllib.error.HTTPError("https://provider.invalid", 429, "Too Many Requests", {}, body)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", refuse)
+    with pytest.raises(llm.LLMUnavailable) as failure:
+        llm._post("https://provider.invalid", {}, {}, 1)
+    assert str(failure.value) == "provider answered HTTP 429"

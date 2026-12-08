@@ -120,8 +120,8 @@ def _post(url: str, headers: dict, body: dict, timeout_s: float) -> dict:
         with urllib.request.urlopen(request, timeout=timeout_s) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:300]
-        raise LLMUnavailable(f"provider answered HTTP {e.code}: {detail}") from None
+        # the provider's error body can name the account (Groq's rate-limit text does), so only the status is kept
+        raise LLMUnavailable(f"provider answered HTTP {e.code}") from None
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise LLMUnavailable(f"provider not reachable: {type(e).__name__}") from None
     except json.JSONDecodeError:
