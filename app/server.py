@@ -198,3 +198,15 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 @app.get("/")
 def index():
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/api/node_watchlist")
+def node_watchlist(system: str, asof: int, top: int = Query(10, ge=1, le=20)):
+    """Nodes most likely to raise an alert in the next 24 h, ranked at the last full hour before asof (BGL)."""
+    return _guard(store.node_watchlist, system, int(asof), top)
+
+
+@app.get("/api/pattern_warnings")
+def pattern_warnings(system: str, asof: int):
+    """Error-then-alert pattern warnings active at asof: nodes where a kept error category appeared in the last 30 min (BGL)."""
+    return _guard(store.pattern_warnings, system, int(asof))

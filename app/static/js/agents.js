@@ -230,7 +230,7 @@ function drawLanes(G) {
 // ================================================================== prediction
 function detailPrediction(r, el) {
   const o = r.output;
-  if (!o.available) { el.innerHTML = `<section class="panel"><div class="empty">${esc(r.headline)}</div></section>`; return; }
+  if (!o.available) { el.innerHTML = `<section class="panel"><div class="empty">${esc(r.headline)}</div></section>` + patternPanel(o.pattern_warnings) + watchlistPanel(o.watchlist); return; }
   const conf = o.confidence;
   el.innerHTML = `
   <div class="grid-main">
@@ -249,7 +249,7 @@ function detailPrediction(r, el) {
         <dt>Patterns</dt><dd>${o.patterns.map((p) => `<span class="chip warn" data-tip="${esc(p.top)}">${esc(p.name)}</span>`).join("") || "–"}</dd>
         <dt>Model</dt><dd>LightGBM · fold ${o.model.fold + 1} ${info(`${o.model.id}. Trained on data up to ${fmtShort(o.model.trained_on[1])}; thresholds set on ${fmtShort(o.model.validated_on[0])} → ${fmtShort(o.model.validated_on[1])}. Explanation recomputed from the same model: ${o.consistency.match ? "matches the replay score" : "MISMATCH"}.`)}</dd>
       </dl>
-      <h3 style="margin-top:16px">Time to incident ${info("The same question at every horizon: will a new incident start within 30 min, 1 h, 2 h, 6 h? One model per horizon.")}</h3>
+      <h3 style="margin-top:16px">Time to incident (estimate) ${info("An estimate, not a countdown. The same question at every horizon: will a new incident start within 30 min, 1 h, 2 h, 6 h? One model per horizon.")}</h3>
       ${o.horizons.map((h) => `<div class="hz"><span>${fmtDur(h.horizon_min)}</span>${h.available ? tierBadge(h.tier) : '<span class="muted">–</span>'}
         <span class="bar"><i style="width:${h.available ? Math.min(100, 100 * h.probability / Math.max(...o.horizons.filter((x) => x.available).map((x) => x.probability), 0.01)) : 0}%;background:${h.tier === "High" ? C.crit : h.tier === "Medium" ? C.warn : C.good}"></i></span>
         <span style="text-align:right">${h.available ? f2(h.probability) : ""}</span></div>`).join("")}
@@ -261,7 +261,7 @@ function detailPrediction(r, el) {
     <section class="panel"><div class="panel-head"><div><h2>Log evidence</h2><p class="sub">Messages above their usual rate in the hour before.</p></div>${info("At least 3 lines in the hour and at least 2× the usual hourly rate over the previous day; ranked by ratio and severity.")}</div>
       ${o.evidence.length ? `<table class="t"><tbody>${o.evidence.map((e, i) => `<tr class="click" data-i="${i}"><td style="max-width:0;width:70%"><span class="tpl clamp1" data-tip="${esc(e.template)}">${esc(e.template)}</span><span class="muted" style="font-size:12.5px">${esc(cat(e.category))}${e.component ? ` · ${esc(e.component)}` : ""}</span></td><td class="num"><span class="ratio ${e.usual_per_hour === 0 ? "new" : ""}">${ratioTxt(e)}</span><div class="muted" style="font-size:12.5px">${fmtN(e.last_hour)} in 1 h</div></td></tr>`).join("")}</tbody></table><div id="evLine"></div>` : '<div class="empty">Nothing in the last hour is at 2× its usual rate.</div>'}
     </section>
-  </div>`;
+  </div>${patternPanel(o.pattern_warnings)}${watchlistPanel(o.watchlist)}`;
   $$("tr[data-i]", el).forEach((tr) => (tr.onclick = () => {
     const e = o.evidence[Number(tr.dataset.i)];
     $$("tr[data-i]", el).forEach((x) => x.removeAttribute("aria-selected"));
@@ -350,4 +350,60 @@ function detailRecommendation(r, el) {
     cb.checked ? s.add(Number(cb.dataset.k)) : s.delete(Number(cb.dataset.k));
     localStorage.setItem(ackKey(a), JSON.stringify([...s]));
   }));
+}
+
+
+// ================================================================== node watchlist and pattern warnings (BGL)
+function percentOrDash(x) {
+  return x == null ? "–" : `${Math.round(x * 100)}%`;
+}
+
+function secondsOrDash(x) {
+  return x == null ? "–" : `${Math.round(x)} s`;
+}
+
+function experimentalChip(status) {
+  return status ? `<span class="chip warn">${esc(status)}</span>` : "";
+}
+
+function watchlistVerdict(versusRandom) {
+  if (!versusRandom) return "";
+  const comparison = versusRandom.beats_random ? ` (${versusRandom.times_random}× random)` : ": no better than a random node";
+  return `On validation, ${percentOrDash(versusRandom.precision_at_10)} of the top 10 alerted within 24 h, against ${percentOrDash(versusRandom.random_node)} for a random node${comparison}.`;
+}
+
+// Nodes most likely to alert in the next 24 h (lp2/noderisk.py), with each tier's measured hit rates.
+function watchlistPanel(watchlist) {
+  if (!watchlist) return "";
+  const when = watchlist.available ? `Ranked at ${fmtShort(watchlist.at)} from lines up to then. ` : `${esc(watchlist.reason || "")}. `;
+  const help = `${watchlist.scope || ""} Tiers: ${watchlist.tier_rule || ""}. Hit rate = share of past node-hours at that tier followed by an alert within 24 h, measured on test and on validation. All node-hours: ${percentOrDash(watchlist.base_rate?.test)} on test, ${percentOrDash(watchlist.base_rate?.val)} on validation.`;
+  const head = `<div class="panel-head"><div><h2>Node watchlist: alert in the next 24 h ${experimentalChip(watchlist.status)}</h2><p class="sub">${when}${esc(watchlistVerdict(watchlist.versus_random_on_validation))}</p></div>${info(help)}</div>`;
+  if (!watchlist.available) return `<section class="panel" style="margin-top:16px">${head}</section>`;
+  const rows = watchlist.nodes.map((node) => `<tr><td>${esc(node.node)}</td><td>${esc(node.location)}</td><td>${tierBadge(node.tier)}</td><td class="num">${percentOrDash(node.hit_rate)}</td><td class="num">${percentOrDash(node.hit_rate_val)}</td><td>${node.reasons.map(esc).join("; ")}</td></tr>`).join("");
+  return `<section class="panel" style="margin-top:16px">${head}
+    <table class="t"><thead><tr><th>Node</th><th>Location</th><th>Tier</th><th class="num">Hit rate, test</th><th class="num">Hit rate, validation</th><th>Reasons</th></tr></thead><tbody>
+    ${rows}
+    </tbody></table></section>`;
+}
+
+function patternSubtitle(patterns, active) {
+  if (!patterns.available) return `${esc(patterns.reason || "")}.`;
+  if (active) return `Error categories seen in the last ${patterns.window_min} min that were followed by an alert on the same node.`;
+  const watched = (patterns.pairs || []).map((pair) => `${pair.a_category} → ${pair.b_alert} (${percentOrDash(pair.hit_rate_test)} of ${pair.cases_test} test cases, median ${secondsOrDash(pair.median_delay_s_test)} later)`).join("; ");
+  return `No warning active: none of these error categories appeared on a node in the last ${patterns.window_min} min. Watching for: ${esc(watched || "no pair passed the rule")}.`;
+}
+
+// "Error category A on a node, then alert B within 30 min" warnings active at the replay time (lp2/patterns.py).
+function patternPanel(patterns) {
+  if (!patterns) return "";
+  const active = patterns.available && patterns.warnings.length;
+  const windowMin = patterns.window_min || 30;
+  const help = `Pairs counted on training and kept by this rule: ${patterns.keep_rule || ""}. Hit rate = share of cases where the alert followed on the same node within ${windowMin} min; the delay is the median time to that alert.`;
+  const head = `<div class="panel-head"><div><h2>Pattern warnings: error, then alert within ${windowMin} min ${experimentalChip(patterns.status)}</h2><p class="sub">${patternSubtitle(patterns, active)} The alert usually follows within seconds, so this confirms a failure as it happens rather than giving advance notice.</p></div>${info(help)}</div>`;
+  if (!active) return `<section class="panel" style="margin-top:16px">${head}</section>`;
+  const rows = patterns.warnings.map((warning) => `<tr><td>${esc(warning.node)}</td><td>${esc(warning.a_category)}</td><td>${fmtShort(warning.seen_at)} (${warning.minutes_ago} min ago)</td><td>${esc(warning.b_alert)}</td><td class="num">${percentOrDash(warning.hit_rate_test)}</td><td class="num">${percentOrDash(warning.hit_rate_val)}</td><td class="num">${secondsOrDash(warning.median_delay_s_test)}</td></tr>`).join("");
+  return `<section class="panel" style="margin-top:16px">${head}
+    <table class="t"><thead><tr><th>Node</th><th>Error category</th><th>Seen</th><th>Expected alert</th><th class="num">Hit rate, test</th><th class="num">Hit rate, validation</th><th class="num">Median delay, test</th></tr></thead><tbody>
+    ${rows}
+    </tbody></table></section>`;
 }

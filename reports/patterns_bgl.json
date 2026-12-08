@@ -1,0 +1,699 @@
+{
+  "system": "bgl",
+  "status": "experimental",
+  "question": "when error category A appears on a node, how often does alert type B follow on that node within 30 minutes, and how soon?",
+  "case_rule": "a case is the first error-like line of category A on a node after at least 30 minutes without one; error-like as in lp2.noderisk (message words or BGL level field); categories from the template table, so no label is read to find a case",
+  "holds_rule": "an alert line of type B (benchmark label) on the same node in (t, t + 30 min]",
+  "keep_rule": "at least 20 cases that held on training, and on validation at least 5 cases and a hit rate of at least 50%; test is measured afterwards and is the hit rate shown",
+  "periods": {
+    "train": {
+      "from": 1117946400,
+      "to": 1128999900,
+      "window_must_end_by": 1129086000
+    },
+    "val": {
+      "from": 1129086000,
+      "to": 1132684500,
+      "window_must_end_by": 1132770600
+    },
+    "test": {
+      "from": 1132770600,
+      "to": 1136369100,
+      "window_must_end_by": 1136390405
+    }
+  },
+  "pairs_with_enough_training_cases": 24,
+  "kept": [
+    {
+      "a_category": "config_state",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 6373,
+        "hits": 2262,
+        "hit_rate": 0.3549,
+        "median_delay_s": 1457.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "val": {
+        "cases": 50,
+        "hits": 43,
+        "hit_rate": 0.86,
+        "median_delay_s": 6.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "test": {
+        "cases": 49,
+        "hits": 48,
+        "hit_rate": 0.9796,
+        "median_delay_s": 13.0,
+        "own_line_is_alert_share": 0.0
+      }
+    },
+    {
+      "a_category": "resource_exhaustion",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 3805,
+        "hits": 2133,
+        "hit_rate": 0.5606,
+        "median_delay_s": 69.0,
+        "own_line_is_alert_share": 0.0731
+      },
+      "val": {
+        "cases": 5,
+        "hits": 4,
+        "hit_rate": 0.8,
+        "median_delay_s": 5.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "test": {
+        "cases": 48,
+        "hits": 48,
+        "hit_rate": 1.0,
+        "median_delay_s": 9.0,
+        "own_line_is_alert_share": 0.0
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "a_category": "auth_security",
+      "b_alert": "APPSEV",
+      "train": {
+        "cases": 18731,
+        "hits": 496,
+        "hit_rate": 0.0265,
+        "median_delay_s": 157.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "val": {
+        "cases": 13552,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0
+      },
+      "test": {
+        "cases": 4840,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.1686
+      }
+    },
+    {
+      "a_category": "config_state",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 6373,
+        "hits": 2262,
+        "hit_rate": 0.3549,
+        "median_delay_s": 1457.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "val": {
+        "cases": 50,
+        "hits": 43,
+        "hit_rate": 0.86,
+        "median_delay_s": 6.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "test": {
+        "cases": 49,
+        "hits": 48,
+        "hit_rate": 0.9796,
+        "median_delay_s": 13.0,
+        "own_line_is_alert_share": 0.0
+      }
+    },
+    {
+      "a_category": "info_other",
+      "b_alert": "KERNTERM",
+      "train": {
+        "cases": 533,
+        "hits": 69,
+        "hit_rate": 0.1295,
+        "median_delay_s": 847.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "val": {
+        "cases": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "median_delay_s": null,
+        "own_line_is_alert_share": null
+      },
+      "test": {
+        "cases": 0,
+        "hits": 0,
+        "hit_rate": null,
+        "median_delay_s": null,
+        "own_line_is_alert_share": null
+      }
+    },
+    {
+      "a_category": "job_scheduler",
+      "b_alert": "APPSEV",
+      "train": {
+        "cases": 18600,
+        "hits": 404,
+        "hit_rate": 0.0217,
+        "median_delay_s": 1653.0,
+        "own_line_is_alert_share": 0.0508
+      },
+      "val": {
+        "cases": 12044,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0027
+      },
+      "test": {
+        "cases": 7219,
+        "hits": 61,
+        "hit_rate": 0.0084,
+        "median_delay_s": 64.0,
+        "own_line_is_alert_share": 0.0
+      }
+    },
+    {
+      "a_category": "job_scheduler",
+      "b_alert": "APPUNAV",
+      "train": {
+        "cases": 18600,
+        "hits": 1536,
+        "hit_rate": 0.0826,
+        "median_delay_s": 76.0,
+        "own_line_is_alert_share": 0.0508
+      },
+      "val": {
+        "cases": 12044,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0027
+      },
+      "test": {
+        "cases": 7219,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0
+      }
+    },
+    {
+      "a_category": "kernel_system",
+      "b_alert": "KERNMICRO",
+      "train": {
+        "cases": 45105,
+        "hits": 520,
+        "hit_rate": 0.0115,
+        "median_delay_s": 51.0,
+        "own_line_is_alert_share": 0.012
+      },
+      "val": {
+        "cases": 1389,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0022
+      },
+      "test": {
+        "cases": 134385,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0001
+      }
+    },
+    {
+      "a_category": "kernel_system",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 45105,
+        "hits": 218,
+        "hit_rate": 0.0048,
+        "median_delay_s": 22.5,
+        "own_line_is_alert_share": 0.012
+      },
+      "val": {
+        "cases": 1389,
+        "hits": 43,
+        "hit_rate": 0.031,
+        "median_delay_s": 51.0,
+        "own_line_is_alert_share": 0.0022
+      },
+      "test": {
+        "cases": 134385,
+        "hits": 48,
+        "hit_rate": 0.0004,
+        "median_delay_s": 17.0,
+        "own_line_is_alert_share": 0.0001
+      }
+    },
+    {
+      "a_category": "kernel_system",
+      "b_alert": "KERNSTOR",
+      "train": {
+        "cases": 45105,
+        "hits": 4096,
+        "hit_rate": 0.0908,
+        "median_delay_s": 1046.0,
+        "own_line_is_alert_share": 0.012
+      },
+      "val": {
+        "cases": 1389,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0022
+      },
+      "test": {
+        "cases": 134385,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0001
+      }
+    },
+    {
+      "a_category": "kernel_system",
+      "b_alert": "KERNTERM",
+      "train": {
+        "cases": 45105,
+        "hits": 56,
+        "hit_rate": 0.0012,
+        "median_delay_s": 960.0,
+        "own_line_is_alert_share": 0.012
+      },
+      "val": {
+        "cases": 1389,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0022
+      },
+      "test": {
+        "cases": 134385,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0001
+      }
+    },
+    {
+      "a_category": "memory_error",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 35599,
+        "hits": 216,
+        "hit_rate": 0.0061,
+        "median_delay_s": 21.5,
+        "own_line_is_alert_share": 0.0056
+      },
+      "val": {
+        "cases": 9815,
+        "hits": 44,
+        "hit_rate": 0.0045,
+        "median_delay_s": 51.5,
+        "own_line_is_alert_share": 0.0068
+      },
+      "test": {
+        "cases": 9834,
+        "hits": 48,
+        "hit_rate": 0.0049,
+        "median_delay_s": 17.0,
+        "own_line_is_alert_share": 0.0033
+      }
+    },
+    {
+      "a_category": "memory_error",
+      "b_alert": "KERNSTOR",
+      "train": {
+        "cases": 35599,
+        "hits": 4108,
+        "hit_rate": 0.1154,
+        "median_delay_s": 896.0,
+        "own_line_is_alert_share": 0.0056
+      },
+      "val": {
+        "cases": 9815,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0068
+      },
+      "test": {
+        "cases": 9834,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0033
+      }
+    },
+    {
+      "a_category": "memory_error",
+      "b_alert": "KERNTERM",
+      "train": {
+        "cases": 35599,
+        "hits": 49,
+        "hit_rate": 0.0014,
+        "median_delay_s": 448.0,
+        "own_line_is_alert_share": 0.0056
+      },
+      "val": {
+        "cases": 9815,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0068
+      },
+      "test": {
+        "cases": 9834,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0033
+      }
+    },
+    {
+      "a_category": "network_comm",
+      "b_alert": "APPREAD",
+      "train": {
+        "cases": 27367,
+        "hits": 1018,
+        "hit_rate": 0.0372,
+        "median_delay_s": 89.0,
+        "own_line_is_alert_share": 0.6861
+      },
+      "val": {
+        "cases": 17029,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.6818
+      },
+      "test": {
+        "cases": 27856,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.918
+      }
+    },
+    {
+      "a_category": "network_comm",
+      "b_alert": "APPSEV",
+      "train": {
+        "cases": 27367,
+        "hits": 2460,
+        "hit_rate": 0.0899,
+        "median_delay_s": 218.0,
+        "own_line_is_alert_share": 0.6861
+      },
+      "val": {
+        "cases": 17029,
+        "hits": 172,
+        "hit_rate": 0.0101,
+        "median_delay_s": 699.0,
+        "own_line_is_alert_share": 0.6818
+      },
+      "test": {
+        "cases": 27856,
+        "hits": 70,
+        "hit_rate": 0.0025,
+        "median_delay_s": 1777.0,
+        "own_line_is_alert_share": 0.918
+      }
+    },
+    {
+      "a_category": "network_comm",
+      "b_alert": "KERNMNTF",
+      "train": {
+        "cases": 27367,
+        "hits": 108,
+        "hit_rate": 0.0039,
+        "median_delay_s": 19.0,
+        "own_line_is_alert_share": 0.6861
+      },
+      "val": {
+        "cases": 17029,
+        "hits": 1,
+        "hit_rate": 0.0001,
+        "median_delay_s": 764.0,
+        "own_line_is_alert_share": 0.6818
+      },
+      "test": {
+        "cases": 27856,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.918
+      }
+    },
+    {
+      "a_category": "network_comm",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 27367,
+        "hits": 1309,
+        "hit_rate": 0.0478,
+        "median_delay_s": 8.0,
+        "own_line_is_alert_share": 0.6861
+      },
+      "val": {
+        "cases": 17029,
+        "hits": 7,
+        "hit_rate": 0.0004,
+        "median_delay_s": 6.0,
+        "own_line_is_alert_share": 0.6818
+      },
+      "test": {
+        "cases": 27856,
+        "hits": 1,
+        "hit_rate": 0.0,
+        "median_delay_s": 1.0,
+        "own_line_is_alert_share": 0.918
+      }
+    },
+    {
+      "a_category": "process_crash",
+      "b_alert": "KERNMICRO",
+      "train": {
+        "cases": 19559,
+        "hits": 521,
+        "hit_rate": 0.0266,
+        "median_delay_s": 103.0,
+        "own_line_is_alert_share": 1.0
+      },
+      "val": {
+        "cases": 6208,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 1.0
+      },
+      "test": {
+        "cases": 51,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 1.0
+      }
+    },
+    {
+      "a_category": "process_crash",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 19559,
+        "hits": 198,
+        "hit_rate": 0.0101,
+        "median_delay_s": 546.0,
+        "own_line_is_alert_share": 1.0
+      },
+      "val": {
+        "cases": 6208,
+        "hits": 3,
+        "hit_rate": 0.0005,
+        "median_delay_s": 156.0,
+        "own_line_is_alert_share": 1.0
+      },
+      "test": {
+        "cases": 51,
+        "hits": 7,
+        "hit_rate": 0.1373,
+        "median_delay_s": 222.0,
+        "own_line_is_alert_share": 1.0
+      }
+    },
+    {
+      "a_category": "process_crash",
+      "b_alert": "KERNTERM",
+      "train": {
+        "cases": 19559,
+        "hits": 1612,
+        "hit_rate": 0.0824,
+        "median_delay_s": 962.0,
+        "own_line_is_alert_share": 1.0
+      },
+      "val": {
+        "cases": 6208,
+        "hits": 1,
+        "hit_rate": 0.0002,
+        "median_delay_s": 469.0,
+        "own_line_is_alert_share": 1.0
+      },
+      "test": {
+        "cases": 51,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 1.0
+      }
+    },
+    {
+      "a_category": "resource_exhaustion",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 3805,
+        "hits": 2133,
+        "hit_rate": 0.5606,
+        "median_delay_s": 69.0,
+        "own_line_is_alert_share": 0.0731
+      },
+      "val": {
+        "cases": 5,
+        "hits": 4,
+        "hit_rate": 0.8,
+        "median_delay_s": 5.0,
+        "own_line_is_alert_share": 0.0
+      },
+      "test": {
+        "cases": 48,
+        "hits": 48,
+        "hit_rate": 1.0,
+        "median_delay_s": 9.0,
+        "own_line_is_alert_share": 0.0
+      }
+    },
+    {
+      "a_category": "resource_exhaustion",
+      "b_alert": "KERNTERM",
+      "train": {
+        "cases": 3805,
+        "hits": 22,
+        "hit_rate": 0.0058,
+        "median_delay_s": 858.5,
+        "own_line_is_alert_share": 0.0731
+      },
+      "val": {
+        "cases": 5,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0
+      },
+      "test": {
+        "cases": 48,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.0
+      }
+    },
+    {
+      "a_category": "storage_io",
+      "b_alert": "KERNMNTF",
+      "train": {
+        "cases": 81168,
+        "hits": 6511,
+        "hit_rate": 0.0802,
+        "median_delay_s": 1473.0,
+        "own_line_is_alert_share": 0.9354
+      },
+      "val": {
+        "cases": 1808,
+        "hits": 5,
+        "hit_rate": 0.0028,
+        "median_delay_s": 360.0,
+        "own_line_is_alert_share": 0.9768
+      },
+      "test": {
+        "cases": 1629,
+        "hits": 261,
+        "hit_rate": 0.1602,
+        "median_delay_s": 414.0,
+        "own_line_is_alert_share": 0.9699
+      }
+    },
+    {
+      "a_category": "storage_io",
+      "b_alert": "KERNRTSP",
+      "train": {
+        "cases": 81168,
+        "hits": 2261,
+        "hit_rate": 0.0279,
+        "median_delay_s": 1107.0,
+        "own_line_is_alert_share": 0.9354
+      },
+      "val": {
+        "cases": 1808,
+        "hits": 43,
+        "hit_rate": 0.0238,
+        "median_delay_s": 5.0,
+        "own_line_is_alert_share": 0.9768
+      },
+      "test": {
+        "cases": 1629,
+        "hits": 48,
+        "hit_rate": 0.0295,
+        "median_delay_s": 12.0,
+        "own_line_is_alert_share": 0.9699
+      }
+    },
+    {
+      "a_category": "storage_io",
+      "b_alert": "KERNSTOR",
+      "train": {
+        "cases": 81168,
+        "hits": 4096,
+        "hit_rate": 0.0505,
+        "median_delay_s": 1185.0,
+        "own_line_is_alert_share": 0.9354
+      },
+      "val": {
+        "cases": 1808,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.9768
+      },
+      "test": {
+        "cases": 1629,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "median_delay_s": null,
+        "own_line_is_alert_share": 0.9699
+      }
+    }
+  ],
+  "triggers_table": {
+    "path": "ui/bgl_pattern_triggers.parquet",
+    "rows": 154,
+    "columns": [
+      "node",
+      "t",
+      "a_cat"
+    ],
+    "label_columns": [],
+    "categories": [
+      "config_state",
+      "resource_exhaustion"
+    ]
+  },
+  "notes": [
+    "own_line_is_alert_share is a reference only (it reads labels): the share of cases whose own line was already an alert line, in which case the warning comes after an incident has started",
+    "the validation hit rate chose the pairs, so it is optimistic; the test hit rate was not used for any choice"
+  ],
+  "seconds": 0.9
+}

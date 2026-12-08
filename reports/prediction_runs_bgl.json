@@ -1,0 +1,317 @@
+{
+  "warned_kernterm": {
+    "case": {
+      "onset": 1127264480,
+      "end": 1127265928,
+      "lines": 514,
+      "label": "KERNTERM",
+      "first_line_no": 3475490,
+      "lead_min": 111.0
+    },
+    "asof": 1127260800,
+    "asof_utc": "2005-09-21 00:00",
+    "status": "ok",
+    "headline": "High risk (0.26) of a new incident within 2 h: crashes / restarts, spreading across nodes",
+    "findings": [
+      "High risk (0.26) of a new incident within 2 h; confidence moderate: 12% of 415 past High forecasts were followed by an incident within 120 min (all samples: 7%)",
+      "Risk patterns: Crashes / restarts (Process crashes (6 h): 4,324\u00d7 usual), Spreading across nodes (Nodes with auth failures: 0.9\u00d7 usual), Increasing latency (timeouts) (Timeouts (6 h): 507\u00d7 usual)",
+      "Consistent with active incident(s): Memory errors (G19219), Timeouts (G19214)",
+      "1 alarm episode(s) in this window, latest from 18:00"
+    ],
+    "tier": "High",
+    "probability": 0.2621,
+    "confidence": "12% of 415 past High forecasts were followed by an incident within 120 min (all samples: 7%)",
+    "patterns": [
+      "Crashes / restarts",
+      "Spreading across nodes",
+      "Increasing latency (timeouts)"
+    ],
+    "time_to_incident": "High risk of a new incident within 2 h",
+    "consistency": {
+      "replay_raw": 0.191193,
+      "recomputed_raw": 0.191193,
+      "match": true,
+      "replay_tier": "High",
+      "tier_match": true
+    },
+    "watchlist_at": 1127257200,
+    "watchlist_period": null,
+    "watchlist_top3": [],
+    "watch_after_asof": false,
+    "tools": [
+      [
+        "risk_brief",
+        "ok",
+        "30m Low, 60m Low, 120m High, 360m Medium"
+      ],
+      [
+        "risk_series",
+        "ok",
+        "71 forecasts, 1 alarm episode(s)"
+      ],
+      [
+        "risk_at",
+        "ok",
+        "High p=0.262"
+      ],
+      [
+        "node_watchlist",
+        "ok",
+        "before the validation period: the node model was trained on this period"
+      ],
+      [
+        "pattern_warnings",
+        "ok",
+        "before the validation period: the pairs were counted on this period"
+      ]
+    ],
+    "seconds": 1.7
+  },
+  "warned": {
+    "case": {
+      "onset": 1132912056,
+      "end": 1132912234,
+      "lines": 1022,
+      "label": "APPSEV",
+      "first_line_no": 4282420,
+      "lead_min": 118.0
+    },
+    "asof": 1132908300,
+    "asof_utc": "2005-11-25 08:45",
+    "status": "ok",
+    "headline": "Medium risk (0.14) of a new incident within 2 h: spreading across nodes, behaviour change",
+    "findings": [
+      "Medium risk (0.14) of a new incident within 2 h; confidence moderate: 12% of 3,028 past Medium forecasts were followed by an incident within 120 min (all samples: 7%)",
+      "Node watchlist (experimental), next 24 h: R26-M0-N0-I:J18-U11 (High; 43% on test, 8% on validation), R52-M0-N2-C:J13-U11 (Low; 3% on test, 2% on validation), R44-M1-N4-C:J04-U01 (Low; 3% on test, 2% on validation)",
+      "Risk patterns: Spreading across nodes (Nodes with kernel errors: 0.7\u00d7 usual), Behaviour change (Error-meaning drift: 0.843), Resource saturation (Resource exhaustion (1 h): 0.8\u00d7 usual)",
+      "Across horizons: Medium risk of a new incident within 30 min"
+    ],
+    "tier": "Medium",
+    "probability": 0.1427,
+    "confidence": "12% of 3,028 past Medium forecasts were followed by an incident within 120 min (all samples: 7%)",
+    "patterns": [
+      "Spreading across nodes",
+      "Behaviour change",
+      "Resource saturation"
+    ],
+    "time_to_incident": "Medium risk of a new incident within 30 min",
+    "consistency": {
+      "replay_raw": 0.115161,
+      "recomputed_raw": 0.115161,
+      "match": true,
+      "replay_tier": "Medium",
+      "tier_match": true
+    },
+    "watchlist_at": 1132905600,
+    "watchlist_period": "test",
+    "watchlist_top3": [
+      [
+        "R26-M0-N0-I:J18-U11",
+        "High",
+        0.4346,
+        0.0784,
+        [
+          "14,494 error-like lines in the last 7 days",
+          "error categories in the last 24 h: 1"
+        ]
+      ],
+      [
+        "R52-M0-N2-C:J13-U11",
+        "Low",
+        0.0285,
+        0.0207,
+        [
+          "error categories in the last 24 h: 1",
+          "63 error-like lines in the last 7 days"
+        ]
+      ],
+      [
+        "R44-M1-N4-C:J04-U01",
+        "Low",
+        0.0285,
+        0.0207,
+        [
+          "error categories in the last 24 h: 1",
+          "40 error-like lines in the last 7 days"
+        ]
+      ]
+    ],
+    "watch_after_asof": false,
+    "tools": [
+      [
+        "risk_brief",
+        "ok",
+        "30m Medium, 60m Low, 120m Medium, 360m Low"
+      ],
+      [
+        "risk_series",
+        "ok",
+        "47 forecasts, 1 alarm episode(s)"
+      ],
+      [
+        "risk_at",
+        "ok",
+        "Medium p=0.143"
+      ],
+      [
+        "node_watchlist",
+        "ok",
+        "10 nodes"
+      ],
+      [
+        "pattern_warnings",
+        "ok",
+        "0 warning(s)"
+      ]
+    ],
+    "seconds": 0.3
+  },
+  "missed": {
+    "case": {
+      "onset": 1127159870,
+      "end": 1127160211,
+      "lines": 17,
+      "label": "KERNNOETH",
+      "first_line_no": 3391659
+    },
+    "asof": 1127156100,
+    "asof_utc": "2005-09-19 18:55",
+    "status": "empty",
+    "headline": "No forecast at this moment (outside the evaluated replay window)",
+    "findings": [],
+    "tier": null,
+    "probability": null,
+    "confidence": null,
+    "patterns": [],
+    "time_to_incident": null,
+    "consistency": null,
+    "watchlist_at": 1127152800,
+    "watchlist_period": null,
+    "watchlist_top3": [],
+    "watch_after_asof": false,
+    "tools": [
+      [
+        "risk_brief",
+        "ok",
+        "30m n/a, 60m n/a, 120m n/a, 360m n/a"
+      ],
+      [
+        "risk_series",
+        "ok",
+        "0 forecasts, 0 alarm episode(s)"
+      ],
+      [
+        "risk_at",
+        "ok",
+        "unavailable"
+      ],
+      [
+        "node_watchlist",
+        "ok",
+        "before the validation period: the node model was trained on this period"
+      ],
+      [
+        "pattern_warnings",
+        "ok",
+        "before the validation period: the pairs were counted on this period"
+      ]
+    ],
+    "seconds": 0.0
+  },
+  "false_alarm": {
+    "case": {
+      "at": 1130550900,
+      "tier": "Medium",
+      "probability": 0.082
+    },
+    "asof": 1130550900,
+    "asof_utc": "2005-10-29 01:55",
+    "status": "ok",
+    "headline": "Medium risk (0.10) of a new incident within 2 h: spreading across nodes, error spike",
+    "findings": [
+      "Medium risk (0.10) of a new incident within 2 h; confidence moderate: 12% of 3,028 past Medium forecasts were followed by an incident within 120 min (all samples: 7%)",
+      "Node watchlist (experimental), next 24 h: R25-M0-ND-C:J04-U11 (Medium; 46% on test, 4% on validation), R63-M1-NE-C:J09-U01 (Medium; 46% on test, 4% on validation), R00-M0-N0-C:J05-U11 (Medium; 46% on test, 4% on validation)",
+      "Risk patterns: Spreading across nodes (Nodes with network errors: 0.2\u00d7 usual), Error spike (Fatal lines (1 h): 0.2\u00d7 usual), Behaviour change (Category mix: entropy 0.31)",
+      "Consistent with active incident(s): Network errors (G34392)"
+    ],
+    "tier": "Medium",
+    "probability": 0.0952,
+    "confidence": "12% of 3,028 past Medium forecasts were followed by an incident within 120 min (all samples: 7%)",
+    "patterns": [
+      "Spreading across nodes",
+      "Error spike",
+      "Behaviour change"
+    ],
+    "time_to_incident": "Medium risk of a new incident within 2 h",
+    "consistency": {
+      "replay_raw": 0.148049,
+      "recomputed_raw": 0.148049,
+      "match": true,
+      "replay_tier": "Medium",
+      "tier_match": true
+    },
+    "watchlist_at": 1130547600,
+    "watchlist_period": "val",
+    "watchlist_top3": [
+      [
+        "R25-M0-ND-C:J04-U11",
+        "Medium",
+        0.4573,
+        0.0377,
+        [
+          "error categories in the last 24 h: 5",
+          "error categories not seen in the week before: 5"
+        ]
+      ],
+      [
+        "R63-M1-NE-C:J09-U01",
+        "Medium",
+        0.4573,
+        0.0377,
+        [
+          "error categories in the last 24 h: 2",
+          "last error-like line 5 h ago"
+        ]
+      ],
+      [
+        "R00-M0-N0-C:J05-U11",
+        "Medium",
+        0.4573,
+        0.0377,
+        [
+          "error categories in the last 24 h: 5",
+          "error categories not seen in the week before: 5"
+        ]
+      ]
+    ],
+    "watch_after_asof": false,
+    "tools": [
+      [
+        "risk_brief",
+        "ok",
+        "30m Low, 60m Low, 120m Medium, 360m Low"
+      ],
+      [
+        "risk_series",
+        "ok",
+        "66 forecasts, 1 alarm episode(s)"
+      ],
+      [
+        "risk_at",
+        "ok",
+        "Medium p=0.095"
+      ],
+      [
+        "node_watchlist",
+        "ok",
+        "10 nodes"
+      ],
+      [
+        "pattern_warnings",
+        "ok",
+        "0 warning(s)"
+      ]
+    ],
+    "seconds": 0.2
+  }
+}

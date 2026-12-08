@@ -681,41 +681,62 @@ def _episodes(e: np.ndarray, alarm: np.ndarray, prob: np.ndarray, merge_s: int =
             for g in np.split(idx, cuts)]
 
 
-def risk_series(system: str, H: int, lo: int, hi: int, asof: int | None, max_points: int = 6000) -> dict:
-    df, meta = replay(system, H)
-    end = hi if asof is None else min(hi, asof)
-    sub = df.filter((pl.col("e") >= lo) & (pl.col("e") <= end))
-    e, p, al, fold = (sub[c].to_numpy() for c in ("e", "prob", "alarm", "fold"))
-    tier = sub["tier"].to_list()
-    eps = _episodes(e, al, p)
-    if e.size > max_points:                     # keep the per-bucket maximum (peaks matter for risk)
-        step = math.ceil(e.size / max_points)
-        k = np.arange(e.size) // step
-        order = np.lexsort((-p, k))
-        first = order[np.r_[True, np.diff(k[order]) != 0]]
-        first.sort()
-        e, p, fold = e[first], p[first], fold[first]
-        tier = [tier[i] for i in first]
-    thresholds = []
-    for f in meta["folds"]:
-        a, b = max(f["test"][0], lo), min(f["test"][1], end)
-        if a < b:
-            thresholds.append({"fold": f["fold"], "start": a, "end": b, "high": f["thr_prob"]["0.5"],
-                               "medium": f["thr_prob"]["2.0"], "alarm": f["thr_prob"]["1.0"]})
-    ons = []
-    ae = df.filter(pl.col("alarm"))["e"].to_numpy()
-    for o in meta["onsets"]:
-        t = o["onset"]
-        if not (lo <= t <= hi) or (asof is not None and t >= asof):
+def _peaks_only(times: np.ndarray, probs: np.ndarray, folds: np.ndarray, tiers: list, max_points: int):
+    """Thin a long series to about max_points by keeping the highest forecast of each bucket (peaks matter for
+    risk), in time order."""
+    step = math.ceil(times.size / max_points)
+    bucket = np.arange(times.size) // step
+    order = np.lexsort((-probs, bucket))
+    first = order[np.r_[True, np.diff(bucket[order]) != 0]]
+    first.sort()
+    return times[first], probs[first], folds[first], [tiers[i] for i in first]
+
+
+def _fold_thresholds(meta: dict, start: int, until: int) -> list[dict]:
+    """The tier and alarm cut-offs of every fold whose test period overlaps [start, until]."""
+    out = []
+    for fold in meta["folds"]:
+        lo, hi = max(fold["test"][0], start), min(fold["test"][1], until)
+        if lo < hi:
+            out.append({"fold": fold["fold"], "start": lo, "end": hi, "high": fold["thr_prob"]["0.5"],
+                        "medium": fold["thr_prob"]["2.0"], "alarm": fold["thr_prob"]["1.0"]})
+    return out
+
+
+def _onsets(replay_rows: pl.DataFrame, meta: dict, horizon: int, start: int, end: int, asof: int | None) -> list[dict]:
+    """Benchmark incident onsets in [start, end] before asof, each with whether an alarm came within one horizon
+    before it. An incident's end and size are given only once it is over at asof."""
+    alarm_times = replay_rows.filter(pl.col("alarm"))["e"].to_numpy()
+    out = []
+    for incident in meta["onsets"]:
+        onset = incident["onset"]
+        if not (start <= onset <= end) or (asof is not None and onset >= asof):
             continue
-        a_lo, a_hi = np.searchsorted(ae, t - H * 60, "left"), np.searchsorted(ae, t, "left")
-        row = {"onset": t, "label": o["label"], "first_line_no": o["first_line_no"],
-               "warned": bool(a_hi > a_lo), "lead_min": round((t - int(ae[a_lo])) / 60, 1) if a_hi > a_lo else None}
-        if asof is None or o["end"] < asof:
-            row.update({"end": o["end"], "lines": o["lines"]})
-        ons.append(row)
-    return {"system": system, "horizon_min": H, "model": MODEL, "e": e.tolist(), "prob": np.round(p, 4).tolist(),
-            "fold": fold.tolist(), "tier": tier, "alarm_episodes": eps, "thresholds": thresholds, "onsets": ons,
+        lo = np.searchsorted(alarm_times, onset - horizon * 60, "left")
+        hi = np.searchsorted(alarm_times, onset, "left")
+        warned = hi > lo
+        row = {"onset": onset, "label": incident["label"], "first_line_no": incident["first_line_no"],
+               "warned": bool(warned), "lead_min": round((onset - int(alarm_times[lo])) / 60, 1) if warned else None}
+        if asof is None or incident["end"] < asof:
+            row.update({"end": incident["end"], "lines": incident["lines"]})
+        out.append(row)
+    return out
+
+
+def risk_series(system: str, horizon: int, start: int, end: int, asof: int | None, max_points: int = 6000) -> dict:
+    """Replay forecasts in [start, end] up to asof, with alarm episodes, fold cut-offs and benchmark onsets."""
+    replay_rows, meta = replay(system, horizon)
+    until = end if asof is None else min(end, asof)
+    window = replay_rows.filter((pl.col("e") >= start) & (pl.col("e") <= until))
+    times, probs, alarms, folds = (window[c].to_numpy() for c in ("e", "prob", "alarm", "fold"))
+    tiers = window["tier"].to_list()
+    episodes = _episodes(times, alarms, probs)
+    if times.size > max_points:
+        times, probs, folds, tiers = _peaks_only(times, probs, folds, tiers, max_points)
+    return {"system": system, "horizon_min": horizon, "model": MODEL, "e": times.tolist(),
+            "prob": np.round(probs, 4).tolist(), "fold": folds.tolist(), "tier": tiers, "alarm_episodes": episodes,
+            "thresholds": _fold_thresholds(meta, start, until),
+            "onsets": _onsets(replay_rows, meta, horizon, start, end, asof),
             "window": meta["window"], "asof": asof,
             "note": "gaps = no eligible forecast sample (no logs in the last hour, or inside an ongoing incident)"}
 
@@ -805,103 +826,137 @@ def _signed_drivers(names, contrib, x, top_pos: int = 6, top_neg: int = 3) -> li
     return pos + neg
 
 
-def risk_patterns(names, contrib, x, top: int = 3) -> list[dict]:
+def risk_patterns(names: list[str], contrib: np.ndarray, x: np.ndarray, top: int = 3) -> list[dict]:
     """Group the positive SHAP contributions by risk pattern (error spike, resource saturation, ...)."""
-    acc: dict[str, dict] = {}
-    for k, n in enumerate(names):
-        c = float(contrib[k])
-        if c <= 0:
+    by_pattern: dict[str, dict] = {}
+    for k, name in enumerate(names):
+        contribution = float(contrib[k])
+        if contribution <= 0:
             continue
-        pat = "drift" if n.startswith(("sem_pc", "err_pc")) else pattern_of(n)
-        if pat is None:
+        is_embedding = name.startswith(("sem_pc", "err_pc"))
+        pattern = "drift" if is_embedding else pattern_of(name)
+        if pattern is None:
             continue
-        a = acc.setdefault(pat, {"pattern": pat, "name": PATTERNS[pat], "contribution": 0.0, "top": None, "_c": 0.0})
-        a["contribution"] += c
-        if c > a["_c"] and not n.startswith(("sem_pc", "err_pc")):
-            a["_c"] = c
-            sh, vt = short_feature(n, float(x[k]))
-            a["top"] = f"{sh}: {vt}"
-    tot = sum(a["contribution"] for a in acc.values()) or 1.0
-    out = sorted(acc.values(), key=lambda a: -a["contribution"])[:top]
-    for a in out:
-        a.pop("_c")
-        a["share"] = round(a["contribution"] / tot, 3)
-        a["contribution"] = round(a["contribution"], 4)
-        if a["top"] is None:
-            a["top"] = "what the messages say (embedding summary)"
+        group = by_pattern.setdefault(pattern, {"pattern": pattern, "name": PATTERNS[pattern], "contribution": 0.0,
+                                                "top": None, "_largest": 0.0})
+        group["contribution"] += contribution
+        if contribution > group["_largest"] and not is_embedding:
+            group["_largest"] = contribution
+            short, value_text = short_feature(name, float(x[k]))
+            group["top"] = f"{short}: {value_text}"
+    total = sum(g["contribution"] for g in by_pattern.values()) or 1.0
+    out = sorted(by_pattern.values(), key=lambda g: -g["contribution"])[:top]
+    for group in out:
+        group.pop("_largest")
+        group["share"] = round(group["contribution"] / total, 3)
+        group["contribution"] = round(group["contribution"], 4)
+        if group["top"] is None:
+            group["top"] = "what the messages say (embedding summary)"
     return out
 
 
 @lru_cache(maxsize=16)
-def tier_stats(system: str, H: int) -> dict:
-    """How often each tier was followed by an incident within H, over the whole out-of-sample replay (test folds)."""
-    df, _ = replay(system, H)
-    base = float(df["y"].mean())
-    out = {"base_rate": round(base, 4), "samples": df.height, "tiers": {}}
-    for r in df.group_by("tier").agg(pl.len().alias("n"), pl.col("y").mean().alias("hit")).iter_rows(named=True):
-        out["tiers"][r["tier"]] = {"n": int(r["n"]), "hit_rate": round(float(r["hit"]), 4),
-                                   "lift": round(float(r["hit"]) / base, 2) if base else None}
+def tier_stats(system: str, horizon: int) -> dict:
+    """How often each tier was followed by an incident within the horizon, over the whole out-of-sample replay
+    (test folds)."""
+    replay_rows, _ = replay(system, horizon)
+    base_rate = float(replay_rows["y"].mean())
+    out = {"base_rate": round(base_rate, 4), "samples": replay_rows.height, "tiers": {}}
+    per_tier = replay_rows.group_by("tier").agg(pl.len().alias("n"), pl.col("y").mean().alias("hit"))
+    for row in per_tier.iter_rows(named=True):
+        out["tiers"][row["tier"]] = {"n": int(row["n"]), "hit_rate": round(float(row["hit"]), 4),
+                                     "lift": round(float(row["hit"]) / base_rate, 2) if base_rate else None}
     return out
 
 
-def confidence_of(system: str, H: int, tier: str) -> dict:
-    ts = tier_stats(system, H)
-    t = ts["tiers"].get(tier)
-    if not t:
+LIFT_STRONG = 2       # a tier followed by incidents at least twice as often as an average sample
+LIFT_MODERATE = 1.3   # at least 30 % more often than average; below that the tier adds little
+
+
+def confidence_of(system: str, horizon: int, tier: str) -> dict:
+    """Confidence of a forecast tier: how often past forecasts at that tier were followed by an incident."""
+    stats = tier_stats(system, horizon)
+    measured = stats["tiers"].get(tier)
+    if not measured:
         return {"kind": "forecast", "level": "Not measured", "text": "no past forecasts at this tier"}
-    lvl = "Strong" if t["lift"] and t["lift"] >= 2 else "Moderate" if t["lift"] and t["lift"] >= 1.3 else "Weak"
-    return {"kind": "forecast", "level": lvl, "hit_rate": t["hit_rate"], "base_rate": ts["base_rate"], "n": t["n"],
-            "lift": t["lift"],
-            "text": (f"{t['hit_rate']:.0%} of {t['n']:,} past {tier} forecasts were followed by an incident within "
-                     f"{H} min (all samples: {ts['base_rate']:.0%})")}
+    lift = measured["lift"]
+    level = "Strong" if lift and lift >= LIFT_STRONG else "Moderate" if lift and lift >= LIFT_MODERATE else "Weak"
+    text = (f"{measured['hit_rate']:.0%} of {measured['n']:,} past {tier} forecasts were followed by an incident "
+            f"within {horizon} min (all samples: {stats['base_rate']:.0%})")
+    return {"kind": "forecast", "level": level, "hit_rate": measured["hit_rate"], "base_rate": stats["base_rate"],
+            "n": measured["n"], "lift": lift, "text": text}
 
 
-def risk_at(system: str, H: int, t: int) -> dict:
-    """Forecast and its explanation at time t, from the same fold model, calibrator and thresholds as the replay."""
-    df, meta = replay(system, H)
-    e_all = df["e"].to_numpy()
-    i = int(np.searchsorted(e_all, t, "right") - 1)
-    if i < 0 or t - int(e_all[i]) >= 2 * BIN:
-        prev = None if i < 0 else int(e_all[i])
-        return {"available": False, "system": system, "horizon_min": H, "at": t, "previous_sample": prev,
-                "reason": ("outside the evaluated replay window" if t < meta["window"][0] or t >= meta["window"][1] else
-                           "no eligible forecast sample here (no logs in the last hour, or an incident already ongoing)")}
-    row = df.row(i, named=True)
-    art = fold_art(system, H, int(row["fold"]))
-    d = sysdata(system)
+def _no_forecast(system: str, horizon: int, t: int, previous: int | None, window: list[int]) -> dict:
+    """Why there is no forecast at t, with the last sample before it."""
+    outside = t < window[0] or t >= window[1]
+    reason = ("outside the evaluated replay window" if outside else
+              "no eligible forecast sample here (no logs in the last hour, or an incident already ongoing)")
+    return {"available": False, "system": system, "horizon_min": horizon, "at": t, "previous_sample": previous,
+            "reason": reason}
+
+
+def _recompute(system: str, fold_model: dict, sample_time: int):
+    """Feature row, feature names, raw score, per-feature contributions (mean over the fold's boosters) and bias
+    of the fold model at one replay sample."""
     from lp2.data import matrix
-    j = int(np.searchsorted(d.col("e"), row["e"]))
-    X, names = matrix(d, art["fs"], np.array([j]), art["pca"])
-    raw = float(art["est"].predict(X)[0])
-    contrib = np.mean([est.booster_.predict(X, pred_contrib=True)[0] for est in art["est"].ests], axis=0)
-    bias, contrib = float(contrib[-1]), contrib[:-1]
-    prob = float(calibrate(art, raw)[0])
-    ev = evidence(system, int(row["e"]))
-    drivers = _signed_drivers(names, contrib, X[0])
-    patterns = risk_patterns(names, contrib, X[0])
-    cats, seen, recs = [r["category"] for r in ev], set(), []
-    cats += [r["category"] for r in drivers if r["category"] and r["contribution"] > 0]
-    for c in cats:
-        if c in ACTIONS and c not in seen and c != "info_other":
-            seen.add(c)
-            recs.append({"category": c, "action": ACTIONS[c][0], "checks": ACTIONS[c][1],
-                         "next_action": NEXT_ACTION.get(c)})
-    f = next(x for x in meta["folds"] if x["fold"] == row["fold"])
-    tier = tier_of(art, raw)
-    return {"available": True, "system": system, "horizon_min": H, "at": int(row["e"]),
-            "model": {"id": f"{MODEL} rolling fold {row['fold'] + 1} of {len(meta['folds'])}", "name": "LightGBM, universal + semantic features",
-                      "fold": int(row["fold"]), "trained_on": f["train"], "validated_on": f["val"], "serves": f["test"]},
-            "probability": round(prob, 4), "raw_score": round(raw, 6), "tier": tier,
-            "confidence": confidence_of(system, H, tier), "patterns": patterns,
-            "alarm": bool(raw >= art["thr"][1.0]),
-            "thresholds": {"high_prob": f["thr_prob"]["0.5"], "medium_prob": f["thr_prob"]["2.0"], "alarm_prob": f["thr_prob"]["1.0"],
-                           "high_raw": f["thr_raw"]["0.5"], "medium_raw": f["thr_raw"]["2.0"]},
+    data = sysdata(system)
+    position = int(np.searchsorted(data.col("e"), sample_time))
+    X, names = matrix(data, fold_model["fs"], np.array([position]), fold_model["pca"])
+    raw = float(fold_model["est"].predict(X)[0])
+    contributions = np.mean([est.booster_.predict(X, pred_contrib=True)[0] for est in fold_model["est"].ests], axis=0)
+    return X, names, raw, contributions[:-1], float(contributions[-1])
+
+
+def _recommendations(evidence_rows: list[dict], drivers: list[dict], top: int = 3) -> list[dict]:
+    """One action per category of the evidence, then of the positive drivers (info_other has none)."""
+    categories = [r["category"] for r in evidence_rows]
+    categories += [r["category"] for r in drivers if r["category"] and r["contribution"] > 0]
+    seen, out = set(), []
+    for category in categories:
+        if category in ACTIONS and category not in seen and category != "info_other":
+            seen.add(category)
+            out.append({"category": category, "action": ACTIONS[category][0], "checks": ACTIONS[category][1],
+                        "next_action": NEXT_ACTION.get(category)})
+    return out[:top]
+
+
+def _model_and_thresholds(fold: dict, n_folds: int) -> tuple[dict, dict]:
+    """Which fold model served the sample, and its cut-offs as probabilities and raw scores."""
+    model = {"id": f"{MODEL} rolling fold {fold['fold'] + 1} of {n_folds}", "name": "LightGBM, universal + semantic features",
+             "fold": int(fold["fold"]), "trained_on": fold["train"], "validated_on": fold["val"], "serves": fold["test"]}
+    thresholds = {"high_prob": fold["thr_prob"]["0.5"], "medium_prob": fold["thr_prob"]["2.0"],
+                  "alarm_prob": fold["thr_prob"]["1.0"], "high_raw": fold["thr_raw"]["0.5"],
+                  "medium_raw": fold["thr_raw"]["2.0"]}
+    return model, thresholds
+
+
+def risk_at(system: str, horizon: int, t: int) -> dict:
+    """Forecast and its explanation at time t, from the same fold model, calibrator and thresholds as the replay."""
+    replay_rows, meta = replay(system, horizon)
+    times = replay_rows["e"].to_numpy()
+    i = int(np.searchsorted(times, t, "right") - 1)
+    if i < 0 or t - int(times[i]) >= 2 * BIN:
+        return _no_forecast(system, horizon, t, None if i < 0 else int(times[i]), meta["window"])
+    row = replay_rows.row(i, named=True)
+    fold_model = fold_art(system, horizon, int(row["fold"]))
+    X, names, raw, contributions, bias = _recompute(system, fold_model, row["e"])
+    evidence_rows = evidence(system, int(row["e"]))
+    drivers = _signed_drivers(names, contributions, X[0])
+    fold = next(x for x in meta["folds"] if x["fold"] == row["fold"])
+    model, thresholds = _model_and_thresholds(fold, len(meta["folds"]))
+    tier = tier_of(fold_model, raw)
+    return {"available": True, "system": system, "horizon_min": horizon, "at": int(row["e"]), "model": model,
+            "probability": round(float(calibrate(fold_model, raw)[0]), 4), "raw_score": round(raw, 6), "tier": tier,
+            "confidence": confidence_of(system, horizon, tier),
+            "patterns": risk_patterns(names, contributions, X[0]),
+            "alarm": bool(raw >= fold_model["thr"][1.0]), "thresholds": thresholds,
             "consistency": {"replay_raw": round(float(row["raw"]), 6), "recomputed_raw": round(raw, 6),
                             "match": bool(abs(raw - float(row["raw"])) < 1e-6),
-                            "replay_tier": row["tier"], "tier_match": row["tier"] == tier_of(art, raw)},
+                            "replay_tier": row["tier"], "tier_match": row["tier"] == tier_of(fold_model, raw)},
             "shap": {"base_value": round(bias, 4), "units": "contribution to the model's raw score (log-odds, before calibration)",
                      "drivers": drivers},
-            "evidence": ev, "recommendations": recs[:3],
+            "evidence": evidence_rows, "recommendations": _recommendations(evidence_rows, drivers),
             "scope": "system-level forecast of a new incident onset within the horizon; not a node, fault type or countdown"}
 
 
@@ -1034,25 +1089,35 @@ def actions(system: str, H: int, asof: int, lo: int | None = None) -> dict:
                     "for an operator; nothing is changed automatically."}
 
 
+def _brief_row(horizon: int, risk: dict) -> dict:
+    """One horizon of the brief: tier, probability, top pattern and top driver."""
+    if not risk["available"]:
+        return {"horizon_min": horizon, "available": False, "reason": risk["reason"]}
+    positive = [d for d in risk["shap"]["drivers"] if d["contribution"] > 0]
+    return {"horizon_min": horizon, "available": True, "at": risk["at"], "tier": risk["tier"],
+            "probability": risk["probability"], "alarm": risk["alarm"],
+            "pattern": risk["patterns"][0]["name"] if risk["patterns"] else None,
+            "top_driver": f"{positive[0]['short']}: {positive[0]['value_text']}" if positive else None,
+            "confidence": risk["confidence"]}
+
+
+def _time_to_incident(rows: list[dict]) -> dict | None:
+    """The first horizon at High, else the first at Medium; Low when every available horizon is below Medium."""
+    available = [x for x in rows if x["available"]]
+    first = (next((x for x in available if x["tier"] == "High"), None)
+             or next((x for x in available if x["tier"] == "Medium"), None))
+    if first:
+        return {"tier": first["tier"], "within_min": first["horizon_min"],
+                "text": f"{first['tier']} risk of a new incident within {_dur(first['horizon_min'])}"}
+    if available:
+        return {"tier": "Low", "within_min": None, "text": "no horizon above its Medium threshold"}
+    return None
+
+
 def risk_brief(system: str, t: int) -> dict:
     """Forecast at every horizon at once (time-to-incident view) with the top risk pattern of each."""
-    rows = []
-    for H in available_horizons(system):
-        r = risk_at(system, H, t)
-        if not r["available"]:
-            rows.append({"horizon_min": H, "available": False, "reason": r["reason"]})
-            continue
-        pos = [d for d in r["shap"]["drivers"] if d["contribution"] > 0]
-        rows.append({"horizon_min": H, "available": True, "at": r["at"], "tier": r["tier"], "probability": r["probability"],
-                     "alarm": r["alarm"], "pattern": r["patterns"][0]["name"] if r["patterns"] else None,
-                     "top_driver": f"{pos[0]['short']}: {pos[0]['value_text']}" if pos else None,
-                     "confidence": r["confidence"]})
-    ok = [x for x in rows if x["available"]]
-    first = next((x for x in ok if x["tier"] == "High"), None) or next((x for x in ok if x["tier"] == "Medium"), None)
-    tti = ({"tier": first["tier"], "within_min": first["horizon_min"],
-            "text": f"{first['tier']} risk of a new incident within {_dur(first['horizon_min'])}"} if first else
-           {"tier": "Low", "within_min": None, "text": "no horizon above its Medium threshold"} if ok else None)
-    return {"system": system, "t": t, "horizons": rows, "time_to_incident": tti,
+    rows = [_brief_row(horizon, risk_at(system, horizon, t)) for horizon in available_horizons(system)]
+    return {"system": system, "t": t, "horizons": rows, "time_to_incident": _time_to_incident(rows),
             "note": "one calibrated model per horizon; probabilities of different horizons come from different models"}
 
 
@@ -1205,3 +1270,109 @@ def meta() -> dict:
         out["systems"].append(info)
     out["systems"].append({"id": "hadoop", "name": NAMES["hadoop"], "rootcause_only": True})
     return out
+
+
+# ------------------------------------------------------------------ node watchlist (lp2/noderisk.py, BGL only)
+@lru_cache(maxsize=1)
+def _noderisk_table() -> pl.DataFrame:
+    from lp2.noderisk import TABLE_PATH
+    return pl.read_parquet(TABLE_PATH).sort(["t", "rank"])
+
+
+@lru_cache(maxsize=1)
+def _noderisk_report() -> dict:
+    from lp2.noderisk import REPORT_PATH
+    return json.loads(REPORT_PATH.read_text(encoding="utf-8"))
+
+
+def _watchlist_reason(at: int, table: pl.DataFrame) -> str:
+    """Why the watchlist is empty at hour `at`."""
+    if at < int(table["t"].min()):
+        return "before the validation period: the node model was trained on this period"
+    if at > int(table["t"].max()):
+        return "after the end of the data"
+    return "no node had a line in the previous 7 days"
+
+
+def _watchlist_node(system: str, row: dict, tiers: dict) -> dict:
+    """One ranked node with its location, tier, the tier's measured hit rates and two reasons."""
+    tier = tiers[row["tier"]]
+    return {"rank": int(row["rank"]), "node": row["node"], "midplane": row["midplane"],
+            "location": f"{row['midplane']} (rack {location_of(system, row['node'])})",
+            "tier": row["tier"], "score": round(float(row["score"]), 4),
+            "hit_rate": tier["hit_rate_test"], "hit_rate_val": tier["hit_rate_val"],
+            "reasons": [x for x in (row["reason1"], row["reason2"]) if x],
+            "err_1h": int(row["err_1h"]), "err_24h": int(row["err_24h"])}
+
+
+def node_watchlist(system: str, asof: int, top: int = 10) -> dict:
+    """Nodes most likely to raise an alert in the next 24 h, as ranked at the last full hour strictly before asof.
+    Every number in a row was computed from lines at or before that hour; the table holds no label column."""
+    _check(system)
+    if system != "bgl":
+        return {"available": False, "system": system, "asof": asof, "reason": "the node watchlist is built for BGL only"}
+    from lp2.noderisk import HOUR, HORIZON_H
+    table, report = _noderisk_table(), _noderisk_report()
+    at = (int(asof) - 1) // HOUR * HOUR                     # strictly before asof
+    rows = table.filter((pl.col("t") == at) & (pl.col("rank") <= int(top)))
+    tiers = {name: {"hit_rate_test": test["hit_rate"], "hit_rate_val": report["tiers"]["val"][name]["hit_rate"],
+                    "per_hour_test": test["per_hour"]} for name, test in report["tiers"]["test"].items()}
+    base_rate = {"val": report["sample"]["base_rate"]["val"], "test": report["sample"]["base_rate"]["test"]}
+    out = {"system": system, "asof": int(asof), "at": at, "horizon_h": HORIZON_H, "ranker": report["chosen"],
+           "status": report["status"], "versus_random_on_validation": report["versus_random_node_on_validation"],
+           "tiers": tiers, "base_rate": base_rate, "tier_rule": report["tiers"]["rule"],
+           "scope": "per-node: will this node log an alert line in the next 24 h? Ranked from its own and its "
+                    "midplane's error-like lines; the benchmark labels are never an input."}
+    if rows.is_empty():
+        return {**out, "available": False, "reason": _watchlist_reason(at, table), "nodes": []}
+    nodes = [_watchlist_node(system, row, tiers) for row in rows.iter_rows(named=True)]
+    return {**out, "available": True, "period": rows["split"][0], "nodes": nodes}
+
+
+# ------------------------------------------------------------------ pattern warnings (lp2/patterns.py, BGL only)
+@lru_cache(maxsize=1)
+def _pattern_triggers() -> pl.DataFrame:
+    from lp2.patterns import TRIGGERS_PATH
+    return pl.read_parquet(TRIGGERS_PATH)
+
+
+@lru_cache(maxsize=1)
+def _pattern_report() -> dict:
+    from lp2.patterns import REPORT_PATH
+    return json.loads(REPORT_PATH.read_text(encoding="utf-8"))
+
+
+def _pattern_pairs(report: dict) -> list[dict]:
+    """The kept pairs with their validation and test hit rates, case counts and median delays."""
+    return [{"a_category": p["a_category"], "b_alert": p["b_alert"],
+             "hit_rate_test": p["test"]["hit_rate"], "hit_rate_val": p["val"]["hit_rate"],
+             "cases_test": p["test"]["cases"], "cases_val": p["val"]["cases"],
+             "median_delay_s_test": p["test"]["median_delay_s"], "median_delay_s_val": p["val"]["median_delay_s"]}
+            for p in report["kept"]]
+
+
+def pattern_warnings(system: str, asof: int) -> dict:
+    """Warnings for nodes where an error category A of a kept pair appeared in the last 30 minutes up to asof, with
+    the pair's measured hit rate and median delay. Reads only label-free trigger rows at or before asof."""
+    _check(system)
+    if system != "bgl":
+        return {"available": False, "system": system, "asof": asof, "reason": "pattern warnings are built for BGL only"}
+    from lp2.patterns import WINDOW_S
+    report = _pattern_report()
+    pairs = _pattern_pairs(report)
+    out = {"system": system, "asof": int(asof), "status": report["status"], "window_min": WINDOW_S // 60,
+           "keep_rule": report["keep_rule"], "pairs": pairs}
+    if int(asof) < report["periods"]["val"]["from"]:
+        return {**out, "available": False, "warnings": [],
+                "reason": "before the validation period: the pairs were counted on this period"}
+    triggers = _pattern_triggers()
+    recent = triggers.filter((pl.col("t") <= int(asof)) & (pl.col("t") > int(asof) - WINDOW_S)).sort("t", descending=True)
+    warnings = []
+    for row in recent.iter_rows(named=True):
+        for pair in pairs:
+            if pair["a_category"] != row["a_cat"]:
+                continue
+            warnings.append({"node": row["node"], "location": location_of(system, row["node"]),
+                             "seen_at": int(row["t"]), "minutes_ago": round((int(asof) - int(row["t"])) / 60, 1),
+                             **pair})
+    return {**out, "available": True, "warnings": warnings}

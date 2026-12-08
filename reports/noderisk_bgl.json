@@ -1,0 +1,437 @@
+{
+  "system": "bgl",
+  "status": "experimental",
+  "question": "which nodes will raise an alert (labelled line) in the next 24 hours?",
+  "sample": {
+    "unit": "one node at one hour t, for nodes with at least one line in the previous 7 days",
+    "node_rule": "location with a midplane prefix (^R[0-9A-Z]{2}-M[0-9]); NULL, UNKNOWN_LOCATION, '-' and bare racks are not nodes",
+    "nodes": 69241,
+    "midplanes": 128,
+    "node_hours_with_lines": 1816049,
+    "node_hours": {
+      "train": 55413027,
+      "val": 8284296,
+      "test": 14738434
+    },
+    "positives": {
+      "train": 1523281,
+      "val": 172343,
+      "test": 427188
+    },
+    "base_rate": {
+      "train": 0.02749,
+      "val": 0.0208,
+      "test": 0.02898
+    }
+  },
+  "target": "1 when the node has at least one alert line in (t, t + 24 h]; labels are used for training and scoring only",
+  "features": [
+    {
+      "name": "err_1h",
+      "definition": "error-like lines of the node in the last hour"
+    },
+    {
+      "name": "err_24h",
+      "definition": "error-like lines of the node in the last 24 h"
+    },
+    {
+      "name": "err_7d",
+      "definition": "error-like lines of the node in the last 7 days"
+    },
+    {
+      "name": "err_cats_24h",
+      "definition": "distinct categories of the node's error-like lines in the last 24 h"
+    },
+    {
+      "name": "hours_since_err",
+      "definition": "hours since the node's last error-like line (capped at 720)"
+    },
+    {
+      "name": "lines_24h",
+      "definition": "all lines of the node in the last 24 h"
+    },
+    {
+      "name": "mp_err_1h",
+      "definition": "error-like lines of the other nodes on the same midplane in the last hour"
+    },
+    {
+      "name": "mp_err_24h",
+      "definition": "error-like lines of the other nodes on the same midplane in the last 24 h"
+    },
+    {
+      "name": "mp_err_7d",
+      "definition": "error-like lines of the other nodes on the same midplane in the last 7 days"
+    },
+    {
+      "name": "err_prev_week",
+      "definition": "the node's error-like lines in the week before the last 24 h (its usual level)"
+    },
+    {
+      "name": "err_24h_above_usual",
+      "definition": "error-like lines in the last 24 h above the node's usual day (week before / 7), 0 if not above"
+    },
+    {
+      "name": "new_err_cats_24h",
+      "definition": "error categories in the last 24 h that the node did not show in the week before"
+    }
+  ],
+  "error_like": "template lexical severity >= 2 (lp2.textnorm.lexical_severity, from the message words) OR the line's BGL level field is one of FATAL, FAILURE, SEVERE, ERROR",
+  "error_rule_check": {
+    "alert_lines": 348460,
+    "error_like_by_text_rule": 264353,
+    "error_like_by_text_or_level": 348460,
+    "share_by_text_rule": 0.7586,
+    "share_by_text_or_level": 1.0
+  },
+  "periods": {
+    "train": {
+      "j": [
+        310541,
+        313612
+      ],
+      "scored_j": [
+        310541,
+        313612
+      ],
+      "from": 1117947600,
+      "to": 1128999600
+    },
+    "val": {
+      "j": [
+        313635,
+        314635
+      ],
+      "scored_j": [
+        313635,
+        314635
+      ],
+      "from": 1129086000,
+      "to": 1132682400
+    },
+    "test": {
+      "j": [
+        314659,
+        315659
+      ],
+      "scored_j": [
+        314659,
+        315641
+      ],
+      "from": 1132772400,
+      "to": 1136368800
+    }
+  },
+  "candidates_on_validation": {
+    "all_12": {
+      "features": [
+        "err_1h",
+        "err_24h",
+        "err_7d",
+        "err_cats_24h",
+        "hours_since_err",
+        "lines_24h",
+        "mp_err_1h",
+        "mp_err_24h",
+        "mp_err_7d",
+        "err_prev_week",
+        "err_24h_above_usual",
+        "new_err_cats_24h"
+      ],
+      "samples": 8284296,
+      "positives": 172343,
+      "base_rate": 0.0208,
+      "average_precision": 0.0782,
+      "roc_auc": 0.7038,
+      "hours": 1000,
+      "hours_with_alerting_nodes": 846,
+      "precision_at_10": 0.0671,
+      "recall_at_10": 0.0133,
+      "best_possible_recall_at_10": 0.636,
+      "alerting_nodes_per_hour_median": 5.0
+    },
+    "first_version_9": {
+      "features": [
+        "err_1h",
+        "err_24h",
+        "err_7d",
+        "err_cats_24h",
+        "hours_since_err",
+        "lines_24h",
+        "mp_err_1h",
+        "mp_err_24h",
+        "mp_err_7d"
+      ],
+      "samples": 8284296,
+      "positives": 172343,
+      "base_rate": 0.0208,
+      "average_precision": 0.0712,
+      "roc_auc": 0.7027,
+      "hours": 1000,
+      "hours_with_alerting_nodes": 846,
+      "precision_at_10": 0.0617,
+      "recall_at_10": 0.0109,
+      "best_possible_recall_at_10": 0.636,
+      "alerting_nodes_per_hour_median": 5.0
+    },
+    "without_absolute_24h_7d": {
+      "features": [
+        "err_1h",
+        "err_cats_24h",
+        "hours_since_err",
+        "lines_24h",
+        "mp_err_1h",
+        "mp_err_24h",
+        "mp_err_7d",
+        "err_prev_week",
+        "err_24h_above_usual",
+        "new_err_cats_24h"
+      ],
+      "samples": 8284296,
+      "positives": 172343,
+      "base_rate": 0.0208,
+      "average_precision": 0.0797,
+      "roc_auc": 0.6998,
+      "hours": 1000,
+      "hours_with_alerting_nodes": 846,
+      "precision_at_10": 0.0647,
+      "recall_at_10": 0.0133,
+      "best_possible_recall_at_10": 0.636,
+      "alerting_nodes_per_hour_median": 5.0
+    }
+  },
+  "rankers": {
+    "baseline": {
+      "definition": "rank nodes by error-like lines of the node in the last 24 h",
+      "val": {
+        "samples": 8284296,
+        "positives": 172343,
+        "base_rate": 0.0208,
+        "average_precision": 0.062,
+        "roc_auc": 0.6509,
+        "hours": 1000,
+        "hours_with_alerting_nodes": 846,
+        "precision_at_10": 0.0149,
+        "recall_at_10": 0.0038,
+        "best_possible_recall_at_10": 0.636,
+        "alerting_nodes_per_hour_median": 5.0
+      },
+      "test": {
+        "samples": 14738434,
+        "positives": 427188,
+        "base_rate": 0.02898,
+        "average_precision": 0.1302,
+        "roc_auc": 0.7574,
+        "hours": 982,
+        "hours_with_alerting_nodes": 809,
+        "precision_at_10": 0.0516,
+        "recall_at_10": 0.0099,
+        "best_possible_recall_at_10": 0.1022,
+        "alerting_nodes_per_hour_median": 513.0
+      }
+    },
+    "logreg": {
+      "definition": "logistic regression on log1p of the features, standardised",
+      "feature_set": "all_12",
+      "train_rows": 3000000,
+      "train_rows_positive": 82780,
+      "coefficients": {
+        "err_1h": -0.007,
+        "err_24h": -0.2999,
+        "err_7d": 0.3874,
+        "err_cats_24h": 0.7469,
+        "hours_since_err": -0.3728,
+        "lines_24h": -0.7234,
+        "mp_err_1h": 0.021,
+        "mp_err_24h": -0.0564,
+        "mp_err_7d": -0.5858,
+        "err_prev_week": 0.1873,
+        "err_24h_above_usual": 0.0638,
+        "new_err_cats_24h": 0.1844
+      },
+      "intercept": -4.4216,
+      "val": {
+        "samples": 8284296,
+        "positives": 172343,
+        "base_rate": 0.0208,
+        "average_precision": 0.0782,
+        "roc_auc": 0.7038,
+        "hours": 1000,
+        "hours_with_alerting_nodes": 846,
+        "precision_at_10": 0.0671,
+        "recall_at_10": 0.0133,
+        "best_possible_recall_at_10": 0.636,
+        "alerting_nodes_per_hour_median": 5.0
+      },
+      "test": {
+        "samples": 14738434,
+        "positives": 427188,
+        "base_rate": 0.02898,
+        "average_precision": 0.3744,
+        "roc_auc": 0.9589,
+        "hours": 982,
+        "hours_with_alerting_nodes": 809,
+        "precision_at_10": 0.2843,
+        "recall_at_10": 0.0087,
+        "best_possible_recall_at_10": 0.1022,
+        "alerting_nodes_per_hour_median": 513.0
+      }
+    }
+  },
+  "table": [
+    {
+      "ranker": "baseline",
+      "period": "val",
+      "precision_at_10": 0.0149,
+      "recall_at_10": 0.0038,
+      "best_possible_recall_at_10": 0.636,
+      "average_precision": 0.062,
+      "base_rate": 0.0208,
+      "roc_auc": 0.6509
+    },
+    {
+      "ranker": "logreg",
+      "period": "val",
+      "precision_at_10": 0.0671,
+      "recall_at_10": 0.0133,
+      "best_possible_recall_at_10": 0.636,
+      "average_precision": 0.0782,
+      "base_rate": 0.0208,
+      "roc_auc": 0.7038
+    },
+    {
+      "ranker": "baseline",
+      "period": "test",
+      "precision_at_10": 0.0516,
+      "recall_at_10": 0.0099,
+      "best_possible_recall_at_10": 0.1022,
+      "average_precision": 0.1302,
+      "base_rate": 0.02898,
+      "roc_auc": 0.7574
+    },
+    {
+      "ranker": "logreg",
+      "period": "test",
+      "precision_at_10": 0.2843,
+      "recall_at_10": 0.0087,
+      "best_possible_recall_at_10": 0.1022,
+      "average_precision": 0.3744,
+      "base_rate": 0.02898,
+      "roc_auc": 0.9589
+    }
+  ],
+  "chosen": "logreg",
+  "feature_set": "all_12",
+  "choice_rule": "on validation only: the candidate feature set with the best precision of the top 10, among those that beat the baseline in both precision of the top 10 and average precision; if none does, the baseline is the watchlist. Test is scored afterwards for the baseline and the chosen ranker only",
+  "versus_random_node_on_validation": {
+    "precision_at_10": 0.0671,
+    "random_node": 0.0208,
+    "times_random": 3.23,
+    "beats_random": true
+  },
+  "tiers": {
+    "rule": "cut-offs on the logreg score set on validation: on average 5 node(s) per hour at or above High and 20 at or above Medium; confidence = hit rate measured on test",
+    "thresholds_raw": {
+      "High": 1.3287009000778198,
+      "Medium": 0.8055436611175537
+    },
+    "thresholds_score": {
+      "High": 0.7906256672364761,
+      "Medium": 0.6911590734028588
+    },
+    "val": {
+      "High": {
+        "node_hours": 5002,
+        "per_hour": 5.0,
+        "hit_rate": 0.0784,
+        "lift": 3.77
+      },
+      "Medium": {
+        "node_hours": 14998,
+        "per_hour": 15.0,
+        "hit_rate": 0.0377,
+        "lift": 1.81
+      },
+      "Low": {
+        "node_hours": 8264296,
+        "per_hour": 8264.3,
+        "hit_rate": 0.0207,
+        "lift": 1.0
+      }
+    },
+    "test": {
+      "High": {
+        "node_hours": 7172,
+        "per_hour": 7.3,
+        "hit_rate": 0.4346,
+        "lift": 14.99
+      },
+      "Medium": {
+        "node_hours": 9463,
+        "per_hour": 9.64,
+        "hit_rate": 0.4573,
+        "lift": 15.78
+      },
+      "Low": {
+        "node_hours": 14721799,
+        "per_hour": 14991.65,
+        "hit_rate": 0.0285,
+        "lift": 0.98
+      }
+    }
+  },
+  "reference_alert_persistence": {
+    "what": "share of node-hours whose node had an alert line in the last 24 h that are followed by another alert within 24 h. Reads labels, so it is NOT a ranker the watchlist may use; it shows how much signal label-free features could reach",
+    "val": {
+      "node_hours": 253561,
+      "next_24h_alert_rate": 0.0904,
+      "base_rate": 0.0208
+    },
+    "test": {
+      "node_hours": 428580,
+      "next_24h_alert_rate": 0.5611,
+      "base_rate": 0.02898
+    }
+  },
+  "watchlist_table": {
+    "path": "ui/bgl_noderisk_top.parquet",
+    "rows": 40600,
+    "per_hour": 20,
+    "from": 1129086000,
+    "to": 1136390400,
+    "columns": [
+      "t",
+      "split",
+      "rank",
+      "node",
+      "midplane",
+      "score",
+      "tier",
+      "hit_rate",
+      "reason1",
+      "reason2",
+      "reason1_feature",
+      "reason2_feature",
+      "err_1h",
+      "err_24h",
+      "err_7d",
+      "err_cats_24h",
+      "hours_since_err",
+      "lines_24h",
+      "mp_err_1h",
+      "mp_err_24h",
+      "mp_err_7d",
+      "err_prev_week",
+      "err_24h_above_usual",
+      "new_err_cats_24h"
+    ],
+    "label_columns": []
+  },
+  "notes": [
+    "each logistic regression is fitted on a fixed-seed uniform sample of 3,000,000 of the 55,413,027 training node-hours",
+    "equal scores are ordered by a fixed hash of (node, hour)",
+    "recall counts every node that alerts in the next 24 h, including nodes without a line in the previous 7 days, which are not ranked; best_possible_recall_at_10 is the recall of a perfect top 10",
+    "samples whose 24 h target window reaches into the next period (or past the last line) are not scored",
+    "the watchlist covers validation and test only (from the start of validation); for earlier replay times the model has seen the period, so no watchlist is shown"
+  ],
+  "seconds": 106.1
+}
