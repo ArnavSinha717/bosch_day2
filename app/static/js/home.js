@@ -116,7 +116,9 @@ function draw(act, an, risk) {
   const c = HM.chart;
   if (!c) return;
   const err = act.series.err || [], tot = act.series.total || [];
-  const val = (v) => (v == null ? null : HM.log ? Math.max(v, 1) : v);   // quiet 5-minute bins sit on the log floor
+  const [r0, r1] = sysMeta().range || [-Infinity, Infinity];
+  // a 5-minute bin with no log lines inside the log's range is 0 lines (drawn on the floor), not a gap in the line
+  const val = (v, t) => (v == null && (t < r0 || t > r1) ? null : HM.log ? Math.max(v ?? 0, 1) : v ?? 0);   // quiet 5-minute bins sit on the log floor
   const posv = err.filter((v) => v > 0).sort((a, b) => a - b);
   const med = posv.length ? posv[Math.floor(posv.length / 2)] : 1;
   const yAt = (t) => {
@@ -152,9 +154,9 @@ function draw(act, an, risk) {
     toolbox: { show: false, feature: { brush: { type: ["lineX"] } } },
     series: [
       { name: "All lines", type: "line", showSymbol: false, silent: true, lineStyle: { width: 1.1, color: C.gray }, itemStyle: { color: C.gray },
-        data: act.t.map((t, j) => [ms(t), val(tot[j])]) },
+        data: act.t.map((t, j) => [ms(t), val(tot[j], t)]) },
       { name: "Error-like lines", type: "line", showSymbol: false, silent: true, lineStyle: { width: 1.8, color: C.teal }, itemStyle: { color: C.teal },
-        areaStyle: { color: "rgba(15,157,143,0.10)", origin: "start" }, data: act.t.map((t, j) => [ms(t), val(err[j])]),
+        areaStyle: { color: "rgba(15,157,143,0.10)", origin: "start" }, data: act.t.map((t, j) => [ms(t), val(err[j], t)]),
         markArea: { silent: true, itemStyle: { color: "rgba(211,58,58,0.10)", borderColor: "rgba(211,58,58,0.35)", borderWidth: 0.6 },
           data: regs.map((r) => [{ xAxis: ms(r.start), ...skArea(r) }, { xAxis: ms(Math.max(r.end, r.start + BIN)) }]) },
         markLine: { silent: true, symbol: "none", data: [...onsets, ...cursorLine()] } },
