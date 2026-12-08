@@ -146,65 +146,98 @@ def streams(system: str) -> Streams:
 
 
 @lru_cache(maxsize=64)
-def window(system: str, lo: int, hi: int, asof: int | None):
-    """Streams overlapping [lo, min(hi, asof)) cut at asof, merged into C3 groups."""
-    S = streams(system)
+def window(system: str, lo: int, hi: int, asof: int | None) -> dict:
+    """Streams overlapping [lo, min(hi, asof)) cut at asof, merged into C3 groups.
+
+    Returns the streams as aligned arrays (ids, start, end, lines, comp: group of each), the merge edges between
+    them (positions in those arrays) and one summary per group that overlaps the window ("groups")."""
+    all_streams = streams(system)
     cut = hi if asof is None else min(hi, asof)
-    n_cand = int(np.searchsorted(S.start, cut, "left"))
-    ids = np.flatnonzero(S.end[:n_cand] >= lo - GAP)
-    st, en, ln = S.start[ids].copy(), S.end[ids].copy(), S.lines[ids].copy()
-    keep = np.ones(ids.size, bool)
-    if asof is not None:
-        for j in np.flatnonzero(en >= asof):
-            r = S.bins_of(int(ids[j]), asof)
-            if r.size == 0:
-                keep[j] = False
-                continue
-            en[j], ln[j] = int(S.b_t1[r].max()), int(S.b_n[r].sum())
-    ids, st, en, ln = ids[keep], st[keep], en[keep], ln[keep]
+    ids, start, end, lines = _visible_streams(all_streams, lo, cut, asof)
     if ids.size == 0:
-        return {"ids": ids, "start": st, "end": en, "lines": ln, "comp": np.zeros(0, np.int64), "edges": [], "groups": []}
-    comp, edges = merge(st, en, S.cat_code[ids], S.ent_code[ids])
-    df = pl.DataFrame({"comp": comp, "j": np.arange(ids.size), "sid": S.sid[ids], "start": st, "end": en, "lines": ln,
-                       "entity": S.entity[ids].tolist(), "category": S.category[ids].tolist(), "sev": S.sev[ids]})
-    dom = (df.group_by(["comp", "category"]).agg(pl.col("lines").sum().alias("cl"))
-             .sort(["comp", "cl"], descending=[False, True]).group_by("comp", maintain_order=True)
-             .agg(pl.col("category").first().alias("dominant"), pl.col("category").alias("cats"), pl.col("cl")))
-    top = df.sort("lines", descending=True).group_by("comp", maintain_order=True).agg(pl.col("j").first().alias("top_j"))
-    g = (df.group_by("comp").agg(pl.col("sid").min().alias("key_sid"), pl.col("start").min(), pl.col("end").max(),
-                                  pl.col("lines").sum(), pl.len().alias("streams"), pl.col("entity").n_unique().alias("entities"),
-                                  pl.col("category").n_unique().alias("n_categories"), pl.col("sev").max().alias("max_sev"))
-           .join(dom, on="comp").join(top, on="comp")
-           .filter((pl.col("end") >= lo) & (pl.col("start") < cut)))
-    groups = []
-    for r in g.iter_rows(named=True):
-        j = int(r["top_j"])
-        groups.append({"key": f"G{r['key_sid']}", "comp": int(r["comp"]), "start": int(r["start"]), "end": int(r["end"]),
-                       "duration_min": round((r["end"] - r["start"]) / 60, 1), "lines": int(r["lines"]),
-                       "streams": int(r["streams"]), "entities": int(r["entities"]), "categories": int(r["n_categories"]),
-                       "dominant_category": r["dominant"],
-                       "category_lines": dict(zip(r["cats"], [int(x) for x in r["cl"]])),
-                       "max_severity": int(r["max_sev"]),
-                       "top_template": tpl_info(system, int(S.tpl[ids[j]]))["template"],
-                       "ongoing": bool(asof is not None and r["end"] >= asof - GAP),
-                       "long_running": bool(r["end"] - r["start"] > LONG_S)})
-    return {"ids": ids, "start": st, "end": en, "lines": ln, "comp": comp, "edges": edges, "groups": groups}
+        return {"ids": ids, "start": start, "end": end, "lines": lines, "comp": np.zeros(0, np.int64), "edges": [],
+                "groups": []}
+    comp, edges = merge(start, end, all_streams.cat_code[ids], all_streams.ent_code[ids])
+    stream_rows = pl.DataFrame({"comp": comp, "position": np.arange(ids.size), "sid": all_streams.sid[ids],
+                                "start": start, "end": end, "lines": lines, "entity": all_streams.entity[ids].tolist(),
+                                "category": all_streams.category[ids].tolist(), "severity": all_streams.sev[ids]})
+    table = _group_table(stream_rows, lo, cut)
+    groups = [_group_summary(system, all_streams, ids, row, asof) for row in table.iter_rows(named=True)]
+    return {"ids": ids, "start": start, "end": end, "lines": lines, "comp": comp, "edges": edges, "groups": groups}
+
+
+def _visible_streams(all_streams: Streams, lo: int, cut: int, asof: int | None
+                     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Ids, start, end and line count of the streams that start before `cut` and end at most GAP before `lo` (so
+    they can still join a group reaching into the window). In replay, streams still running at `asof` are cut
+    there from their 5-minute bins, and those with no line before it are dropped."""
+    n_started = int(np.searchsorted(all_streams.start, cut, "left"))
+    ids = np.flatnonzero(all_streams.end[:n_started] >= lo - GAP)
+    start, end, lines = all_streams.start[ids].copy(), all_streams.end[ids].copy(), all_streams.lines[ids].copy()
+    if asof is None:
+        return ids, start, end, lines
+    keep = np.ones(ids.size, bool)
+    for j in np.flatnonzero(end >= asof):
+        seen_bins = all_streams.bins_of(int(ids[j]), asof)
+        if seen_bins.size == 0:
+            keep[j] = False
+            continue
+        end[j], lines[j] = int(all_streams.b_t1[seen_bins].max()), int(all_streams.b_n[seen_bins].sum())
+    return ids[keep], start[keep], end[keep], lines[keep]
+
+
+def _group_table(stream_rows: pl.DataFrame, lo: int, cut: int) -> pl.DataFrame:
+    """One row per group overlapping [lo, cut): key stream, span, totals, line count per category (largest first)
+    and the position of its largest stream."""
+    by_category = (stream_rows.group_by(["comp", "category"]).agg(pl.col("lines").sum().alias("category_lines"))
+                   .sort(["comp", "category_lines"], descending=[False, True]).group_by("comp", maintain_order=True)
+                   .agg(pl.col("category").first().alias("dominant"), pl.col("category").alias("category_names"),
+                        pl.col("category_lines")))
+    largest = (stream_rows.sort("lines", descending=True).group_by("comp", maintain_order=True)
+               .agg(pl.col("position").first().alias("largest_position")))
+    totals = stream_rows.group_by("comp").agg(
+        pl.col("sid").min().alias("key_sid"), pl.col("start").min(), pl.col("end").max(), pl.col("lines").sum(),
+        pl.len().alias("streams"), pl.col("entity").n_unique().alias("entities"),
+        pl.col("category").n_unique().alias("n_categories"), pl.col("severity").max().alias("max_severity"))
+    return (totals.join(by_category, on="comp").join(largest, on="comp")
+            .filter((pl.col("end") >= lo) & (pl.col("start") < cut)))
+
+
+def _group_summary(system: str, all_streams: Streams, ids: np.ndarray, row: dict, asof: int | None) -> dict:
+    """One entry of window()["groups"], from its row of the group table."""
+    largest_stream = ids[int(row["largest_position"])]
+    category_lines = [int(n) for n in row["category_lines"]]
+    return {"key": f"G{row['key_sid']}", "comp": int(row["comp"]), "start": int(row["start"]), "end": int(row["end"]),
+            "duration_min": round((row["end"] - row["start"]) / 60, 1), "lines": int(row["lines"]),
+            "streams": int(row["streams"]), "entities": int(row["entities"]), "categories": int(row["n_categories"]),
+            "dominant_category": row["dominant"],
+            "category_lines": dict(zip(row["category_names"], category_lines)),
+            "max_severity": int(row["max_severity"]),
+            "top_template": tpl_info(system, int(all_streams.tpl[largest_stream]))["template"],
+            "ongoing": bool(asof is not None and row["end"] >= asof - GAP),
+            "long_running": bool(row["end"] - row["start"] > LONG_S)}
 
 
 def group_list(system: str, lo: int, hi: int, asof: int | None, limit: int = 40, min_lines: int = 1) -> dict:
-    W = window(system, lo, hi, asof)
-    gs = [g for g in W["groups"] if g["lines"] >= min_lines]
-    shown = sorted(gs, key=lambda g: -g["lines"])[:limit]
-    ents = set()
-    S = streams(system)
-    keys = {g["comp"] for g in gs}
-    if W["ids"].size:
-        sel = np.isin(W["comp"], list(keys))
-        ents = set(S.entity[W["ids"][sel]].tolist())
-    return {"total_groups": len(gs), "total_lines": int(sum(g["lines"] for g in gs)), "entities": len(ents),
-            "shown": sorted(shown, key=lambda g: g["start"]), "limit": limit,
-            "scope": ("groups recomputed from error-like lines observed before the replay cursor" if asof is not None else
-                      "groups computed over the selected range with all observations (retrospective)")}
+    """Totals over the window's groups with at least `min_lines` lines, and the `limit` largest in start order."""
+    grouping = window(system, lo, hi, asof)
+    groups = [group for group in grouping["groups"] if group["lines"] >= min_lines]
+    largest = sorted(groups, key=lambda group: -group["lines"])[:limit]
+    if asof is not None:
+        scope = "groups recomputed from error-like lines observed before the replay cursor"
+    else:
+        scope = "groups computed over the selected range with all observations (retrospective)"
+    return {"total_groups": len(groups), "total_lines": int(sum(group["lines"] for group in groups)),
+            "entities": _entity_count(system, grouping, groups),
+            "shown": sorted(largest, key=lambda group: group["start"]), "limit": limit, "scope": scope}
+
+
+def _entity_count(system: str, grouping: dict, groups: list[dict]) -> int:
+    """Number of distinct entities with a stream in any of the given groups."""
+    if not grouping["ids"].size:
+        return 0
+    in_groups = np.isin(grouping["comp"], list({group["comp"] for group in groups}))
+    return len(set(streams(system).entity[grouping["ids"][in_groups]].tolist()))
 
 
 def _fmt(t: int) -> str:
@@ -212,64 +245,128 @@ def _fmt(t: int) -> str:
     return dt.datetime.fromtimestamp(int(t), dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
 
 
+_MAX_MARKS = 6000           # above this a group's lane marks are merged per 5-minute bin, to keep the lanes chart light
+_MAX_EDGES_EXPLAINED = 40   # merge links listed with a reason (all of them are counted); more would not be read
+_MAX_STREAMS_LISTED = 400   # rows of the streams table in the group detail
+
+
+class _GroupMembers:
+    """The streams of one group in a window, as aligned arrays (position in the window, stream id, category, entity,
+    start, end and lines as seen), and the row of each window position."""
+
+    def __init__(self, all_streams: Streams, grouping: dict, group: dict):
+        self.position = np.flatnonzero(grouping["comp"] == group["comp"])
+        self.ids = grouping["ids"][self.position]
+        self.category = all_streams.category[self.ids]
+        self.entity = all_streams.entity[self.ids]
+        self.start = grouping["start"][self.position]
+        self.end = grouping["end"][self.position]
+        self.lines = grouping["lines"][self.position]
+        self.row_of = {int(position): row for row, position in enumerate(self.position)}
+
+
+def _find_group(grouping: dict, key: str) -> dict | None:
+    return next((group for group in grouping["groups"] if group["key"] == key), None)
+
+
 def group_detail(system: str, lo: int, hi: int, asof: int | None, key: str, max_lanes: int = 16) -> dict | None:
-    W = window(system, lo, hi, asof)
-    g = next((x for x in W["groups"] if x["key"] == key), None)
-    if g is None:
+    """One group in full: its streams, lane marks per entity, merge links with reasons and context; None if absent."""
+    grouping = window(system, lo, hi, asof)
+    group = _find_group(grouping, key)
+    if group is None:
         return None
-    S = streams(system)
-    mem = np.flatnonzero(W["comp"] == g["comp"])
-    ids = W["ids"][mem]
+    all_streams = streams(system)
+    members = _GroupMembers(all_streams, grouping, group)
+    rows = _stream_rows(system, all_streams, members)
+    lanes, hidden_entities = _lanes(rows, max_lanes)
+    other = "other entities" if hidden_entities else None
+    marks = _marks(all_streams, rows, members.ids, lanes, other, asof)
+    edges, edges_by_rule, edges_total = _explained_edges(system, grouping["edges"], members.row_of, rows)
+    template_ids = {mark["tpl"] for mark in marks}
+    return {**group, "entity_kind": ENTITY_KIND[system], "context": _context(system, rows),
+            "streams_detail": sorted(rows, key=lambda row: row["start"])[:_MAX_STREAMS_LISTED],
+            "lanes": lanes + ([other] if other else []), "other_entities": len(hidden_entities), "marks": marks,
+            "templates": {tpl: {**tpl_info(system, int(tpl)), "tpl": tpl} for tpl in template_ids},
+            "edges": edges, "edges_by_rule": edges_by_rule, "edges_total": edges_total}
+
+
+def _stream_rows(system: str, all_streams: Streams, members: _GroupMembers) -> list[dict]:
+    """One row per stream of the group, in window order, with its template and the component named in it."""
     rows = []
-    for j, i in zip(mem, ids):
-        rows.append({"sid": int(S.sid[i]), "entity": S.entity[i], "category": S.category[i], "start": int(W["start"][j]),
-                     "end": int(W["end"][j]), "lines": int(W["lines"][j]), "first_line": int(S.first_line[i]),
-                     "severity": int(S.sev[i]), **{k: v for k, v in tpl_info(system, int(S.tpl[i])).items()
-                                                     if k in ("template", "component")}})
-    ent_lines: dict[str, int] = {}
-    for r in rows:
-        ent_lines[r["entity"]] = ent_lines.get(r["entity"], 0) + r["lines"]
-    lanes = sorted(ent_lines, key=lambda e: -ent_lines[e])
-    shown, rest = lanes[:max_lanes], lanes[max_lanes:]
-    other = "other entities" if rest else None
+    for row, stream in enumerate(members.ids):
+        template = tpl_info(system, int(all_streams.tpl[stream]))
+        rows.append({"sid": int(all_streams.sid[stream]), "entity": members.entity[row],
+                     "category": members.category[row], "start": int(members.start[row]),
+                     "end": int(members.end[row]), "lines": int(members.lines[row]),
+                     "first_line": int(all_streams.first_line[stream]), "severity": int(all_streams.sev[stream]),
+                     "template": template["template"], "component": template["component"]})
+    return rows
+
+
+def _lanes(rows: list[dict], max_lanes: int) -> tuple[list[str], list[str]]:
+    """Entities with the most lines first: the `max_lanes` that get a lane each, and the rest (sharing one lane)."""
+    lines_per_entity: dict[str, int] = {}
+    for row in rows:
+        lines_per_entity[row["entity"]] = lines_per_entity.get(row["entity"], 0) + row["lines"]
+    by_lines = sorted(lines_per_entity, key=lambda entity: -lines_per_entity[entity])
+    return by_lines[:max_lanes], by_lines[max_lanes:]
+
+
+def _marks(all_streams: Streams, rows: list[dict], ids: np.ndarray, lanes: list[str], other: str | None,
+           asof: int | None) -> list[dict]:
+    """One mark per stream and 5-minute bin seen before asof, on its entity's lane (or the shared 'other' lane)."""
     marks = []
-    for r, i in zip(rows, ids):
-        lane = r["entity"] if r["entity"] in shown else other
-        for b in S.bins_of(int(i), asof):
-            marks.append({"lane": lane, "sid": r["sid"], "category": r["category"], "t": int(S.b_t0[b]),
-                          "t_last": int(S.b_t1[b]), "n": int(S.b_n[b]), "first_line": int(S.b_first[b]),
-                          "tpl": str(int(S.b_tpl[b]))})
-    if len(marks) > 6000:          # very large groups: aggregate per lane, category and 5-minute bin
-        agg: dict[tuple, dict] = {}
-        for m in marks:
-            k = (m["lane"], m["category"], m["t"] // BIN)
-            a = agg.setdefault(k, {**m, "n": 0})
-            a["n"] += m["n"]
-            a["first_line"] = min(a["first_line"], m["first_line"])
-        marks = list(agg.values())
-    pos = {int(j): n for n, j in enumerate(mem)}
-    E = [(a, b, rule) for a, b, rule in W["edges"] if a in pos and b in pos]
+    for row, stream in zip(rows, ids):
+        lane = row["entity"] if row["entity"] in lanes else other
+        for bin_row in all_streams.bins_of(int(stream), asof):
+            marks.append({"lane": lane, "sid": row["sid"], "category": row["category"],
+                          "t": int(all_streams.b_t0[bin_row]), "t_last": int(all_streams.b_t1[bin_row]),
+                          "n": int(all_streams.b_n[bin_row]), "first_line": int(all_streams.b_first[bin_row]),
+                          "tpl": str(int(all_streams.b_tpl[bin_row]))})
+    if len(marks) > _MAX_MARKS:
+        return _marks_per_bin(marks)
+    return marks
+
+
+def _marks_per_bin(marks: list[dict]) -> list[dict]:
+    """Marks merged per lane, category and 5-minute bin: line counts summed, the earliest first line kept."""
+    merged: dict[tuple, dict] = {}
+    for mark in marks:
+        slot = (mark["lane"], mark["category"], mark["t"] // BIN)
+        total = merged.setdefault(slot, {**mark, "n": 0})
+        total["n"] += mark["n"]
+        total["first_line"] = min(total["first_line"], mark["first_line"])
+    return list(merged.values())
+
+
+def _explained_edges(system: str, edges: list[tuple[int, int, str]], row_of: dict[int, int], rows: list[dict]
+                     ) -> tuple[list[dict], dict[str, int], int]:
+    """The merge links inside the group: the first few with a reason, the count per rule and the total."""
+    inside = [(anchor, newcomer, rule) for anchor, newcomer, rule in edges if anchor in row_of and newcomer in row_of]
     by_rule = {"entity": 0, "category": 0}
-    edges = []
-    for a, b, rule in E:
+    explained = []
+    for anchor, newcomer, rule in inside:
         by_rule[rule] += 1
-        if len(edges) < 40:
-            ra, rb = rows[pos[a]], rows[pos[b]]
-            if rule == "entity":
-                why = (f"same {ENTITY_KIND[system]} {ra['entity']}: the {CAT_NAMES.get(rb['category'], rb['category'])} stream "
-                       f"started {_fmt(rb['start'])} while the {CAT_NAMES.get(ra['category'], ra['category'])} stream was "
-                       f"active (or within 30 min of its last line)")
-            else:
-                gap = (rb["start"] - ra["start"]) / 60
-                why = (f"same category ({CAT_NAMES.get(ra['category'], ra['category'])}) on {ra['entity'] or '?'} and "
-                       f"{rb['entity'] or '?'}, starting {gap:.1f} min apart")
-            edges.append({"a": ra["sid"], "b": rb["sid"], "rule": rule, "why": why})
-    tpls = {m["tpl"] for m in marks}
-    return {**g, "entity_kind": ENTITY_KIND[system], "context": _context(system, rows),
-            "streams_detail": sorted(rows, key=lambda r: r["start"])[:400],
-            "lanes": shown + ([other] if other else []), "other_entities": len(rest), "marks": marks,
-            "templates": {t: {**tpl_info(system, int(t)), "tpl": t} for t in tpls},
-            "edges": edges, "edges_by_rule": by_rule, "edges_total": len(E)}
+        if len(explained) < _MAX_EDGES_EXPLAINED:
+            earlier, later = rows[row_of[anchor]], rows[row_of[newcomer]]
+            explained.append({"a": earlier["sid"], "b": later["sid"], "rule": rule,
+                              "why": _merge_reason(system, rule, earlier, later)})
+    return explained, by_rule, len(inside)
+
+
+def _merge_reason(system: str, rule: str, earlier: dict, later: dict) -> str:
+    """Why the later stream was merged with the earlier one, in words."""
+    if rule == "entity":
+        return (f"same {ENTITY_KIND[system]} {earlier['entity']}: the {_category_name(later)} stream "
+                f"started {_fmt(later['start'])} while the {_category_name(earlier)} stream was "
+                f"active (or within 30 min of its last line)")
+    minutes_apart = (later["start"] - earlier["start"]) / 60
+    return (f"same category ({_category_name(earlier)}) on {earlier['entity'] or '?'} and "
+            f"{later['entity'] or '?'}, starting {minutes_apart:.1f} min apart")
+
+
+def _category_name(row: dict) -> str:
+    return CAT_NAMES.get(row["category"], row["category"])
 
 
 _HOST = re.compile(r"^([A-Za-z]+(?:-[A-Za-z]+)?)\d*$")
@@ -285,100 +382,167 @@ def location_of(system: str, entity: str) -> str:
     return f"{m.group(1)}*" if m else "other"
 
 
+_CONTEXT_TOP = 8   # services and locations listed per group: the detail panel's lists stay short
+
+
 def _context(system: str, rows: list[dict]) -> dict:
     """Enrichment of a group: services (programs named in the messages), dependencies, locations."""
-    svc: dict[str, dict] = {}
-    deps: dict[str, int] = {}
-    loc: dict[str, set] = {}
-    for r in rows:
-        name, dep = service_of(r.get("component"))
-        a = svc.setdefault(name, {"service": name, "dependency": dep, "lines": 0})
-        a["lines"] += r["lines"]
-        for d in (dep, CAT_DEPENDENCY.get(r["category"])):
-            if d:
-                deps[d] = deps.get(d, 0) + r["lines"]
-        loc.setdefault(location_of(system, r["entity"]), set()).add(r["entity"])
-    return {"services": sorted(svc.values(), key=lambda x: -x["lines"])[:8],
-            "dependencies": [{"name": k, "lines": v} for k, v in sorted(deps.items(), key=lambda kv: -kv[1])],
-            "locations": [{"name": k, "count": len(v)} for k, v in sorted(loc.items(), key=lambda kv: -len(kv[1]))][:8],
+    services: dict[str, dict] = {}
+    dependency_lines: dict[str, int] = {}
+    entities_at: dict[str, set] = {}
+    for row in rows:
+        name, dependency = service_of(row.get("component"))
+        service = services.setdefault(name, {"service": name, "dependency": dependency, "lines": 0})
+        service["lines"] += row["lines"]
+        for depends_on in (dependency, CAT_DEPENDENCY.get(row["category"])):
+            if depends_on:
+                dependency_lines[depends_on] = dependency_lines.get(depends_on, 0) + row["lines"]
+        entities_at.setdefault(location_of(system, row["entity"]), set()).add(row["entity"])
+    dependencies = sorted(dependency_lines.items(), key=lambda item: -item[1])
+    locations = sorted(entities_at.items(), key=lambda item: -len(item[1]))
+    return {"services": sorted(services.values(), key=lambda service: -service["lines"])[:_CONTEXT_TOP],
+            "dependencies": [{"name": name, "lines": lines} for name, lines in dependencies],
+            "locations": [{"name": name, "count": len(entities)} for name, entities in locations][:_CONTEXT_TOP],
             "location_kind": "rack" if system == "bgl" else "host group",
             "environment": NAMES[system], "version": None,
             "note": "services from the program named in each message; dependencies from service and message category; "
                     "software versions are not recorded in these logs"}
 
 
+_ROOT_CAUSE_CANDIDATES = 3   # candidates offered per group; the ranking is a heuristic, so a short list
+_FIRST_BONUS = 1.0           # the category seen first gets a full point: onset order is the main clue
+_NO_LINK_SHARE = 0.5         # with no precedence links either way a category counts as neither upstream nor downstream
+_LATE_PENALTY = 0.5          # starting late costs up to half a point,
+_LATE_FULL_S = 3600          # reached when the category starts an hour or more after the group's first one
+_GRAPH_SERVICES = 6          # services drawn in the evidence graph
+
+
 def evidence_graph(system: str, lo: int, hi: int, asof: int | None, key: str, max_entities: int = 12) -> dict | None:
     """Root-cause evidence graph of one group: which category came first, which preceded which on the same entity,
     how far each spread, and the services and entities involved. A temporal-precedence heuristic, not proof."""
-    W = window(system, lo, hi, asof)
-    g = next((x for x in W["groups"] if x["key"] == key), None)
-    if g is None:
+    grouping = window(system, lo, hi, asof)
+    group = _find_group(grouping, key)
+    if group is None:
         return None
-    S = streams(system)
-    mem = np.flatnonzero(W["comp"] == g["comp"])
-    ids = W["ids"][mem]
-    pos = {int(j): k for k, j in enumerate(mem)}
-    cat, ent = S.category[ids], S.entity[ids]
-    st, ln = W["start"][mem], W["lines"][mem]
-    comp = [tpl_info(system, int(S.tpl[i]))["component"] for i in ids]
-    prec: dict[tuple, int] = {}
-    spread: dict[str, int] = {}
-    for a, b, rule in W["edges"]:
-        if a in pos and b in pos:
-            ca, cb = cat[pos[a]], cat[pos[b]]
-            if rule == "entity" and ca != cb:
-                prec[(ca, cb)] = prec.get((ca, cb), 0) + 1
-            elif rule == "category":
-                spread[ca] = spread.get(ca, 0) + 1
-    cats = []
-    for c in np.unique(cat):
-        m = cat == c
-        k = int(np.flatnonzero(m)[np.argmin(st[m])])
-        cats.append({"category": str(c), "name": SHORT_CAT.get(str(c), str(c)), "first_seen": int(st[k]),
-                     "first_entity": ent[k], "first_template": tpl_info(system, int(S.tpl[ids[k]]))["template"],
-                     "first_line": int(S.first_line[ids[k]]), "lines": int(ln[m].sum()),
-                     "entities": int(np.unique(ent[m].astype(str)).size), "spread_links": spread.get(str(c), 0),
-                     "precedes": sum(v for (x, _), v in prec.items() if x == c),
-                     "preceded_by": sum(v for (_, y), v in prec.items() if y == c)})
-    cats.sort(key=lambda x: x["first_seen"])
-    t0 = cats[0]["first_seen"]
-    for i, c in enumerate(cats):
-        tot = c["precedes"] + c["preceded_by"]
-        c["upstream_share"] = round(c["precedes"] / tot, 3) if tot else None
-        c["score"] = round((1.0 if i == 0 else 0.0) + (c["upstream_share"] if tot else 0.5) - 0.5 * min(1, (c["first_seen"] - t0) / 3600), 3)
-        why = [f"first seen {_fmt(c['first_seen'])[11:]} on {c['first_entity']}"
-               + ("" if i else (f", {(cats[1]['first_seen'] - c['first_seen']) / 60:.0f} min before the next category"
-                                if len(cats) > 1 else ""))]
-        if tot:
-            why.append(f"preceded another category on the same {ENTITY_KIND[system]} {c['precedes']}×, followed one {c['preceded_by']}×")
-        if c["spread_links"]:
-            why.append(f"spread to other {ENTITY_KIND[system]}s through {c['spread_links']} same-category links")
-        c["why"] = why
-    cand = sorted(cats, key=lambda c: -c["score"])[:3]
-    # entities and services for the graph
-    e_lines: dict[str, dict] = {}
-    s_lines: dict[tuple, int] = {}
-    for k in range(ids.size):
-        d = e_lines.setdefault(ent[k], {})
-        d[cat[k]] = d.get(cat[k], 0) + int(ln[k])
-        sv = service_of(comp[k])[0]
-        s_lines[(sv, cat[k])] = s_lines.get((sv, cat[k]), 0) + int(ln[k])
-    top_e = sorted(e_lines, key=lambda e: -sum(e_lines[e].values()))[:max_entities]
-    svc_tot: dict[str, int] = {}
-    for (sv, _), v in s_lines.items():
-        svc_tot[sv] = svc_tot.get(sv, 0) + v
-    top_s = sorted(svc_tot, key=lambda x: -svc_tot[x])[:6]
-    return {"key": key, "system": system, "entity_kind": ENTITY_KIND[system], "categories": cats, "candidates": cand,
-            "precedence": [{"from": a, "to": b, "count": v} for (a, b), v in sorted(prec.items(), key=lambda kv: -kv[1])],
-            "entities": [{"entity": e, "location": location_of(system, e), "lines": sum(e_lines[e].values()),
-                          "categories": {str(c): v for c, v in e_lines[e].items()}} for e in top_e],
-            "other_entities": max(0, len(e_lines) - len(top_e)),
-            "services": [{"service": sv, "lines": svc_tot[sv],
-                          "categories": {str(c): v for (x, c), v in s_lines.items() if x == sv}} for sv in top_s],
+    all_streams = streams(system)
+    members = _GroupMembers(all_streams, grouping, group)
+    precedence, spread = _precedence_and_spread(grouping["edges"], members)
+    categories = _categories_by_onset(system, all_streams, members, precedence, spread)
+    _score_categories(system, categories)
+    candidates = sorted(categories, key=lambda category: -category["score"])[:_ROOT_CAUSE_CANDIDATES]
+    entity_lines, service_lines = _lines_per_entity_and_service(system, all_streams, members)
+    top_entities = sorted(entity_lines, key=lambda entity: -sum(entity_lines[entity].values()))[:max_entities]
+    service_totals = _service_totals(service_lines)
+    top_services = sorted(service_totals, key=lambda service: -service_totals[service])[:_GRAPH_SERVICES]
+    precedence_by_count = sorted(precedence.items(), key=lambda item: -item[1])
+    precedence_links = [{"from": before, "to": after, "count": count} for (before, after), count in precedence_by_count]
+    return {"key": key, "system": system, "entity_kind": ENTITY_KIND[system], "categories": categories,
+            "candidates": candidates, "precedence": precedence_links,
+            "entities": [_entity_node(system, entity, entity_lines[entity]) for entity in top_entities],
+            "other_entities": max(0, len(entity_lines) - len(top_entities)),
+            "services": [_service_node(service, service_totals[service], service_lines) for service in top_services],
             "method": "candidates ranked by who came first, how often a category preceded others on the same "
                       f"{ENTITY_KIND[system]} (merge links), and how late it started; association in time and place, "
                       "not proven cause"}
 
+
+def _precedence_and_spread(edges: list[tuple[int, int, str]], members: _GroupMembers
+                           ) -> tuple[dict[tuple, int], dict[str, int]]:
+    """From the merge links inside the group: how often one category preceded another on the same entity, and how
+    many same-category links each category has (its spread across entities)."""
+    precedence: dict[tuple, int] = {}
+    spread: dict[str, int] = {}
+    for anchor, newcomer, rule in edges:
+        if anchor not in members.row_of or newcomer not in members.row_of:
+            continue
+        before, after = members.category[members.row_of[anchor]], members.category[members.row_of[newcomer]]
+        if rule == "entity" and before != after:
+            precedence[(before, after)] = precedence.get((before, after), 0) + 1
+        elif rule == "category":
+            spread[before] = spread.get(before, 0) + 1
+    return precedence, spread
+
+
+def _categories_by_onset(system: str, all_streams: Streams, members: _GroupMembers, precedence: dict[tuple, int],
+                         spread: dict[str, int]) -> list[dict]:
+    """One row per category of the group, earliest first: its first stream, size, spread and precedence counts."""
+    rows = []
+    for category in np.unique(members.category):
+        in_category = members.category == category
+        first = int(np.flatnonzero(in_category)[np.argmin(members.start[in_category])])
+        first_stream = members.ids[first]
+        rows.append({"category": str(category), "name": SHORT_CAT.get(str(category), str(category)),
+                     "first_seen": int(members.start[first]), "first_entity": members.entity[first],
+                     "first_template": tpl_info(system, int(all_streams.tpl[first_stream]))["template"],
+                     "first_line": int(all_streams.first_line[first_stream]),
+                     "lines": int(members.lines[in_category].sum()),
+                     "entities": int(np.unique(members.entity[in_category].astype(str)).size),
+                     "spread_links": spread.get(str(category), 0),
+                     "precedes": sum(count for (before, _), count in precedence.items() if before == category),
+                     "preceded_by": sum(count for (_, after), count in precedence.items() if after == category)})
+    rows.sort(key=lambda row: row["first_seen"])
+    return rows
+
+
+def _score_categories(system: str, categories: list[dict]) -> None:
+    """Add upstream_share, score and the reasons (why) to each category row, in place; rows are in onset order."""
+    group_onset = categories[0]["first_seen"]
+    for rank, row in enumerate(categories):
+        links = row["precedes"] + row["preceded_by"]
+        row["upstream_share"] = round(row["precedes"] / links, 3) if links else None
+        first_bonus = _FIRST_BONUS if rank == 0 else 0.0
+        upstream = row["upstream_share"] if links else _NO_LINK_SHARE
+        lateness = _LATE_PENALTY * min(1, (row["first_seen"] - group_onset) / _LATE_FULL_S)
+        row["score"] = round(first_bonus + upstream - lateness, 3)
+        row["why"] = _category_reasons(system, categories, rank, links)
+
+
+def _category_reasons(system: str, categories: list[dict], rank: int, links: int) -> list[str]:
+    """The evidence for one category as short sentences: when it started, what it preceded, how far it spread."""
+    row = categories[rank]
+    onset = f"first seen {_fmt(row['first_seen'])[11:]} on {row['first_entity']}"
+    if rank == 0 and len(categories) > 1:
+        lead_min = (categories[1]["first_seen"] - row["first_seen"]) / 60
+        onset += f", {lead_min:.0f} min before the next category"
+    reasons = [onset]
+    kind = ENTITY_KIND[system]
+    if links:
+        reasons.append(f"preceded another category on the same {kind} {row['precedes']}×, "
+                       f"followed one {row['preceded_by']}×")
+    if row["spread_links"]:
+        reasons.append(f"spread to other {kind}s through {row['spread_links']} same-category links")
+    return reasons
+
+
+def _lines_per_entity_and_service(system: str, all_streams: Streams, members: _GroupMembers
+                                  ) -> tuple[dict[str, dict], dict[tuple, int]]:
+    """Lines of the group per entity and category ({entity: {category: lines}}) and per (service, category)."""
+    entity_lines: dict[str, dict] = {}
+    service_lines: dict[tuple, int] = {}
+    for row, stream in enumerate(members.ids):
+        category, lines = members.category[row], int(members.lines[row])
+        per_category = entity_lines.setdefault(members.entity[row], {})
+        per_category[category] = per_category.get(category, 0) + lines
+        service = service_of(tpl_info(system, int(all_streams.tpl[stream]))["component"])[0]
+        service_lines[(service, category)] = service_lines.get((service, category), 0) + lines
+    return entity_lines, service_lines
+
+
+def _service_totals(service_lines: dict[tuple, int]) -> dict[str, int]:
+    totals: dict[str, int] = {}
+    for (service, _), lines in service_lines.items():
+        totals[service] = totals.get(service, 0) + lines
+    return totals
+
+
+def _entity_node(system: str, entity: str, lines_per_category: dict) -> dict:
+    return {"entity": entity, "location": location_of(system, entity), "lines": sum(lines_per_category.values()),
+            "categories": {str(category): lines for category, lines in lines_per_category.items()}}
+
+
+def _service_node(service: str, total_lines: int, service_lines: dict[tuple, int]) -> dict:
+    per_category = {str(category): lines for (name, category), lines in service_lines.items() if name == service}
+    return {"service": service, "lines": total_lines, "categories": per_category}
 
 # ------------------------------------------------------------------ anomaly models (home chart markers)
 DETECTOR_NAMES = {

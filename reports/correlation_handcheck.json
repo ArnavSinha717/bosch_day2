@@ -1,0 +1,340 @@
+{
+ "what": "Hand-check of the Correlation Agent on five BGL incidents from reports/demo_cases.json (the warned cases), run just after each incident ends.",
+ "status": "draft, needs a person",
+ "how_to_review": "For each case, read the named root cause, its first raw line and the evidence for and against, then replace the draft judgement and set status to reviewed.",
+ "cases": [
+  {
+   "labelled_incident": {
+    "label": "APPSEV",
+    "onset": 1132912056,
+    "end": 1132912234,
+    "onset_utc": "2005-11-25 09:47 UTC",
+    "lines": 1022,
+    "first_line": 4282420,
+    "first_line_text": "1132912056 2005.11.25 R51-M0-N4-I:J18-U01 2005-11-25-01.47.36.214095 R51-M0-N4-I:J18-U01 RAS APP FATAL ciod: Error reading message prefix on CioStream socket to 172.16.96.116:54528, Link has been severed"
+   },
+   "replay_time": 1132912500,
+   "main_incident": {
+    "title": "Network errors on 128 midplanes",
+    "start": 1132912056,
+    "end": 1132912234,
+    "nodes": 128,
+    "lines": 1037,
+    "consequences": [
+     "Memory errors"
+    ]
+   },
+   "named_root_cause": {
+    "id": "network_comm",
+    "name": "Network errors",
+    "confidence": "Medium",
+    "score": 0.5875,
+    "components": {
+     "precedence": 0.75,
+     "cross_node": 0.5,
+     "transformer": 0.0,
+     "support": 1.0
+    },
+    "first_entity": "R27-M0",
+    "first_seen_utc": "2005-11-25 09:47 UTC",
+    "first_line": 4282423,
+    "first_line_text": "1132912056 2005.11.25 R27-M0-N4-I:J18-U11 2005-11-25-01.47.36.763110 R27-M0-N4-I:J18-U11 RAS APP FATAL ciod: Error reading message prefix on CioStream socket to 172.16.96.116:54271, Link has been severed",
+    "from_earlier_incident": null
+   },
+   "alternatives": [
+    {
+     "id": "memory_error",
+     "name": "Memory errors",
+     "score": 0.2885
+    }
+   ],
+   "evidence_for": [
+    "First network errors line: R27-M0 at 09:47",
+    "Came first on 3 of the 6 midplanes that logged more than one error category; e.g. R72-M1: network errors 09:47 → memory errors 09:47",
+    "Reached 128 midplanes through 127 same-category links"
+   ],
+   "evidence_against": [
+    "On 3 of the 6 midplanes with more than one error category, another category came first or at the same time (e.g. R30-M0: memory errors 09:47 → network errors 09:48)"
+   ],
+   "investigation_steps": 2,
+   "judgement": {
+    "status": "draft, needs a person",
+    "text": "Plausible as a description, weak as a cause. The named first line is the same ciod socket failure as the labelled incident, in the same second, so the agent names the failure itself rather than something before it. Memory errors start in the same minute and precedence on the six multi-category midplanes is split 3 to 3: spread decides. Medium is about right."
+   }
+  },
+  {
+   "labelled_incident": {
+    "label": "APPSEV",
+    "onset": 1133457431,
+    "end": 1133458369,
+    "onset_utc": "2005-12-01 17:17 UTC",
+    "lines": 25,
+    "first_line": 4588193,
+    "first_line_text": "1133457431 2005.12.01 R47-M1-NC-I:J18-U11 2005-12-01-09.17.11.808809 R47-M1-NC-I:J18-U11 RAS APP FATAL ciod: Error reading message prefix on CioStream socket to 172.16.96.116:36727, Link has been severed"
+   },
+   "replay_time": 1133458500,
+   "main_incident": {
+    "title": "Kernel errors on 127 midplanes",
+    "start": 1133454542,
+    "end": 1133455669,
+    "nodes": 127,
+    "lines": 64603,
+    "consequences": [
+     "Memory errors",
+     "Network errors"
+    ]
+   },
+   "named_root_cause": {
+    "id": "kernel_system",
+    "name": "Kernel errors",
+    "confidence": "High",
+    "score": 0.7878,
+    "components": {
+     "precedence": 0.9857,
+     "cross_node": 0.9714,
+     "transformer": 0.0,
+     "support": 1.0
+    },
+    "first_entity": "R04-M0",
+    "first_seen_utc": "2005-12-01 16:29 UTC",
+    "first_line": 4455464,
+    "first_line_text": "1133454542 2005.12.01 R04-M0-N7-C:J09-U11 2005-12-01-08.29.02.485492 R04-M0-N7-C:J09-U11 RAS KERNEL INFO 10722 total interrupts. 0 critical input interrupts. 0 microseconds total spent on critical input interrupts, 0 microseconds max time in a critical input interrupt.",
+    "from_earlier_incident": null
+   },
+   "alternatives": [
+    {
+     "id": "kernel_system@G45193",
+     "name": "Kernel errors",
+     "score": 0.4771
+    },
+    {
+     "id": "network_comm",
+     "name": "Network errors",
+     "score": 0.2174
+    },
+    {
+     "id": "memory_error",
+     "name": "Memory errors",
+     "score": 0.1223
+    }
+   ],
+   "evidence_for": [
+    "First kernel errors line: R04-M0 at 16:29",
+    "Came first on 34 of the 35 midplanes that logged more than one error category; e.g. R17-M0: kernel errors 16:29 → memory errors 16:29",
+    "Reached 127 midplanes through 126 same-category links",
+    "R55-M0: kernel errors 16:34 → network errors 16:35"
+   ],
+   "evidence_against": [
+    "On 1 of the 35 midplanes with more than one error category, another category came first or at the same time (e.g. R25-M0: network errors 16:40 → kernel errors 16:44)"
+   ],
+   "investigation_steps": 2,
+   "judgement": {
+    "status": "draft, needs a person",
+    "text": "Not about the labelled failure. The labelled failure at 17:17 has 25 lines and does not form a significant incident, so the agent investigated the larger kernel incident that ended 30 min earlier. Within that incident kernel messages clearly came first (34 of 35 midplanes), but its first line is an INFO-level interrupt summary, so calling the category 'errors' overstates it. High confidence here is about initiator order, not about the 17:17 failure."
+   }
+  },
+  {
+   "labelled_incident": {
+    "label": "KERNMC",
+    "onset": 1132853786,
+    "end": 1132853926,
+    "onset_utc": "2005-11-24 17:36 UTC",
+    "lines": 514,
+    "first_line": 4275292,
+    "first_line_text": "1132853786 2005.11.24 R03-M1-NF-C:J07-U01 2005-11-24-09.36.26.369551 R03-M1-NF-C:J07-U01 RAS KERNEL FATAL machine check interrupt (bit=0x10): L2 dcache unit read return parity error"
+   },
+   "replay_time": 1132854000,
+   "main_incident": {
+    "title": "Network errors on 64 midplanes",
+    "start": 1132853786,
+    "end": 1132853928,
+    "nodes": 64,
+    "lines": 580,
+    "consequences": [
+     "Network errors",
+     "Kernel errors"
+    ]
+   },
+   "named_root_cause": {
+    "id": "memory_error",
+    "name": "Memory errors",
+    "confidence": "Medium",
+    "score": 0.5597,
+    "components": {
+     "precedence": 0.7857,
+     "cross_node": 0.5714,
+     "transformer": 0.0,
+     "support": 0.7094
+    },
+    "first_entity": "R03-M1",
+    "first_seen_utc": "2005-11-24 17:36 UTC",
+    "first_line": 4275292,
+    "first_line_text": "1132853786 2005.11.24 R03-M1-NF-C:J07-U01 2005-11-24-09.36.26.369551 R03-M1-NF-C:J07-U01 RAS KERNEL FATAL machine check interrupt (bit=0x10): L2 dcache unit read return parity error",
+    "from_earlier_incident": null
+   },
+   "alternatives": [
+    {
+     "id": "network_comm@G41972",
+     "name": "Network errors",
+     "score": 0.5026
+    },
+    {
+     "id": "memory_error@G41974",
+     "name": "Memory errors",
+     "score": 0.5008
+    },
+    {
+     "id": "network_comm@G41977",
+     "name": "Network errors",
+     "score": 0.4728
+    },
+    {
+     "id": "network_comm",
+     "name": "Network errors",
+     "score": 0.3822
+    }
+   ],
+   "evidence_for": [
+    "First memory errors line: R03-M1 at 17:36",
+    "Came first on 12 of the 21 midplanes that logged more than one error category; e.g. R03-M1: memory errors 17:36 → kernel errors 17:36",
+    "Reached 21 midplanes through 20 same-category links",
+    "R17-M0: memory errors 17:36 → network errors 17:38"
+   ],
+   "evidence_against": [
+    "On 9 of the 21 midplanes with more than one error category, another category came first or at the same time (e.g. R06-M1: network errors 17:36 → memory errors 17:38)",
+    "Network errors scores within 0.1 (0.50 against 0.56)"
+   ],
+   "investigation_steps": 2,
+   "judgement": {
+    "status": "draft, needs a person",
+    "text": "Plausible. The named first line, a fatal machine-check (cache parity) interrupt on R03-M1, is the labelled incident's own first line, and memory errors came first on 12 of 21 multi-category midplanes. But 9 of 21 disagree and three earlier-incident candidates score within 0.06, so Medium is generous. A person should check whether the network incidents between 16:47 and 17:26 are related."
+   }
+  },
+  {
+   "labelled_incident": {
+    "label": "APPTO",
+    "onset": 1132604435,
+    "end": 1132604456,
+    "onset_utc": "2005-11-21 20:20 UTC",
+    "lines": 89,
+    "first_line": 4256124,
+    "first_line_text": "1132604435 2005.11.21 R02-M1-NC-I:J18-U01 2005-11-21-12.20.35.518676 R02-M1-NC-I:J18-U01 RAS APP FATAL ciod: Error reading message prefix on CioStream socket to 172.16.96.116:52567, Connection timed out"
+   },
+   "replay_time": 1132604700,
+   "main_incident": {
+    "title": "Timeouts on 66 midplanes",
+    "start": 1132604389,
+    "end": 1132604456,
+    "nodes": 66,
+    "lines": 98,
+    "consequences": [
+     "Timeouts"
+    ]
+   },
+   "named_root_cause": {
+    "id": "memory_error@G40344",
+    "name": "Memory errors",
+    "confidence": "Medium",
+    "score": 0.6782,
+    "components": {
+     "precedence": 0.95,
+     "cross_node": 1.0,
+     "transformer": 0.0,
+     "support": 0.4785
+    },
+    "first_entity": "R14-M0",
+    "first_seen_utc": "2005-11-21 18:26 UTC",
+    "first_line": 4254972,
+    "first_line_text": "1132597614 2005.11.21 R14-M0-N6-C:J02-U11 2005-11-21-10.26.54.466842 R14-M0-N6-C:J02-U11 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 15 over 252 seconds",
+    "from_earlier_incident": "G40344"
+   },
+   "alternatives": [
+    {
+     "id": "memory_error",
+     "name": "Memory errors",
+     "score": 0.5612
+    },
+    {
+     "id": "timeout",
+     "name": "Timeouts",
+     "score": 0.3275
+    }
+   ],
+   "evidence_for": [
+    "First memory errors line: R14-M0 at 18:26",
+    "Initiator of a precursor incident (network errors on 128 midplanes) that ended 19:13, 66 min before the main incident, sharing 66 midplanes and memory errors, timeouts",
+    "Came first on 5 of the 5 midplanes that logged more than one error category; e.g. R14-M0: memory errors 18:26 → timeouts 19:07",
+    "Reached 5 midplanes through 4 same-category links"
+   ],
+   "evidence_against": [],
+   "investigation_steps": 2,
+   "judgement": {
+    "status": "draft, needs a person",
+    "text": "Doubtful. The named first line is a corrected DDR error (INFO) on one midplane two hours earlier: the initiator of an earlier network incident on 128 midplanes that shares all 66 midplanes with the timeouts. A link between that network incident and the timeouts is plausible; naming corrected memory errors on 5 midplanes as the root cause of application timeouts is not. This shows how an earlier-incident candidate can outrank the main incident's own categories."
+   }
+  },
+  {
+   "labelled_incident": {
+    "label": "KERNTERM",
+    "onset": 1127264480,
+    "end": 1127265928,
+    "onset_utc": "2005-09-21 01:01 UTC",
+    "lines": 514,
+    "first_line": 3475490,
+    "first_line_text": "1127264480 2005.09.20 R05-M0-NA-C:J09-U11 2005-09-20-18.01.20.143106 R05-M0-NA-C:J09-U11 RAS KERNEL FATAL rts: kernel terminated for reason 1004"
+   },
+   "replay_time": 1127266200,
+   "main_incident": {
+    "title": "Auth failures on 126 midplanes",
+    "start": 1127264101,
+    "end": 1127266193,
+    "nodes": 126,
+    "lines": 22400,
+    "consequences": [
+     "Auth failures",
+     "Network errors"
+    ]
+   },
+   "named_root_cause": {
+    "id": "job_scheduler",
+    "name": "Scheduler errors",
+    "confidence": "High",
+    "score": 0.7947,
+    "components": {
+     "precedence": 1.0,
+     "cross_node": 1.0,
+     "transformer": 0.0,
+     "support": 0.9734
+    },
+    "first_entity": "R02-M0",
+    "first_seen_utc": "2005-09-21 00:55 UTC",
+    "first_line": 3469822,
+    "first_line_text": "1127264101 2005.09.20 R02-M0-N8-I:J18-U01 2005-09-20-17.55.01.572945 R02-M0-N8-I:J18-U01 RAS APP FATAL ciod: Error loading /home/yates//bandwidth.rts: invalid or missing program image, No such file or directory",
+    "from_earlier_incident": null
+   },
+   "alternatives": [
+    {
+     "id": "network_comm",
+     "name": "Network errors",
+     "score": 0.2839
+    },
+    {
+     "id": "auth_security",
+     "name": "Auth failures",
+     "score": 0.2
+    }
+   ],
+   "evidence_for": [
+    "First scheduler errors line: R02-M0 at 00:55",
+    "Came first on 126 of the 126 midplanes that logged more than one error category; e.g. R02-M0: scheduler errors 00:55 → network errors 00:56",
+    "Reached 126 midplanes through 125 same-category links"
+   ],
+   "evidence_against": [],
+   "investigation_steps": 2,
+   "judgement": {
+    "status": "draft, needs a person",
+    "text": "Plausible. A job-load failure ('invalid or missing program image') reached 126 midplanes six minutes before the labelled kernel terminations and came first on every multi-category midplane; a failed job load followed by kernel termination is a coherent chain. A person should confirm that the 'kernel terminated' lines belong to the same job."
+   }
+  }
+ ]
+}

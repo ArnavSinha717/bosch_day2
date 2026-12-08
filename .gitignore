@@ -8,3 +8,6 @@ docs/STUDY_NOTES.md
 docs/FINDINGS.md
 STATUS.md
 docs/AGENTS_PLAN.md
+
+# language-model keys (GROQ_API_KEY / GEMINI_API_KEY), set by each user, never committed
+.env
